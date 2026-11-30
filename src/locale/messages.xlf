@@ -4,7 +4,7 @@
     <body>
       <trans-unit id="7493428362965307555" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;{buttonText} splitbutton&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; i18n-toggleButtonLabel=&quot;kendo.split"/>
         </source>
         <note priority="1" from="description">The text for the SplitButton aria-label</note>
         <note priority="1" from="meaning">kendo.splitbutton.splitButtonLabel</note>
@@ -601,7 +601,7 @@
       </trans-unit>
       <trans-unit id="2841843596196548164" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;Use &amp;quot;{customValue}&amp;quot;&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; &gt; &lt;/ng-container&gt; &lt;ng-container kendoDropDownSharedEven"/>
         </source>
         <note priority="1" from="description">The text displayed when the user types a custom value that is not in the list of options.</note>
         <note priority="1" from="meaning">kendo.multiselect.useCustomValueText</note>
@@ -713,7 +713,7 @@
       </trans-unit>
       <trans-unit id="8009801217904632250" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;Page navigation, page {currentPage} of {totalPages}&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&apos; }}"/>
         </source>
         <note priority="1" from="description">The label for the Grid pager</note>
         <note priority="1" from="meaning">kendo.grid.pagerLabel</note>
@@ -775,42 +775,42 @@
       </trans-unit>
       <trans-unit id="8107424894769231672" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;{columnName} Filter&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; i18n-filterMenuTitle=&quot;kendo.grid.fil"/>
         </source>
         <note priority="1" from="description">The label of the filter row and menu inputs</note>
         <note priority="1" from="meaning">kendo.grid.filterInputLabel</note>
       </trans-unit>
       <trans-unit id="1810468421302428464" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;{columnName} Filter Menu&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; i18n-filterMenuOpera"/>
         </source>
         <note priority="1" from="description">The title of the filter menu icon</note>
         <note priority="1" from="meaning">kendo.grid.filterMenuTitle</note>
       </trans-unit>
       <trans-unit id="4517333145483748843" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;{columnName} Filter Operators&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; i18n-filterCellOperatorLabel=&quot;kendo.grid.filte"/>
         </source>
         <note priority="1" from="description">The label of the filter menu operators dropdown</note>
         <note priority="1" from="meaning">kendo.grid.filterMenuOperatorsDropDownLabel</note>
       </trans-unit>
       <trans-unit id="5753750512386575516" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;Filter cell operators for {columnName}&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; i18n-booleanFilterCellLabel="/>
         </source>
         <note priority="1" from="description">The label of the filter cell operators dropdown</note>
         <note priority="1" from="meaning">kendo.grid.filterCellOperatorLabel</note>
       </trans-unit>
       <trans-unit id="625851073635819622" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;Boolean filter cell for {columnName}&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; i18n-filterMenuLogicDropDow"/>
         </source>
         <note priority="1" from="description">The label of the boolean filter cell dropdown</note>
         <note priority="1" from="meaning">kendo.grid.booleanFilterCellLabel</note>
       </trans-unit>
       <trans-unit id="937712246666554577" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;{columnName} Filter Logic&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; i18n-filterEqOperator=&quot;kendo.grid.filterEq"/>
         </source>
         <note priority="1" from="description">The label of the filter menu logic dropdown</note>
         <note priority="1" from="meaning">kendo.grid.filterMenuLogicDropDownLabel</note>
@@ -992,7 +992,7 @@
       </trans-unit>
       <trans-unit id="1629221826958146590" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;{columnName} Column Menu&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; i18n-columns=&quot;k"/>
         </source>
         <note priority="1" from="description">The title of the column menu icon</note>
         <note priority="1" from="meaning">kendo.grid.columnMenu</note>
@@ -1249,7 +1249,7 @@
       </trans-unit>
       <trans-unit id="2281955701430052538" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;The {fieldName} field has {errorName} validation error&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; i18n-removeConfirmationDialogTitle=&quot;k"/>
         </source>
         <note priority="1" from="description">The default text of a form validation error when using external editing.</note>
         <note priority="1" from="meaning">kendo.grid.formValidationErrorText</note>
@@ -1341,7 +1341,7 @@
       </trans-unit>
       <trans-unit id="7032497455048586206" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;{selectedColumnsCount} Selected items&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; i18n-multiCheckboxFilterSearchPlaceholder=&quot;kendo.grid.multiCheckbox"/>
         </source>
         <note priority="1" from="description">The text displayed in the Column Chooser for the number of selected columns</note>
         <note priority="1" from="meaning">kendo.grid.columnChooserSelectedColumnsCount</note>
@@ -1358,7 +1358,7 @@
       </trans-unit>
       <trans-unit id="8277002641581419655" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;{selectedItemsCount} selected items&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; &gt; &lt;/ng-container&gt; @if (showTopToolbar) {"/>
         </source>
         <note priority="1" from="description">The text for the multi-checkbox filter selected items count</note>
         <note priority="1" from="meaning">kendo.grid.multiCheckboxFilterSelectedItemsCount</note>
@@ -1775,7 +1775,7 @@
       </trans-unit>
       <trans-unit id="2574527919448072107" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;Input {currentInput} of {totalInputs}, current value {value}&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot; &gt;&lt;/ng-cont"/>
         </source>
         <note priority="1" from="description">The value of the aria-label attribute of the input fields.</note>
         <note priority="1" from="meaning">kendo.otpinput.ariaLabel</note>
@@ -1827,7 +1827,7 @@
       </trans-unit>
       <trans-unit id="2124176984717923206" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ &apos;Page navigation, page {currentPage} of {totalPages}&apos; }}"/>
+          <x id="INTERPOLATION" equiv-text="&quot;"/>
         </source>
         <note priority="1" from="description">The value of the aria-label attribute of the Pager</note>
         <note priority="1" from="meaning">kendo.pager.ariaLabel</note>
@@ -2541,7 +2541,7 @@
         <source>Lokale administratorer</source>
       </trans-unit>
       <trans-unit id="6021905614502626006" datatype="html">
-        <source><x id="START_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="&lt;app-export-icon /&gt;"/><x id="CLOSE_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="&lt;app-export-icon /&gt;"/>Eksporter</source>
+        <source><x id="START_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="p-export-icon /&gt;"/><x id="CLOSE_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="-button (buttonCl"/>Eksporter</source>
       </trans-unit>
       <trans-unit id="8412338502516415100" datatype="html">
         <source> Opret lokal administrator </source>
@@ -3186,7 +3186,7 @@
         <source>Indtast bemærkning fra Rigsarkivet</source>
       </trans-unit>
       <trans-unit id="640819770358624515" datatype="html">
-        <source> Læs mere hos <x id="START_LINK" ctype="x-a" equiv-text="&lt;a target=&quot;_blank&quot; href=&quot;https://www.sa.dk/da/offentlig-forvaltning/kommuner-og-regioner/bevaring-kassation-it-systemer/&quot; &gt;"/><x id="INTERPOLATION" equiv-text="{{ nationalArchivesText }}"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a &gt;"/></source>
+        <source> Læs mere hos <x id="START_LINK" ctype="x-a" equiv-text="&lt;a target=&quot;_blank&quot; href=&quot;https://www.sa.dk/da/offentlig-forvaltning/kommuner-og-regioner/bevaring-kassation-it-systemer/&quot; &gt;"/><x id="INTERPOLATION" equiv-text="ivesText }}"/><x id="CLOSE_LINK" ctype="x-a"/></source>
       </trans-unit>
       <trans-unit id="6897556565483927491" datatype="html">
         <source>Tilknyttede opgaver</source>
@@ -3399,10 +3399,10 @@
         <source>GDPR Rapporter</source>
       </trans-unit>
       <trans-unit id="3816576365360329559" datatype="html">
-        <source><x id="START_TAG_APP_INFO_ICON" ctype="x-app_info_icon" equiv-text="&lt;app-info-icon&gt;"/><x id="CLOSE_TAG_APP_INFO_ICON" ctype="x-app_info_icon" equiv-text="&lt;/app-info-icon&gt;"/> Aktive filtre i &quot;<x id="INTERPOLATION" equiv-text="{{ entityText }}"/>&quot;-overblikket er på forhånd anvendt i GDPR-overblikket. <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;"/> Der kan filtreres yderligere i GDPR-overblikket herunder. </source>
+        <source><x id="START_TAG_APP_INFO_ICON" ctype="x-app_info_icon" equiv-text="p-info-icon&gt;"/><x id="CLOSE_TAG_APP_INFO_ICON" ctype="x-app_info_icon" equiv-text="Akti"/> Aktive filtre i &quot;<x id="INTERPOLATION" equiv-text="{{ entityText }}"/>&quot;-overblikket er på forhånd anvendt i GDPR-overblikket. <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;"/> Der kan filtreres yderligere i GDPR-overblikket herunder. </source>
       </trans-unit>
       <trans-unit id="2708612909413062362" datatype="html">
-        <source><x id="START_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="&lt;app-export-icon /&gt;"/><x id="CLOSE_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="&lt;app-export-icon /&gt;"/> Eksporter </source>
+        <source><x id="START_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="p-export-icon /&gt;"/><x id="CLOSE_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="&lt;/app-overview"/> Eksporter </source>
       </trans-unit>
       <trans-unit id="8145441157302108078" datatype="html">
         <source>System UUID</source>
@@ -3489,7 +3489,7 @@
         <source>Arkiveringspligt</source>
       </trans-unit>
       <trans-unit id="7029500743315832858" datatype="html">
-        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;archive-duty-link&quot;&gt;"/> Læs mere hos <x id="START_LINK" ctype="x-a" equiv-text="&lt;a target=&quot;_blank&quot; href=&quot;https://www.sa.dk/da/offentlig-forvaltning/kommuner-og-regioner/bevaring-kassation-it-systemer/&quot; &gt;"/><x id="INTERPOLATION" equiv-text="{{ nationalArchivesText }}"/><x id="CLOSE_LINK" ctype="x-a" equiv-text="&lt;/a &gt;"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="an class=&quot;archive-duty-link&quot;&gt;"/> Læs mere hos <x id="START_LINK" ctype="x-a" equiv-text="&lt;a target=&quot;_blank&quot; href=&quot;https://www.sa.dk/da/offentlig-forvaltning/kommuner-og-regioner/bevaring-kassation-it-systemer/&quot; &gt;"/><x id="INTERPOLATION" equiv-text="ivesText }}"/><x id="CLOSE_LINK" ctype="x-a"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
       </trans-unit>
       <trans-unit id="8367071494850317429" datatype="html">
         <source>Arkivtype</source>
@@ -3969,22 +3969,22 @@
         <source>Du er medlem er flere organisationer. Vælg, hvilken en du vil arbejde i.</source>
       </trans-unit>
       <trans-unit id="5510228635515896374" datatype="html">
-        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;app-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;/app-table-icon&gt;"/>Organisation</source>
+        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="p-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="Organisation"/>Organisation</source>
       </trans-unit>
       <trans-unit id="800014879078475227" datatype="html">
-        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;app-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;/app-table-icon&gt;"/>Brugere</source>
+        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="p-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="Brugere&lt;/app"/>Brugere</source>
       </trans-unit>
       <trans-unit id="108387984164408541" datatype="html">
-        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;app-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;/app-table-icon&gt;"/>Stamdata</source>
+        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="p-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="Stamdata&lt;/ap"/>Stamdata</source>
       </trans-unit>
       <trans-unit id="8596039564721896625" datatype="html">
-        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;app-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;/app-table-icon&gt;"/>IT Systemer</source>
+        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="p-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="IT Systemer&lt;"/>IT Systemer</source>
       </trans-unit>
       <trans-unit id="5230526060135650479" datatype="html">
-        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;app-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;/app-table-icon&gt;"/>IT Systemkatalog</source>
+        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="p-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="IT Systemkat"/>IT Systemkatalog</source>
       </trans-unit>
       <trans-unit id="4321563070163880980" datatype="html">
-        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;app-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;/app-table-icon&gt;"/>Snitfladekatalog</source>
+        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="p-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="Snitfladekat"/>Snitfladekatalog</source>
       </trans-unit>
       <trans-unit id="2990914739557170877" datatype="html">
         <source>Min profil</source>
@@ -3996,7 +3996,7 @@
         <source>Skift organisation</source>
       </trans-unit>
       <trans-unit id="2143029134840359932" datatype="html">
-        <source>Log ud<x id="START_TAG_APP_LOGOUT_ICON" ctype="x-app_logout_icon" equiv-text="&lt;app-logout-icon&gt;"/><x id="CLOSE_TAG_APP_LOGOUT_ICON" ctype="x-app_logout_icon" equiv-text="&lt;/app-logout-icon&gt;"/></source>
+        <source>Log ud<x id="START_TAG_APP_LOGOUT_ICON" ctype="x-app_logout_icon" equiv-text="&lt;app-logout-icon&gt;"/><x id="CLOSE_TAG_APP_LOGOUT_ICON" ctype="x-app_logout_icon" equiv-text="&lt;/span&gt;"/></source>
       </trans-unit>
       <trans-unit id="1660336744314523430" datatype="html">
         <source>Databehandling roller</source>
@@ -4032,10 +4032,10 @@
         <source> For at lette den administrative byrde har du derfor følgende muligheder: </source>
       </trans-unit>
       <trans-unit id="7974948161058774051" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Slet ubrugte organisationseneheder:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> Vælges denne mulighed slettes alle organisationseneheder (fra FK Organisation), hvortil der ikke er knyttet en registrering. De resterende konverteres til KITOS enheder. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="rong&gt;"/>Slet ubrugte organisationseneheder:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> Vælges denne mulighed slettes alle organisationseneheder (fra FK Organisation), hvortil der ikke er knyttet en registrering. De resterende konverteres til KITOS enheder. </source>
       </trans-unit>
       <trans-unit id="1677749166597841894" datatype="html">
-        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>Bevar organisationshierarkiet:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> Vælges denne mulighed konverteres alle organisationsenheder fra FK Organisation til KITOS enheder. </source>
+        <source><x id="START_TAG_STRONG" ctype="x-strong" equiv-text="rong&gt;"/>Bevar organisationshierarkiet:<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> Vælges denne mulighed konverteres alle organisationsenheder fra FK Organisation til KITOS enheder. </source>
       </trans-unit>
       <trans-unit id="2874747510585928254" datatype="html">
         <source>Slet ubrugte organisationseneheder</source>
@@ -4048,7 +4048,7 @@
       </trans-unit>
       <trans-unit id="8323422358213440128" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ levelsText$ | async }}"/>
+          <x id="INTERPOLATION" equiv-text="levelsText$ | async }}"/>
         </source>
       </trans-unit>
       <trans-unit id="4970524737932979706" datatype="html">
@@ -4071,7 +4071,7 @@
       </trans-unit>
       <trans-unit id="187187500641108332" datatype="html">
         <source>
-          <x id="INTERPOLATION" equiv-text="{{ proceedText }}"/>
+          <x id="INTERPOLATION" equiv-text="proceedText }}"/>
         </source>
       </trans-unit>
       <trans-unit id="4758373128600154246" datatype="html">
@@ -4180,7 +4180,7 @@
         <source>CVR-nummer</source>
       </trans-unit>
       <trans-unit id="9113741111737099906" datatype="html">
-        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Tilføj<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="an&gt;"/>Tilføj<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
       </trans-unit>
       <trans-unit id="6156945730689256248" datatype="html">
         <source>Virksomhed</source>
@@ -4315,7 +4315,7 @@
         <source>Vælg handling for valgte registreringer (<x id="INTERPOLATION" equiv-text="{{ numberOfRegistrations }}"/>)</source>
       </trans-unit>
       <trans-unit id="7556694929562495921" datatype="html">
-        <source><x id="START_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="&lt;app-trashcan-icon&gt;"/><x id="CLOSE_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="&lt;/app-trashcan-icon&gt;"/> Slet enhed</source>
+        <source><x id="START_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="p-trashcan-icon&gt;"/><x id="CLOSE_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="Slet enhed&lt;"/> Slet enhed</source>
       </trans-unit>
       <trans-unit id="2372596861861123396" datatype="html">
         <source>Fravælg alle</source>
@@ -4384,19 +4384,19 @@
         <source>Organisationslag</source>
       </trans-unit>
       <trans-unit id="6424209025137180437" datatype="html">
-        <source><x id="START_TAG_APP_PLUS_ICON_BLUE" ctype="x-app_plus_icon_blue" equiv-text="&lt;app-plus-icon-blue&gt;"/><x id="CLOSE_TAG_APP_PLUS_ICON_BLUE" ctype="x-app_plus_icon_blue" equiv-text="&lt;/app-plus-icon-blue&gt;"/> Opret ny enhed</source>
+        <source><x id="START_TAG_APP_PLUS_ICON_BLUE" ctype="x-app_plus_icon_blue" equiv-text="p-plus-icon-blue&gt;"/><x id="CLOSE_TAG_APP_PLUS_ICON_BLUE" ctype="x-app_plus_icon_blue" equiv-text="Opret ny en"/> Opret ny enhed</source>
       </trans-unit>
       <trans-unit id="7936314073802514656" datatype="html">
-        <source><x id="START_TAG_APP_REORDER_ICON" ctype="x-app_reorder_icon" equiv-text="&lt;app-reorder-icon&gt;"/><x id="CLOSE_TAG_APP_REORDER_ICON" ctype="x-app_reorder_icon" equiv-text="&lt;/app-reorder-icon&gt;"/> Omstrukturer</source>
+        <source><x id="START_TAG_APP_REORDER_ICON" ctype="x-app_reorder_icon" equiv-text="p-reorder-icon&gt;"/><x id="CLOSE_TAG_APP_REORDER_ICON" ctype="x-app_reorder_icon" equiv-text="Omstrukture"/> Omstrukturer</source>
       </trans-unit>
       <trans-unit id="5819900845775888830" datatype="html">
         <source>Færdig</source>
       </trans-unit>
       <trans-unit id="1284113808164544433" datatype="html">
-        <source><x id="START_TAG_APP_KITOS_UNIT_COLOR_ICON" ctype="x-app_kitos_unit_color_icon" equiv-text="&lt;app-kitos-unit-color-icon&gt;"/><x id="CLOSE_TAG_APP_KITOS_UNIT_COLOR_ICON" ctype="x-app_kitos_unit_color_icon" equiv-text="&lt;/app-kitos-unit-color-icon&gt;"/> Enheder oprettet i Kitos</source>
+        <source><x id="START_TAG_APP_KITOS_UNIT_COLOR_ICON" ctype="x-app_kitos_unit_color_icon" equiv-text="p-kitos-unit-color-icon&gt;"/><x id="CLOSE_TAG_APP_KITOS_UNIT_COLOR_ICON" ctype="x-app_kitos_unit_color_icon" equiv-text="Enheder opr"/> Enheder oprettet i Kitos</source>
       </trans-unit>
       <trans-unit id="1059246033392151913" datatype="html">
-        <source><x id="START_TAG_APP_FK_ORG_COLOR_ICON" ctype="x-app_fk_org_color_icon" equiv-text="&lt;app-fk-org-color-icon&gt;"/><x id="CLOSE_TAG_APP_FK_ORG_COLOR_ICON" ctype="x-app_fk_org_color_icon" equiv-text="&lt;/app-fk-org-color-icon&gt;"/> Enheder synkroniseret fra FK Organisation</source>
+        <source><x id="START_TAG_APP_FK_ORG_COLOR_ICON" ctype="x-app_fk_org_color_icon" equiv-text="p-fk-org-color-icon&gt;"/><x id="CLOSE_TAG_APP_FK_ORG_COLOR_ICON" ctype="x-app_fk_org_color_icon" equiv-text="Enheder syn"/> Enheder synkroniseret fra FK Organisation</source>
       </trans-unit>
       <trans-unit id="5737202760044458805" datatype="html">
         <source> Tilføj brugere fra underenheder </source>
@@ -4447,7 +4447,7 @@
         <source>Slet bruger</source>
       </trans-unit>
       <trans-unit id="9190795738522963148" datatype="html">
-        <source> Er du sikker på at du vil fjerne <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ getUserName(user) }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong &gt;"/> fra <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION_1" equiv-text="{{ organizationName$ | async }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong &gt;"/>? </source>
+        <source> Er du sikker på at du vil fjerne <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="}}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="?"/> fra <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION_1" equiv-text="| async }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="?"/>? </source>
       </trans-unit>
       <trans-unit id="4447588157619270374" datatype="html">
         <source> Brugeren har nogle roller, som kan tildeles en anden. Det er valgfrit om du vil slette brugeren uden at tildele rollerne. </source>
@@ -4554,7 +4554,7 @@
         </source>
       </trans-unit>
       <trans-unit id="5685427366449665132" datatype="html">
-        <source><x id="START_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="&lt;app-trashcan-icon&gt;"/><x id="CLOSE_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="&lt;/app-trashcan-icon&gt;"/> Slet bruger </source>
+        <source><x id="START_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="p-trashcan-icon&gt;"/><x id="CLOSE_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="Slet bruger"/> Slet bruger </source>
       </trans-unit>
       <trans-unit id="6589173047544794731" datatype="html">
         <source> Send advis </source>
@@ -4596,13 +4596,13 @@
         <source>Eksporter</source>
       </trans-unit>
       <trans-unit id="6309617208533698803" datatype="html">
-        <source><x id="START_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="&lt;app-export-icon /&gt;"/><x id="CLOSE_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="&lt;app-export-icon /&gt;"/>Eksporter alle kolonner </source>
+        <source><x id="START_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="p-export-icon /&gt;"/><x id="CLOSE_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="pp-menu-button-it"/>Eksporter alle kolonner </source>
       </trans-unit>
       <trans-unit id="948657358778361709" datatype="html">
-        <source><x id="START_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="&lt;app-export-icon /&gt;"/><x id="CLOSE_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="&lt;app-export-icon /&gt;"/>Eksporter viste kolonner </source>
+        <source><x id="START_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="p-export-icon /&gt;"/><x id="CLOSE_TAG_APP_EXPORT_ICON" ctype="x-app_export_icon" equiv-text="app-menu-button-i"/>Eksporter viste kolonner </source>
       </trans-unit>
       <trans-unit id="793272841717310926" datatype="html">
-        <source><x id="START_TAG_APP_LOCK_ICON" ctype="x-app_lock_icon" equiv-text="&lt;app-lock-icon /&gt;"/><x id="CLOSE_TAG_APP_LOCK_ICON" ctype="x-app_lock_icon" equiv-text="&lt;app-lock-icon /&gt;"/> Åben GDPR overblik </source>
+        <source><x id="START_TAG_APP_LOCK_ICON" ctype="x-app_lock_icon" equiv-text="p-lock-icon /&gt;"/><x id="CLOSE_TAG_APP_LOCK_ICON" ctype="x-app_lock_icon" equiv-text="-menu-button-item"/> Åben GDPR overblik </source>
       </trans-unit>
       <trans-unit id="7150593562313015326" datatype="html">
         <source>
@@ -4731,10 +4731,10 @@
         <source>Omstrukturer</source>
       </trans-unit>
       <trans-unit id="844753732077135788" datatype="html">
-        <source><x id="START_TAG_APP_DISK_ICON" ctype="x-app_disk_icon" equiv-text="&lt;app-disk-icon&gt;"/><x id="CLOSE_TAG_APP_DISK_ICON" ctype="x-app_disk_icon" equiv-text="&lt;/app-disk-icon&gt;"/> Gem </source>
+        <source><x id="START_TAG_APP_DISK_ICON" ctype="x-app_disk_icon" equiv-text="p-disk-icon&gt;"/><x id="CLOSE_TAG_APP_DISK_ICON" ctype="x-app_disk_icon" equiv-text="Gem"/> Gem </source>
       </trans-unit>
       <trans-unit id="7413119087194289434" datatype="html">
-        <source><x id="START_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="&lt;app-trashcan-icon&gt;"/><x id="CLOSE_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="&lt;/app-trashcan-icon&gt;"/> Slet </source>
+        <source><x id="START_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="p-trashcan-icon&gt;"/><x id="CLOSE_TAG_APP_TRASHCAN_ICON" ctype="x-app_trashcan_icon" equiv-text="Slet"/> Slet </source>
       </trans-unit>
       <trans-unit id="4059930962225165267" datatype="html">
         <source>Er du sikker på at du vil gemme den nuværende kolonneopsætning af felter som standard til din organisation?</source>
@@ -4755,7 +4755,7 @@
         <source>Opsætning</source>
       </trans-unit>
       <trans-unit id="7970981235010102529" datatype="html">
-        <source><x id="START_TAG_APP_HELP_ICON" ctype="x-app_help_icon" equiv-text="&lt;app-help-icon&gt;"/><x id="CLOSE_TAG_APP_HELP_ICON" ctype="x-app_help_icon" equiv-text="&lt;/app-help-icon&gt;"/> Hjælp </source>
+        <source><x id="START_TAG_APP_HELP_ICON" ctype="x-app_help_icon" equiv-text="p-help-icon&gt;"/><x id="CLOSE_TAG_APP_HELP_ICON" ctype="x-app_help_icon" equiv-text="Hjælp"/> Hjælp </source>
       </trans-unit>
       <trans-unit id="6873455004017882821" datatype="html">
         <source>Vælg...</source>
@@ -4788,7 +4788,7 @@
         <source>Din søgning gav intet resultat</source>
       </trans-unit>
       <trans-unit id="3415736924888217227" datatype="html">
-        <source><x id="INTERPOLATION" equiv-text="{{ totalDataAmount() }}"/> resultater</source>
+        <source><x id="INTERPOLATION" equiv-text="totalDataAmount() }}"/> resultater</source>
       </trans-unit>
       <trans-unit id="2602112912337116823" datatype="html">
         <source>Tilpas kolonner</source>
@@ -4855,8 +4855,8 @@
       </trans-unit>
       <trans-unit id="8861382415598843076" datatype="html">
         <source>
-          <x id="START_TAG_APP_ARROW_RIGHT_ICON" ctype="x-app_arrow_right_icon" equiv-text="&lt;app-arrow-right-icon&gt;"/>
-          <x id="CLOSE_TAG_APP_ARROW_RIGHT_ICON" ctype="x-app_arrow_right_icon" equiv-text="&lt;/app-arrow-right-icon &gt;"/>
+          <x id="START_TAG_APP_ARROW_RIGHT_ICON" ctype="x-app_arrow_right_icon" equiv-text="p-arrow-right-icon&gt;"/>
+          <x id="CLOSE_TAG_APP_ARROW_RIGHT_ICON" ctype="x-app_arrow_right_icon" equiv-text="&gt;"/>
         </source>
       </trans-unit>
       <trans-unit id="1830101552093999120" datatype="html">
@@ -6027,7 +6027,7 @@
         <source>IT System UUID</source>
       </trans-unit>
       <trans-unit id="5584606577235934124" datatype="html">
-        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;app-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;/app-table-icon&gt;"/>Anvendelseshistorik</source>
+        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="p-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="Anvendelsesh"/>Anvendelseshistorik</source>
       </trans-unit>
       <trans-unit id="7550982890201476053" datatype="html">
         <source>Arkiveringsdato</source>
@@ -6065,8 +6065,8 @@
       <trans-unit id="9158368026582482088" datatype="html">
         <source>Navngivning på ESDH sag</source>
       </trans-unit>
-      <trans-unit id="3935383731107011054" datatype="html">
-        <source>Bevar historik system</source>
+      <trans-unit id="762411997086028305" datatype="html">
+        <source>Bevar historik på system</source>
       </trans-unit>
       <trans-unit id="3874266071933284498" datatype="html">
         <source>Nuværende systemnavn</source>
@@ -6108,10 +6108,10 @@
         <source>Kontraktleverandøroverblik</source>
       </trans-unit>
       <trans-unit id="2216578951027165690" datatype="html">
-        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;app-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;/app-table-icon&gt;"/>IT Kontrakter</source>
+        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="p-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="IT Kontrakte"/>IT Kontrakter</source>
       </trans-unit>
       <trans-unit id="4489780584984050676" datatype="html">
-        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;app-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="&lt;/app-table-icon&gt;"/>Kontraktleverandører</source>
+        <source><x id="START_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="p-table-icon&gt;"/><x id="CLOSE_TAG_APP_TABLE_ICON" ctype="x-app_table_icon" equiv-text="Kontraktleve"/>Kontraktleverandører</source>
       </trans-unit>
       <trans-unit id="4664622852831567042" datatype="html">
         <source>Intern</source>
@@ -6240,7 +6240,7 @@
         <source>GDPR Hvad viste den seneste risikovurdering?</source>
       </trans-unit>
       <trans-unit id="6888355800188498364" datatype="html">
-        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Indstil felter<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="an&gt;"/>Indstil felter<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
       </trans-unit>
       <trans-unit id="8161236629757029716" datatype="html">
         <source>Tilsyn rapport link</source>
@@ -6541,6 +6541,36 @@
       </trans-unit>
       <trans-unit id="5089165653399689980" datatype="html">
         <source><x id="PH" equiv-text="results.length - failures.length"/> af <x id="PH_1" equiv-text="results.length"/> ændringer blev behandlet.</source>
+      </trans-unit>
+      <trans-unit id="1627108517713329773" datatype="html">
+        <source>Select all</source>
+        <note priority="1" from="description">The text for the Select all checkbox in the Column Chooser</note>
+        <note priority="1" from="meaning">kendo.grid.columnChooserSelectAll</note>
+      </trans-unit>
+      <trans-unit id="1984603816594926200" datatype="html">
+        <source>Selection can be applied only when row selection mode is enabled.</source>
+        <note priority="1" from="description">The message shown when AI selection requires row selection mode</note>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantSelectionRowModeRequired</note>
+      </trans-unit>
+      <trans-unit id="2929402065405287487" datatype="html">
+        <source>Selection can be applied only when cell selection mode is enabled.</source>
+        <note priority="1" from="description">The message shown when AI selection requires cell selection mode</note>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantSelectionCellModeRequired</note>
+      </trans-unit>
+      <trans-unit id="4530365365621523240" datatype="html">
+        <source>Scroll right</source>
+        <note priority="1" from="description">The title of the button that scrolls to the next suggestions</note>
+        <note priority="1" from="meaning">kendo.chat.nextSuggestionsButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="6568815806502808250" datatype="html">
+        <source>Scroll left</source>
+        <note priority="1" from="description">The title of the button that scrolls to the previous suggestions</note>
+        <note priority="1" from="meaning">kendo.chat.previousSuggestionsButtonTitle</note>
+      </trans-unit>
+      <trans-unit id="7220269974219329696" datatype="html">
+        <source>Selection can be applied only when the Grid selectable option is enabled.</source>
+        <note priority="1" from="description">The message shown when AI selection requires the Grid selectable option</note>
+        <note priority="1" from="meaning">kendo.grid.aiAssistantSelectionNotEnabled</note>
       </trans-unit>
     </body>
   </file>

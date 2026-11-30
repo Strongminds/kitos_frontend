@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, Input } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { LoadingComponent } from '../../loading/loading.component';
 import { DialogHeaderComponent } from './dialog-header/dialog-header.component';
@@ -9,6 +9,7 @@ import { DialogHeaderComponent } from './dialog-header/dialog-header.component';
   templateUrl: 'dialog.component.html',
   styleUrls: ['dialog.component.scss'],
   imports: [CommonModule, DialogHeaderComponent, LoadingComponent],
+  host: { '(document:keydown.escape)': 'onEsc()' },
 })
 export class DialogComponent {
   @Input() public title?: string;
@@ -28,9 +29,7 @@ export class DialogComponent {
     dialog.disableClose = true;
   }
 
-  // Close the dialog when the escape key is pressed
-  @HostListener('document:keydown.escape', ['$event'])
-  onEsc(_: KeyboardEvent) {
+  onEsc(): void {
     if (this.closable) {
       this.dialog.close();
     }

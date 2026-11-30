@@ -10,16 +10,18 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let right of getUserRights()">
-        <td>
-          <app-checkbox
-            [value]="isRightSelected(right)"
-            (valueChange)="roleSelectionChanged(right, $event)"
-          ></app-checkbox>
-        </td>
-        <td>{{ right.entity.name }}</td>
-        <td>{{ right.role.name }}</td>
-      </tr>
+      @for (right of getUserRights(); track right) {
+        <tr>
+          <td>
+            <app-checkbox
+              [value]="isRightSelected(right)"
+              (valueChange)="roleSelectionChanged(right, $event)"
+            ></app-checkbox>
+          </td>
+          <td>{{ right.entity.name }}</td>
+          <td>{{ right.role.name }}</td>
+        </tr>
+      }
     </tbody>
   </app-native-table>
 </app-accordion>
