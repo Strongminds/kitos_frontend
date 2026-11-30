@@ -1,3 +1,5 @@
+export {};
+
 const generalInformation = 'Generel information';
 const purposeInput = 'Behandlingsformål';
 const personDataCheckbox = 'Almindelige personoplysninger';

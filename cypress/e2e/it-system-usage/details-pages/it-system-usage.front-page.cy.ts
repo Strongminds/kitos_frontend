@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+export {};
+
 const generalInformation = 'Systeminformation';
 
 describe('it-system-usage frontpage', () => {
