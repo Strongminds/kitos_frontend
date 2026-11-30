@@ -25,9 +25,10 @@ export class SlideToggleComponent extends BaseFormComponent<boolean> {
     this.valueChange.emit(value);
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  onParagraphClick(switchElement: any) {
-    const value = !switchElement._checked;
+  onParagraphClick(switchElement: SwitchComponent) {
+    if (switchElement.disabled) return;
+
+    const value = !switchElement.checked;
     this.updateValue(value);
     this.toggle(value);
   }

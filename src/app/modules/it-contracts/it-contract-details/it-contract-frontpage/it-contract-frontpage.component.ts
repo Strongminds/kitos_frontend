@@ -102,6 +102,7 @@ import { ItContractFrontpageComponentStore } from './it-contract-frontpage.compo
   ],
 })
 export class ItContractFrontpageComponent extends BaseComponent implements OnInit {
+  private hasModifyPermission = false;
   private isSyncingSupplierOrganization = false;
   private currentOrganizationUuid?: string;
   private currentOrganization?: APIShallowOrganizationResponseDTO;
@@ -586,7 +587,8 @@ export class ItContractFrontpageComponent extends BaseComponent implements OnIni
     );
   }
 
-  private updateFormGroups(contract: APIItContractResponseDTO, hasModifyPermission?: boolean) {
+  private updateFormGroups(contract: APIItContractResponseDTO, hasModifyPermission: boolean | undefined) {
+    this.hasModifyPermission = hasModifyPermission === true;
     this.patchFrontPageFormGroup(contract);
     this.patchParentContractFormGroup(contract);
     this.patchResponsibleFormGroup(contract);
@@ -595,7 +597,6 @@ export class ItContractFrontpageComponent extends BaseComponent implements OnIni
     this.patchHistoryFormGroup(contract);
 
     this.enableFormGroups();
-    this.enableFormGroups(hasModifyPermission);
   }
   private patchFrontPageFormGroup(contract: APIItContractResponseDTO) {
     const enforcedValid = contract.general.validity.enforcedValid;
@@ -663,6 +664,11 @@ export class ItContractFrontpageComponent extends BaseComponent implements OnIni
   private syncSupplierOrganizationToCurrentOrganization(isInternal: boolean) {
     const supplierOrganizationControl = this.supplierFormGroup.controls.supplierOrganization;
 
+    if (!this.hasModifyPermission) {
+      supplierOrganizationControl.disable({ emitEvent: false });
+      return;
+    }
+
     if (isInternal) {
       if (this.currentOrganization && supplierOrganizationControl.value?.uuid !== this.currentOrganization.uuid) {
         supplierOrganizationControl.setValue(this.currentOrganization, { emitEvent: false });
@@ -703,8 +709,8 @@ export class ItContractFrontpageComponent extends BaseComponent implements OnIni
     });
   }
 
-  private enableFormGroups(hasModifyPermission?: boolean) {
-    if (hasModifyPermission) {
+  private enableFormGroups() {
+    if (this.hasModifyPermission) {
       this.frontpageFormGroup.enable();
       this.enableParentContractForm();
       this.responsibleFormGroup.enable();
