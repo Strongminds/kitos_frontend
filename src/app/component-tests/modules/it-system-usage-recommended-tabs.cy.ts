@@ -5,6 +5,8 @@ import { firstValueFrom, of } from 'rxjs';
 import { APIDataSensitivityLevelChoice, APIGDPRRegistrationsResponseDTO, APIItSystemUsageResponseDTO, ItContractV2Service } from '../../api/v2';
 import { getItSystemUsageRecommendedTabBadges } from '../../modules/it-systems/it-system-usages/it-system-usage-details/it-system-usage-recommended-tabs.helper';
 import { selectItSystemUsageGdpr, selectItSystemUsageGeneral, selectItSystemUsageHasAssociatedContracts } from '../../store/it-system-usage/selectors';
+import { UIModuleConfigKey } from '../../shared/enums/ui-module-config-key';
+import { UIConfigService } from '../../shared/services/ui-config-services/ui-config.service';
 import { itSystemUsageFeature, itSystemUsageInitialState } from '../../store/it-system-usage/reducer';
 import { ITSystemUsageActions } from '../../store/it-system-usage/actions';
 import { adaptITSystemUsage } from '../../shared/models/it-system-usage/it-system-usage.model';
@@ -15,6 +17,9 @@ import {
   selectITSystemUsageEnableAndRecommendedGdprDocumentation,
   selectITSystemUsageEnableAndRecommendedGdprPurpose,
   selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletion,
+  selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionResponsibleUser,
+  selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerifiedDate,
+  selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerificationDocumentation,
   selectITSystemUsageEnableAndRecommendedGeneralPurpose,
   selectITSystemUsageEnableAndRecommendedRegisteredCategories,
   selectITSystemUsageEnableAndRecommendedAssociatedContracts,
@@ -66,12 +71,9 @@ describe('System usage tab recommendations', () => {
     personalDataDeletionMethod: 'AutomaticallyBySystem',
     personalDataDeletionDeadlineType: { uuid: 'deadline', name: 'Deadline' },
     personalDataDeletionProcedureDocumentation: { url: 'https://example.com/procedure' },
-    personalDataDeletionResponsibleUser: { uuid: 'user', name: 'User' },
-    personalDataDeletionVerifiedDate: '2026-10-23',
-    personalDataDeletionVerificationDocumentation: { url: 'https://example.com/verification' },
   };
 
-  for (const capability of ['IndividualRecords', 'BulkDeletion'] as const) {
+  for (const capability of ['No', 'IndividualRecords', 'BulkDeletion'] as const) {
     it(`updates the GDPR badge as ${capability} deletion details are filled and cleared`, async () => {
       store.overrideSelector(selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletion, { enabled: true, recommended: true });
       const gdprSelector = store.overrideSelector(selectItSystemUsageGdpr, {
@@ -89,20 +91,75 @@ describe('System usage tab recommendations', () => {
         store.refreshState();
         expect((await firstValueFrom(badge$)).filled, field).to.equal(false);
       }
-      gdprSelector.setResult({ ...emptyGdpr, personalDataDeletionCapability: 'No' });
-      store.refreshState();
-      expect(await firstValueFrom(badge$)).to.deep.equal({ visible: true, filled: true });
-      gdprSelector.setResult(emptyGdpr);
+      gdprSelector.setResult({ ...complete, personalDataDeletionCapability: null });
       store.refreshState();
       expect(await firstValueFrom(badge$)).to.deep.equal({ visible: true, filled: false });
     });
   }
 
+  it('applies saved Local Admin field settings and ignores them when the section is hidden', async () => {
+    const configService = new UIConfigService();
+    const module = UIModuleConfigKey.ItSystemUsage;
+    const gdprKey = `${module}.gdpr`;
+    const sectionKey = `${gdprKey}.personalDataDeletion`;
+    const setDeletionConfiguration = (sectionEnabled: boolean) => {
+      const config = configService.buildUIModuleConfig([
+        { fullKey: sectionKey, enabled: sectionEnabled },
+        { fullKey: `${gdprKey}.personalDataDeletionResponsibleUser`, enabled: false, recommended: true },
+        { fullKey: `${gdprKey}.personalDataDeletionVerifiedDate`, recommended: true },
+      ], module);
+      store.setState({
+        [uiModuleConfigFeature.name]: { ...UIModuleConfigInitialState, uiModuleConfigs: [config] },
+        [itSystemUsageFeature.name]: itSystemUsageInitialState,
+      });
+    };
+
+    setDeletionConfiguration(true);
+    const badge$ = badge();
+    expect(await firstValueFrom(store.select(selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionResponsibleUser)))
+      .to.have.property('enabled', false);
+    expect(await firstValueFrom(store.select(selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerificationDocumentation)))
+      .to.deep.equal({ enabled: true, recommended: false });
+    expect(await firstValueFrom(badge$)).to.deep.equal({ visible: true, filled: false });
+    store.overrideSelector(selectItSystemUsageGdpr, { ...emptyGdpr, personalDataDeletionVerifiedDate: '2026-10-23' });
+    store.refreshState();
+    expect(await firstValueFrom(badge$)).to.deep.equal({ visible: true, filled: true });
+
+    setDeletionConfiguration(false);
+    expect((await firstValueFrom(badge$)).visible).to.equal(false);
+  });
+
+  it('requires a URL for a recommended deletion verification link', async () => {
+    store.overrideSelector(selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerificationDocumentation,
+      { enabled: true, recommended: true });
+    store.overrideSelector(selectItSystemUsageGdpr, {
+      ...emptyGdpr,
+      personalDataDeletionVerificationDocumentation: { name: 'Verification', url: null },
+    });
+
+    expect(await firstValueFrom(badge())).to.deep.equal({ visible: true, filled: false });
+  });
+
   for (const section of [
     {
       name: 'personal data deletion',
       selector: selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletion,
-      value: { personalDataDeletionCapability: 'No' as const },
+      value: { ...deletionDetails, personalDataDeletionCapability: 'No' as const },
+    },
+    {
+      name: 'personal data deletion responsible user',
+      selector: selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionResponsibleUser,
+      value: { personalDataDeletionResponsibleUser: { uuid: 'user', name: 'User' } },
+    },
+    {
+      name: 'personal data deletion verification date',
+      selector: selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerifiedDate,
+      value: { personalDataDeletionVerifiedDate: '2026-10-23' },
+    },
+    {
+      name: 'personal data deletion verification link',
+      selector: selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerificationDocumentation,
+      value: { personalDataDeletionVerificationDocumentation: { url: 'https://example.com/verification' } },
     },
     {
       name: 'data types',

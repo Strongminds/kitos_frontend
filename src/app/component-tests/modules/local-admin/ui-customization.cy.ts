@@ -4,6 +4,7 @@ import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideEffects } from '@ngrx/effects';
 import { provideStore, Store } from '@ngrx/store';
 import { filter, firstValueFrom, take } from 'rxjs';
+import { APICustomizedUINodeResponseDTO } from '../../../api/v2';
 import { UiConfigComponent } from '../../../modules/local-admin/ui-config/ui-config.component';
 import { UIModuleConfigKey } from '../../../shared/enums/ui-module-config-key';
 import { UIModuleConfigActions } from '../../../store/organization/ui-module-customization/actions';
@@ -109,5 +110,40 @@ for (const module of modules) {
       cy.get(recommended).first().should('not.be.checked');
       cy.get('@unexpectedPut.all').should('have.length', 0);
     });
+
+    if (module === UIModuleConfigKey.ItSystemUsage) {
+      it('shows deletion field settings only while the deletion section is enabled', () => {
+        const dependentLabels = [
+          'Hvem er ansvarlig for sletning i systemet',
+          'Kontrol af at der er foretaget sletning',
+          'Link til kontrol af sletning',
+        ];
+        let nodes: APICustomizedUINodeResponseDTO[] = [];
+        cy.intercept('GET', endpoint, (request) => request.reply({ body: { module, nodes } }));
+        cy.intercept('PUT', endpoint, (request) => {
+          nodes = request.body.nodes;
+          request.reply({ body: { module, nodes } });
+        }).as('saveDeletionSettings');
+
+        const toggleDeletionSection = () => {
+          cy.contains('[data-cy="field-checkbox"]', 'Sletning af persondata').find('button').click();
+          cy.wait('@saveDeletionSettings');
+        };
+        const responsibleUserRecommendation = () =>
+          cy.contains('.field-config-option', dependentLabels[0]).find('.recommended-checkbox input');
+
+        dependentLabels.forEach((label) => cy.contains('.field-config-option', label).should('not.exist'));
+        toggleDeletionSection();
+        dependentLabels.forEach((label) => cy.contains('.field-config-option', label).should('be.visible'));
+        responsibleUserRecommendation().click();
+        cy.wait('@saveDeletionSettings');
+        responsibleUserRecommendation().should('be.checked');
+
+        toggleDeletionSection();
+        dependentLabels.forEach((label) => cy.contains('.field-config-option', label).should('not.exist'));
+        toggleDeletionSection();
+        responsibleUserRecommendation().should('be.checked');
+      });
+    }
   });
 }

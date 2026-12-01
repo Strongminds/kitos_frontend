@@ -2,9 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { Actions } from '@ngrx/effects';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { EMPTY } from 'rxjs';
-import { OrganizationV2Service } from '../../api/v2';
+import { APIGDPRRegistrationsResponseDTO, OrganizationV2Service } from '../../api/v2';
 import { GdprPersonalDataDeletionSectionComponent } from '../../modules/it-systems/it-system-usages/it-system-usage-details/it-system-usage-details-gdpr/gdpr-personal-data-deletion-section/gdpr-personal-data-deletion-section.component';
 import { ITSystemUsageActions } from '../../store/it-system-usage/actions';
+import { selectItSystemUsageGdpr, selectITSystemUsageHasModifyPermission } from '../../store/it-system-usage/selectors';
 
 describe('Personal data deletion verification date', () => {
   let component: GdprPersonalDataDeletionSectionComponent;
@@ -21,6 +22,7 @@ describe('Personal data deletion verification date', () => {
 
   afterEach(() => {
     component.ngOnDestroy();
+    store.resetSelectors();
     TestBed.resetTestingModule();
   });
 
@@ -50,4 +52,30 @@ describe('Personal data deletion verification date', () => {
     expect(component.formGroup.controls.verifiedDate.valid).to.equal(true);
     expect(dispatch).to.have.been.calledOnce;
   });
+
+  for (const capability of ['No', null] as const) {
+    it(`allows independent saves with capability ${capability}`, () => {
+      const savedGdpr: APIGDPRRegistrationsResponseDTO = {
+        dataSensitivityLevels: [],
+        sensitivePersonData: [],
+        specificPersonalData: [],
+        registeredDataCategories: [],
+        technicalPrecautionsApplied: [],
+        personalDataDeletionCapability: capability,
+        personalDataDeletionMethod: 'AutomaticallyBySystem',
+      };
+      store.overrideSelector(selectItSystemUsageGdpr, savedGdpr);
+      store.overrideSelector(selectITSystemUsageHasModifyPermission, true);
+      component.ngOnInit();
+      expect(component.detailsDisabled).to.equal(false);
+      expect(Object.values(component.formGroup.controls).every((control) => control.enabled)).to.equal(true);
+
+      const dispatch = cy.spy(store, 'dispatch');
+      component.formGroup.controls.verifiedDate.setValue(new Date(3999, 11, 31));
+      const gdpr = { personalDataDeletionCapability: capability };
+      component.patchGdpr(gdpr);
+      expect(dispatch).to.have.been.calledOnceWithExactly(ITSystemUsageActions.patchITSystemUsage({ gdpr }));
+      expect(component.formGroup.controls.method.value?.value).to.equal(savedGdpr.personalDataDeletionMethod);
+    });
+  }
 });

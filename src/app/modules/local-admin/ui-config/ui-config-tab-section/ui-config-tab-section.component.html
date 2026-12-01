@@ -34,7 +34,7 @@
     }
 
     <app-standard-vertical-content-grid [numColumns]="3">
-      @for (fieldViewModel of tabViewModel.children; track fieldViewModel) {
+      @for (fieldViewModel of visibleFields(); track fieldViewModel) {
         <div class="field-config-option">
           <app-checkbox-button
             i18n-text

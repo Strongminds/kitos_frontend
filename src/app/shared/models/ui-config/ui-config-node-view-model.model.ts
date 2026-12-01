@@ -8,5 +8,6 @@ export interface UIConfigNodeViewModel {
   cannotBeRecommended?: boolean;
   isRecommended?: boolean;
   disableIfSubtreeDisabled?: boolean;
+  dependsOnField?: string;
   children?: UIConfigNodeViewModel[];
 }

@@ -1,6 +1,11 @@
 import { SimpleLink } from 'src/app/shared/models/SimpleLink.model';
-import { mapUIConfigStatusToRecommended } from 'src/app/shared/helpers/observable-helpers';
-import { selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletion } from 'src/app/store/organization/ui-module-customization/selectors';
+import { combineRecommendedBadgeState, mapUIConfigStatusToRecommended } from 'src/app/shared/helpers/observable-helpers';
+import {
+  selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletion,
+  selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionResponsibleUser,
+  selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerifiedDate,
+  selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerificationDocumentation,
+} from 'src/app/store/organization/ui-module-customization/selectors';
 import { AsyncPipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -27,7 +32,6 @@ import { DropdownOption } from 'src/app/shared/models/dropdown-option.model';
 import {
   personalDataDeletionCapabilityOptions,
   personalDataDeletionMethodOptions,
-  supportsPersonalDataDeletion,
 } from 'src/app/shared/models/it-system-usage/gdpr/personal-data-deletion.model';
 import { filterNullish } from 'src/app/shared/pipes/filter-nullish';
 import { ITSystemUsageActions } from 'src/app/store/it-system-usage/actions';
@@ -36,6 +40,7 @@ import { RegularOptionTypeActions } from 'src/app/store/regular-option-type-stor
 import { selectRegularOptionTypes } from 'src/app/store/regular-option-type-store/selectors';
 import { selectOrganizationUuid } from 'src/app/store/user-store/selectors';
 import { EditUrlSectionComponent } from '../../../../shared/edit-url-section/edit-url-section.component';
+import { getPersonalDataDeletionRecommendedFields } from '../personal-data-deletion-recommendations';
 
 @Component({
   selector: 'app-gdpr-personal-data-deletion-section',
@@ -53,6 +58,16 @@ import { EditUrlSectionComponent } from '../../../../shared/edit-url-section/edi
 export class GdprPersonalDataDeletionSectionComponent extends BaseAccordionComponent implements OnInit {
   private readonly gdpr$ = this.store.select(selectItSystemUsageGdpr).pipe(filterNullish());
   public readonly recommended$ = this.store.select(selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletion).pipe(mapUIConfigStatusToRecommended());
+  public readonly responsibleUserConfig$ = this.store.select(
+    selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionResponsibleUser,
+  );
+  public readonly verifiedDateConfig$ = this.store.select(
+    selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerifiedDate,
+  );
+  public readonly verificationConfig$ = this.store.select(
+    selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerificationDocumentation,
+  );
+  public readonly recommendedBadge$ = combineRecommendedBadgeState(getPersonalDataDeletionRecommendedFields(this.store, this.gdpr$));
   public readonly capabilityOptions = personalDataDeletionCapabilityOptions;
   public readonly methodOptions = personalDataDeletionMethodOptions;
   public readonly deadlines$ = this.store.select(selectRegularOptionTypes('it-system-usage_personal-data-deletion-deadline-type'));
@@ -64,7 +79,6 @@ export class GdprPersonalDataDeletionSectionComponent extends BaseAccordionCompo
   public readonly verification$ = this.gdpr$.pipe(map((g) => this.toSimpleLink(g.personalDataDeletionVerificationDocumentation)));
   public detailsDisabled = true;
   public readonly maximumVerifiedDate = getMaximumFutureDate();
-  private canModify = false;
   public readonly formGroup = new FormGroup({
     capability: new FormControl<DropdownOption<APIPersonalDataDeletionCapabilityChoice> | undefined>(undefined),
     method: new FormControl<DropdownOption<APIPersonalDataDeletionMethodChoice> | undefined>(undefined),
@@ -103,9 +117,8 @@ export class GdprPersonalDataDeletionSectionComponent extends BaseAccordionCompo
   }
 
   private applyGdprState(gdpr: APIGDPRRegistrationsResponseDTO, canModify: boolean): void {
-    this.canModify = canModify;
     this.patchForm(gdpr);
-    this.updateEnabledState(gdpr.personalDataDeletionCapability);
+    this.updateEnabledState(canModify);
   }
 
   private toSimpleLink(link?: APISimpleLinkDTO | null): SimpleLink | undefined {
@@ -122,37 +135,15 @@ export class GdprPersonalDataDeletionSectionComponent extends BaseAccordionCompo
     });
   }
 
-  private updateEnabledState(capability?: APIPersonalDataDeletionCapabilityChoice | null): void {
-    this.detailsDisabled = !this.canModify || !supportsPersonalDataDeletion(capability);
-    for (const [name, control] of Object.entries(this.formGroup.controls)) {
-      const enabled = name === 'capability' ? this.canModify : !this.detailsDisabled;
-      if (enabled) control.enable({ emitEvent: false });
-      else control.disable({ emitEvent: false });
-    }
-  }
-
-  public changeCapability(capability: APIPersonalDataDeletionCapabilityChoice | null): void {
-    if (!this.canModify) return;
-    this.updateEnabledState(capability);
-    const gdpr: APIGDPRWriteRequestDTO = { personalDataDeletionCapability: capability };
-    if (!supportsPersonalDataDeletion(capability)) this.clearDeletionDetails(gdpr);
-    this.store.dispatch(ITSystemUsageActions.patchITSystemUsage({ gdpr }));
-  }
-
-  private clearDeletionDetails(gdpr: APIGDPRWriteRequestDTO): void {
-    Object.assign(gdpr, {
-      personalDataDeletionMethod: null,
-      personalDataDeletionDeadlineTypeUuid: null,
-      personalDataDeletionResponsibleUserUuid: null,
-      personalDataDeletionVerifiedDate: null,
-      personalDataDeletionProcedureDocumentation: null,
-      personalDataDeletionVerificationDocumentation: null,
-    });
-    this.formGroup.patchValue({ method: undefined, deadline: undefined, responsibleUser: undefined, verifiedDate: undefined });
+  private updateEnabledState(canModify: boolean): void {
+    this.detailsDisabled = !canModify;
+    if (canModify) this.formGroup.enable({ emitEvent: false });
+    else this.formGroup.disable({ emitEvent: false });
   }
 
   public patchGdpr(gdpr: APIGDPRWriteRequestDTO): void {
-    if (this.detailsDisabled || !this.formGroup.valid) return;
+    if (this.detailsDisabled) return;
+    if (gdpr.personalDataDeletionVerifiedDate !== undefined && this.formGroup.controls.verifiedDate.invalid) return;
     this.store.dispatch(ITSystemUsageActions.patchITSystemUsage({ gdpr }));
   }
 }
