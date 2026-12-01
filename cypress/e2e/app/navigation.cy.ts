@@ -1,5 +1,14 @@
 /// <reference types="cypress" />
 
+function dismissKendoLicenseNotice() {
+  cy.get('body').then(($body) => {
+    const closeButton = $body.find('> div:has(> span:contains("Kendo UI for Angular")) button[title="Close"]');
+    if (closeButton.length) {
+      cy.wrap(closeButton).click();
+    }
+  });
+}
+
 describe('navigation', () => {
   beforeEach(() => {
     cy.requireIntercept();
@@ -64,9 +73,11 @@ describe('navigation', () => {
 
     cy.get('app-nav-bar').contains('IT Systemer').click();
     cy.get('h3').should('have.text', 'IT Systemer i Fælles Kommune');
+    cy.get('kendo-grid').should('be.visible');
+    dismissKendoLicenseNotice();
 
-    cy.get('app-nav-bar').contains('IT Systemer').click();
-    cy.contains('IT Systemkatalog').click();
+    cy.getByDataCy('it-system-nav-bar-item').find('app-button').trigger('mouseenter');
+    cy.get('[role="menu"]').contains('IT Systemkatalog').click();
     cy.get('h3').should('have.text', 'IT Systemkatalog');
 
     cy.get('app-nav-bar').contains('IT Kontrakter').click();

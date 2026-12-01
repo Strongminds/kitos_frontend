@@ -13,13 +13,12 @@ import { RoleSelectionService } from 'src/app/shared/services/role-selector-serv
 import { AccordionComponent } from '../../../../shared/components/accordion/accordion.component';
 import { NativeTableComponent } from '../../../../shared/components/native-table/native-table.component';
 import { CheckboxComponent } from '../../../../shared/components/checkbox/checkbox.component';
-import { NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-manage-user-role-table',
   templateUrl: './manage-user-role-table.component.html',
   styleUrl: './manage-user-role-table.component.scss',
-  imports: [AccordionComponent, NativeTableComponent, CheckboxComponent, NgFor],
+  imports: [AccordionComponent, NativeTableComponent, CheckboxComponent],
 })
 export class ManageUserRoleTableComponent {
   @Input() user!: ODataOrganizationUser;

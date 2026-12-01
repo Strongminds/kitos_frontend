@@ -31,6 +31,7 @@ export default defineConfig({
       framework: 'angular',
       bundler: 'webpack',
     },
+    specPattern: 'src/**/*.cy.ts',
     reporter: 'teamcity',
     video: false,
     viewportWidth: 1440,

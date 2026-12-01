@@ -20,7 +20,8 @@ import '@angular/localize/init';
 // Alternatively you can use CommonJS syntax:
 // require('./commands')
 
-import { mount } from 'cypress/angular';
+import { provideZoneChangeDetection, type Type } from '@angular/core';
+import { mount, type MountConfig } from 'cypress/angular';
 
 // Augment the Cypress namespace to include type definitions for
 // your custom command.
@@ -34,7 +35,14 @@ declare global {
   }
 }
 
-Cypress.Commands.add('mount', mount);
+function mountWithZone<T>(component: Type<T> | string, config: MountConfig<T> = {}) {
+  return mount(component, {
+    ...config,
+    providers: [provideZoneChangeDetection(), ...(config.providers ?? [])],
+  });
+}
+
+Cypress.Commands.add('mount', mountWithZone);
 
 // Example use:
 // cy.mount(MyComponent)

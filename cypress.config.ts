@@ -27,6 +27,6 @@ export default defineConfig({
     },
     viewportWidth: 1440,
     viewportHeight: 1000,
-    specPattern: '**/*.cy.ts',
+    specPattern: 'src/**/*.cy.ts',
   },
 });
