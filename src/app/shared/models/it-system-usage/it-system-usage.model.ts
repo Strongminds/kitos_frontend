@@ -120,6 +120,7 @@ export interface ITSystemUsage {
   TechnicalSystemTypeNamesAsCsv: string | undefined;
   IsSociallyCritical: YesNoDontKnowOption | undefined;
   CriticalityFieldsLastChanged: Date | undefined;
+  CriticalityNote: string | undefined;
   IsDataProcessingAgreementRequired: IsDataProcessingAgreementRequired | undefined;
   ItInterfaceIdsAsCsv: string;
   ItInterfaceVersionsAsCsv: string;
@@ -273,6 +274,7 @@ export const adaptITSystemUsage = (value: any): ITSystemUsage | undefined => {
     TechnicalSystemTypeNamesAsCsv: value.TechnicalSystemTypeNamesAsCsv,
     IsSociallyCritical: mapFromCapitalizedStringToYesNoDontKnowEnum(value.IsSociallyCritical),
     CriticalityFieldsLastChanged: value.CriticalityFieldsLastChanged,
+    CriticalityNote: value.CriticalityNote ?? undefined,
     IsDataProcessingAgreementRequired: mapIsDataProcessingAgreementRequired(value.IsDataProcessingAgreementRequired),
     ItInterfaceIdsAsCsv: value.ItInterfaceIdsAsCsv,
     ItInterfaceVersionsAsCsv: value.ItInterfaceVersionsAsCsv,

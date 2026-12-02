@@ -67,6 +67,40 @@ describe('System usage tab recommendations', () => {
   };
   const badge = () => badges().gdpr$;
 
+  it('updates the front-page badge for a recommended criticality note', async () => {
+    const configService = new UIConfigService();
+    const module = UIModuleConfigKey.ItSystemUsage;
+    const configureNote = (enabled: boolean, recommended: boolean) => {
+      const config = configService.buildUIModuleConfig([
+        { fullKey: `${module}.frontPage.criticalityNote`, enabled, recommended },
+      ], module);
+      store.setState({
+        [uiModuleConfigFeature.name]: { ...UIModuleConfigInitialState, uiModuleConfigs: [config] },
+        [itSystemUsageFeature.name]: itSystemUsageInitialState,
+      });
+    };
+    const general = { validity: {}, technicalSystemTypes: null, licensingAndCodeModels: null };
+    const generalSelector = store.overrideSelector(selectItSystemUsageGeneral, general);
+    const frontPageBadge$ = badges().frontpage$;
+
+    configureNote(true, true);
+    expect(await firstValueFrom(frontPageBadge$)).to.deep.equal({ visible: true, filled: false });
+
+    generalSelector.setResult({ ...general, criticalityNote: 'Criticality assessment' });
+    store.refreshState();
+    expect(await firstValueFrom(frontPageBadge$)).to.deep.equal({ visible: true, filled: true });
+
+    generalSelector.setResult({ ...general, criticalityNote: '  ' });
+    store.refreshState();
+    expect(await firstValueFrom(frontPageBadge$)).to.deep.equal({ visible: true, filled: false });
+
+    configureNote(false, true);
+    expect((await firstValueFrom(frontPageBadge$)).visible).to.equal(false);
+
+    configureNote(true, false);
+    expect((await firstValueFrom(frontPageBadge$)).visible).to.equal(false);
+  });
+
   const deletionDetails: Partial<APIGDPRRegistrationsResponseDTO> = {
     personalDataDeletionMethod: 'AutomaticallyBySystem',
     personalDataDeletionDeadlineType: { uuid: 'deadline', name: 'Deadline' },

@@ -88,6 +88,10 @@ export const ItSystemUsageUiBluePrint = {
           text: $localize`Reference for kritikalitetsvurdering`,
           disableByDefault: true,
         },
+        criticalityNote: {
+          text: $localize`Kritikalitetsnote`,
+          disableByDefault: true,
+        },
         hostedAt: {
           text: $localize`IT-Systemet driftes`,
         },

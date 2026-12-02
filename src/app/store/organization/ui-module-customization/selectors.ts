@@ -285,6 +285,8 @@ export const selectITSystemUsageEnableCriticalityLevelDocumentation = createItSy
 );
 export const selectITSystemUsageEnableAndRecommendedCriticalityLevelDocumentation =
   createItSystemUsageFrontPageFieldEnableAndRecommendedSelector('criticalityLevelDocumentation');
+export const selectITSystemUsageEnableAndRecommendedCriticalityNote =
+  createItSystemUsageFrontPageFieldEnableAndRecommendedSelector('criticalityNote');
 export const selectITSystemUsageEnableSystemUsageCriticalityLevel =
   createItSystemUsageFrontPageFieldSelector('systemUsageCriticalityLevel');
 export const selectITSystemUsageEnableAndRecommendedSystemUsageCriticalityLevel =

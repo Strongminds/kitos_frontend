@@ -24,6 +24,7 @@ import {
 import { UIModuleConfigKey } from 'src/app/shared/enums/ui-module-config-key';
 import { getColumnsToShow } from 'src/app/shared/helpers/grid-config-helper';
 import { mapUIConfigStatusToEnabled } from 'src/app/shared/helpers/observable-helpers';
+import { dpiaConductedOptions } from 'src/app/shared/models/dpia-conducted.model';
 import { GridColumn } from 'src/app/shared/models/grid-column.model';
 import { GridState } from 'src/app/shared/models/grid-state.model';
 import { archiveDutyChoiceOptions } from 'src/app/shared/models/it-system-usage/archive-duty-choice.model';
@@ -39,9 +40,8 @@ import { archiveDutyRecommendationChoiceOptions } from 'src/app/shared/models/it
 import { licensingAndCodeModelOptions } from 'src/app/shared/models/it-system/licensing-and-code-model.model';
 import { lifeCycleStatusOptions } from 'src/app/shared/models/life-cycle-status.model';
 import { numberOfExpectedUsersOptionsGrid } from 'src/app/shared/models/number-of-expected-users.model';
-import { dpiaConductedOptions } from 'src/app/shared/models/dpia-conducted.model';
-import { yesNoBooleanOptions } from 'src/app/shared/models/yes-no-boolean-options.model';
 import { riskAssessmentConductedOptionsGrid } from 'src/app/shared/models/risk-assessment-conducted.model';
+import { yesNoBooleanOptions } from 'src/app/shared/models/yes-no-boolean-options.model';
 import { yesNoDontKnowOptions } from 'src/app/shared/models/yes-no-dont-know.model';
 import { yesNoIrrelevantOptionsGrid } from 'src/app/shared/models/yes-no-irrelevant.model';
 import { yesNoPartiallyOptions } from 'src/app/shared/models/yes-no-partially.model';
@@ -780,6 +780,14 @@ export class ITSystemUsagesComponent extends BaseOverviewComponent implements On
       extraFilter: 'choice-type',
       extraData: 'it-system-usage_system-usage-criticality-level',
       style: 'uuid-to-name',
+    },
+    {
+      field: GridFields.CriticalityNote,
+      title: $localize`Kritikalitetsnote`,
+      section: USAGE_SECTION_NAME,
+      hidden: true,
+      filter: 'text',
+      persistId: 'criticalityNote',
     },
     {
       field: GridFields.TechnicalSystemTypeNamesAsCsv,

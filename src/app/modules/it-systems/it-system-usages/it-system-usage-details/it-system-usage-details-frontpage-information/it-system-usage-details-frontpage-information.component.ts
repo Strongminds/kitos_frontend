@@ -73,6 +73,7 @@ import {
   selectITSystemUsageEnableAndRecommendedContainsAITechnology,
   selectITSystemUsageEnableAndRecommendedCriticalityFieldsLastChanged,
   selectITSystemUsageEnableAndRecommendedCriticalityLevelDocumentation,
+  selectITSystemUsageEnableAndRecommendedCriticalityNote,
   selectITSystemUsageEnableAndRecommendedDataClassification,
   selectITSystemUsageEnableAndRecommendedDescription,
   selectITSystemUsageEnableAndRecommendedFrontPageUsagePeriod,
@@ -104,6 +105,8 @@ import { StatusChipComponent } from '../../../../../shared/components/status-chi
 import { TextAreaComponent } from '../../../../../shared/components/textarea/textarea.component';
 import { TextBoxComponent } from '../../../../../shared/components/textbox/textbox.component';
 import { EditUrlSectionComponent } from '../../../shared/edit-url-section/edit-url-section.component';
+
+const CRITICALITY_NOTE_MAX_LENGTH = 1000;
 
 @Component({
   selector: 'app-it-system-usage-details-frontpage-information',
@@ -151,6 +154,7 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
       isBusinessCritical: new FormControl<YesNoDontKnowOption | undefined>(undefined),
       criticalityFieldsLastChanged: new FormControl<Date | undefined>(undefined),
       systemUsageCriticalityLevel: new FormControl<APIIdentityNamePairResponseDTO | undefined>(undefined),
+      criticalityNote: new FormControl('', Validators.maxLength(CRITICALITY_NOTE_MAX_LENGTH)),
     },
     { updateOn: 'blur' },
   );
@@ -275,6 +279,12 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
   public readonly criticalityLevelDocumentationRecommended$ = this.store
     .select(selectITSystemUsageEnableAndRecommendedCriticalityLevelDocumentation)
     .pipe(mapUIConfigStatusToRecommended());
+  public readonly criticalityNoteEnabled$ = this.store
+    .select(selectITSystemUsageEnableAndRecommendedCriticalityNote)
+    .pipe(mapUIConfigStatusToEnabled());
+  public readonly criticalityNoteRecommended$ = this.store
+    .select(selectITSystemUsageEnableAndRecommendedCriticalityNote)
+    .pipe(mapUIConfigStatusToRecommended());
   public readonly containsAITechnologyModifyEnabled$ = this.store.select(
     selectITSystemUsageFieldPermissions(itSystemUsageFields.containsAITechnology),
   );
@@ -305,6 +315,7 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
     this.criticalityFieldsLastChangedEnabled$,
     this.systemUsageCriticalityEnabled$,
     this.criticalityLevelDocumentationEnabled$,
+    this.criticalityNoteEnabled$,
   ]);
 
   public disableCriticalityLevelDocumentationControl = false;
@@ -502,6 +513,7 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
             isSociallyCritical: mapToYesNoDontKnowEnum(general.isSociallyCritical),
             isBusinessCritical: mapToYesNoDontKnowEnum(general.isBusinessCritical),
             systemUsageCriticalityLevel: general.systemUsageCriticalityLevel,
+            criticalityNote: general.criticalityNote ?? '',
           });
 
           this.setFormCriticalityFieldsLastChanged(general);
