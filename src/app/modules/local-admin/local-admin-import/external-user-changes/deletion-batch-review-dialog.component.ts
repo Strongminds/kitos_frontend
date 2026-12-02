@@ -20,8 +20,6 @@ import {
 import { type ChipContent, ChipState } from 'src/app/shared/models/status/chip.types';
 import { DialogOpenerService } from 'src/app/shared/services/dialog-opener.service';
 
-const CONCURRENT_USER_LOOKUPS = 5;
-
 @Component({
   selector: 'app-deletion-batch-review-dialog',
   templateUrl: './deletion-batch-review-dialog.component.html',
@@ -63,7 +61,7 @@ export class DeletionBatchReviewDialogComponent extends BaseComponent implements
   ngOnInit(): void {
     this.subscriptions.add(
       from(new Set(this.reviews)).pipe(
-        mergeMap((review) => review.reload(), CONCURRENT_USER_LOOKUPS),
+        mergeMap((review) => review.reload()),
         takeUntil(this.dialogRef.beforeClosed()),
       ).subscribe(),
     );

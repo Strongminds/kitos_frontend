@@ -32,6 +32,9 @@
           >
         }
       </div>
+      @if (isConnected$ | async) {
+        <app-external-user-changes (pendingCountChange)="onPendingCountChange($event)"></app-external-user-changes>
+      }
       <div class="action-buttons">
         @if (hasStatusFailed$ | async) {
           <app-button (buttonClick)="loadStatus()" data-cy="fk-org-users-retry" i18n>Prøv igen</app-button>
@@ -56,9 +59,6 @@
           >
         }
       </div>
-      @if (isConnected$ | async) {
-        <app-external-user-changes (pendingCountChange)="onPendingCountChange($event)"></app-external-user-changes>
-      }
     </app-standard-vertical-content-grid>
   }
 </app-card>
