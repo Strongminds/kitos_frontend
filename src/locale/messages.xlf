@@ -6311,9 +6311,6 @@
       <trans-unit id="4101169322391415408" datatype="html">
         <source>Behandlede</source>
       </trans-unit>
-      <trans-unit id="517175276917005250" datatype="html">
-        <source>Hvis du anvender disse sletninger, mister <x id="PH" equiv-text="changeUuids.length"/> valgte brugere deres adgang til organisationen. Vil du fortsætte?</source>
-      </trans-unit>
       <trans-unit id="5513573328838662246" datatype="html">
         <source>Ekstern besked-id</source>
       </trans-unit>
@@ -6461,9 +6458,6 @@
       <trans-unit id="8461338530544032144" datatype="html">
         <source>Slettefrist for systemet</source>
       </trans-unit>
-      <trans-unit id="8790425925199955404" datatype="html">
-        <source>Hvem er ansvarlig for sletning i systemet</source>
-      </trans-unit>
       <trans-unit id="9070188215340932036" datatype="html">
         <source>Kontrol af at der er foretaget sletning</source>
       </trans-unit>
@@ -6549,7 +6543,7 @@
         <source>Handling</source>
       </trans-unit>
       <trans-unit id="2444238208261905480" datatype="html">
-        <source> Gennemgå sletningen af <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ getUserName(state.user) }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> fra <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION_1" equiv-text="{{ organizationName$ | async }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>. </source>
+        <source> Gennemgå sletningen af <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="."/> fra <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION_1" equiv-text="| async }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="."/>. </source>
       </trans-unit>
       <trans-unit id="2761087092406413511" datatype="html">
         <source>Overførsler gemmes med det samme, også hvis du annullerer sletningen.</source>
@@ -6593,9 +6587,6 @@
       <trans-unit id="6043494952126669986" datatype="html">
         <source>Spring roller over</source>
       </trans-unit>
-      <trans-unit id="1141957762005620665" datatype="html">
-        <source>Overførsler gemmes straks, også hvis du annullerer.</source>
-      </trans-unit>
       <trans-unit id="1627108517713329773" datatype="html">
         <source>Select all</source>
         <note priority="1" from="description">The text for the Select all checkbox in the Column Chooser</note>
@@ -6625,6 +6616,9 @@
         <source>Selection can be applied only when the Grid selectable option is enabled.</source>
         <note priority="1" from="description">The message shown when AI selection requires the Grid selectable option</note>
         <note priority="1" from="meaning">kendo.grid.aiAssistantSelectionNotEnabled</note>
+      </trans-unit>
+      <trans-unit id="351299845859597024" datatype="html">
+        <source>Ansvarlig for sletning i systemet</source>
       </trans-unit>
     </body>
   </file>

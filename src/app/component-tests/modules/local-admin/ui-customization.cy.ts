@@ -10,7 +10,10 @@ import { UIModuleConfigKey } from '../../../shared/enums/ui-module-config-key';
 import { UIModuleConfigActions } from '../../../store/organization/ui-module-customization/actions';
 import { UIModuleCustomizationEffects } from '../../../store/organization/ui-module-customization/effects';
 import { uiModuleConfigFeature } from '../../../store/organization/ui-module-customization/reducer';
-import { selectModuleConfig, selectUIConfigLoading } from '../../../store/organization/ui-module-customization/selectors';
+import {
+  selectModuleConfig,
+  selectUIConfigLoading,
+} from '../../../store/organization/ui-module-customization/selectors';
 
 const modules = [
   UIModuleConfigKey.ItSystemUsage,
@@ -58,17 +61,23 @@ for (const module of modules) {
         } else {
           cy.get(recommended).first().click();
         }
-        cy.wait('@putCustomization').its('request.body.nodes').should((nodes) => {
-          expect(nodes.some((node: { recommended?: boolean }) => node.recommended === true)).to.equal(true);
-        });
+        cy.wait('@putCustomization')
+          .its('request.body.nodes')
+          .should((nodes) => {
+            expect(nodes.some((node: { recommended?: boolean }) => node.recommended === true)).to.equal(true);
+          });
         cy.get(recommended).first().should('not.be.checked');
         cy.then(() => {
           const store = TestBed.inject(Store);
-          store.select(selectModuleConfig(module)).pipe(take(1)).subscribe((config) => {
-            expect(config?.cacheTime).to.be.a('number');
-            expect(config?.moduleConfigViewModel?.children?.[0].children?.every((node) => !node.isRecommended))
-              .to.equal(true);
-          });
+          store
+            .select(selectModuleConfig(module))
+            .pipe(take(1))
+            .subscribe((config) => {
+              expect(config?.cacheTime).to.be.a('number');
+              expect(
+                config?.moduleConfigViewModel?.children?.[0].children?.every((node) => !node.isRecommended),
+              ).to.equal(true);
+            });
           // Simulate dependent components requesting customization after saving.
           store.dispatch(UIModuleConfigActions.getUIModuleConfig({ module }));
           return firstValueFrom(store.select(selectUIConfigLoading).pipe(filter((loading) => !loading)));
@@ -98,8 +107,7 @@ for (const module of modules) {
       cy.get('@fieldButton').find('input').should('be.checked');
       cy.get('@fieldButton').click();
       cy.wait('@failedPut');
-      cy.get(`${field} [data-cy="field-checkbox"] button:not(:disabled)`).first()
-        .find('input').should('be.checked');
+      cy.get(`${field} [data-cy="field-checkbox"] button:not(:disabled)`).first().find('input').should('be.checked');
     });
 
     it('restores the persisted value if the read-before-write GET fails', () => {
@@ -114,7 +122,7 @@ for (const module of modules) {
     if (module === UIModuleConfigKey.ItSystemUsage) {
       it('shows deletion field settings only while the deletion section is enabled', () => {
         const dependentLabels = [
-          'Hvem er ansvarlig for sletning i systemet',
+          'Ansvarlig for sletning i systemet',
           'Kontrol af at der er foretaget sletning',
           'Link til kontrol af sletning',
         ];

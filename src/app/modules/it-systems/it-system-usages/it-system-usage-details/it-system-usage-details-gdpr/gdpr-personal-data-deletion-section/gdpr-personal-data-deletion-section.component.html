@@ -53,7 +53,7 @@
       @if (responsibleUserConfig$ | async; as config) {
         @if (config.enabled) {
           <app-dropdown
-            text="Hvem er ansvarlig for sletning i systemet"
+            text="Ansvarlig for sletning i systemet"
             i18n-text
             [formGroup]="formGroup"
             formName="responsibleUser"

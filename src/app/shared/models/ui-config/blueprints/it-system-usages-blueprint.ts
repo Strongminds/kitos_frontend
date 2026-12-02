@@ -159,7 +159,7 @@ export const ItSystemUsageUiBluePrint = {
           disableByDefault: true,
         },
         personalDataDeletionResponsibleUser: {
-          text: $localize`Hvem er ansvarlig for sletning i systemet`,
+          text: $localize`Ansvarlig for sletning i systemet`,
           dependsOnField: 'personalDataDeletion',
         },
         personalDataDeletionVerifiedDate: {
