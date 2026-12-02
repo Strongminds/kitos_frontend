@@ -7,8 +7,8 @@ const secondUserUuid = '6dabde89-3452-41f9-8b86-a6ffdbbfa361';
 const recipientUuid = '7a2b9308-1e8f-4018-9250-760c847c4b53';
 const unitRole = { uuid: '071119f8-6c30-4aac-9d2b-12f66d8490dc', name: 'Chef' };
 const unitRights = [
-  { Id: 11, Role: { Uuid: unitRole.uuid, Name: unitRole.name }, Object: { Uuid: 'unit-1', Name: 'Enhed 1' } },
-  { Id: 12, Role: { Uuid: unitRole.uuid, Name: unitRole.name }, Object: { Uuid: 'unit-2', Name: 'Enhed 2' } },
+  { assignmentId: 11, roleId: 1, roleUuid: unitRole.uuid, roleName: unitRole.name, entityUuid: 'unit-1', entityName: 'Enhed 1' },
+  { assignmentId: 12, roleId: 1, roleUuid: unitRole.uuid, roleName: unitRole.name, entityUuid: 'unit-2', entityName: 'Enhed 2' },
 ];
 
 const changes = [
@@ -83,31 +83,27 @@ function openPendingChanges(): void {
 
 function interceptReviewUsers(
   firstUserRights: () => typeof unitRights,
-  options: { blockedUserUuid?: string; waitForLookups?: Promise<void> } = {},
+  options: { missingUserUuid?: string; waitForLookups?: Promise<void> } = {},
 ): void {
-  cy.intercept('GET', /\/odata\/GetUsersByUuid\(/, async (request) => {
+  cy.intercept<{ userUuids: string[] }>('POST', '**/users/deletion-review', async (request) => {
     await options.waitForLookups;
-    expect(request.query['$expand']).to.include('OrganizationUnitRights')
-      .and.to.include('ItSystemRights').and.to.include('ItContractRights')
-      .and.to.include('DataProcessingRegistrationRights');
-    const change = changes.find(({ userUuid }) => request.query['$filter'] === `Uuid eq ${userUuid}`);
-    if (!change) throw new Error('Expected lookup by the selected local user UUID');
-    if (change.userUuid === options.blockedUserUuid) {
-      request.alias = 'blockedLookup';
-      request.reply({ statusCode: 403, body: {} });
-      return;
-    }
-    const [Name, LastName] = change.userName.split(' ');
+    const { userUuids } = request.body;
+    const requestedUsers = changes.filter(({ userUuid }) => userUuids.includes(userUuid));
+    expect(requestedUsers).to.have.length(userUuids.length);
     request.reply({
       body: {
-        value: [{
-          Uuid: change.userUuid, Name, LastName, OrganizationRights: [],
-          OrganizationUnitRights: change.userUuid === firstUserUuid ? firstUserRights() : [],
-          ItSystemRights: [], ItContractRights: [], DataProcessingRegistrationRights: [],
-        }],
+        users: requestedUsers.filter(({ userUuid }) => userUuid !== options.missingUserUuid).map(({ userUuid, userName }) => ({
+          userUuid,
+          displayName: userName,
+          unitRights: userUuid === firstUserUuid ? firstUserRights() : [],
+          systemRights: [],
+          contractRights: [],
+          dataProcessingRights: [],
+        })),
+        missingUserUuids: userUuids.filter((uuid) => uuid === options.missingUserUuid),
       },
     });
-  }).as('lookupReviewUser');
+  }).as('reviewUsers');
 }
 
 function interceptRecipient(): void {
@@ -179,6 +175,7 @@ describe('external-user-changes', () => {
       cy.get('app-deletion-batch-review-dialog app-loading').should('be.visible');
       cy.getByDataCy('complete-batch-review').find('button').should('be.disabled');
       cy.then(() => releaseLookups());
+      cy.wait('@reviewUsers').its('request.body.userUuids').should('have.members', [firstUserUuid, secondUserUuid]);
       cy.getByDataCy('deletion-review-row').contains('tr', 'Eksempel Bruger')
         .find('app-chip .chip-success').should('contain', 'Klar');
       cy.getByDataCy('deletion-review-row').contains('tr', 'Test Bruger')
@@ -191,6 +188,7 @@ describe('external-user-changes', () => {
       cy.getByDataCy('bulk-action-checkbox').first().click();
       transferSelectedRoles();
       cy.wait('@transferRoles');
+      cy.wait('@reviewUsers').its('request.body.userUuids').should('deep.equal', [firstUserUuid]);
       cy.getByDataCy('bulk-action-dialog').should('not.contain', 'Enhed 1').and('contain', 'Enhed 2');
       cy.press(Cypress.Keyboard.Keys.ESC);
       cy.getByDataCy('bulk-action-dialog').should('not.exist');
@@ -217,6 +215,7 @@ describe('external-user-changes', () => {
       cy.getByDataCy('fk-org-users-card-header').should('contain', 'Via FK Organisation (1 afventer)');
       cy.getByDataCy('external-changes-grid').should('not.contain', 'Test Bruger');
       cy.get('@resolveChanges.all').should('have.length', 1);
+      cy.get('@reviewUsers.all').should('have.length', 2);
     });
   });
 
@@ -252,18 +251,20 @@ describe('external-user-changes', () => {
       cy.getByDataCy('external-changes-grid').contains('tr', 'Test Bruger').should('contain', 'Afventer');
       cy.getByDataCy('bulk-apply').click();
       cy.contains('Brugeren har ingen roller, der kan overføres.').should('be.visible');
-      cy.get('@lookupReviewUser.all').should('have.length', 3);
+      cy.get('@reviewUsers.all').should('have.length', 3);
     });
   });
 
-  it('blocks the batch when a local user lookup fails', () => {
-    connectedTestRunner.runTestWithSetup('A failed lookup prevents access removal', () => {
-      interceptReviewUsers(() => [], { blockedUserUuid: secondUserUuid });
+  it('blocks the batch when a local user is missing', () => {
+    connectedTestRunner.runTestWithSetup('A missing user prevents access removal', () => {
+      interceptReviewUsers(() => [], { missingUserUuid: secondUserUuid });
       cy.intercept('POST', '**/users/external-changes/resolve', { body: {} }).as('resolveChanges');
       openPendingChanges();
       cy.getByDataCy('select-all').click();
       cy.getByDataCy('bulk-apply').click();
-      cy.wait('@blockedLookup');
+      cy.wait('@reviewUsers');
+      cy.getByDataCy('deletion-review-row').contains('tr', 'Test Bruger')
+        .find('app-chip .chip-success').should('contain', 'Klar');
       cy.getByDataCy('deletion-review-row').contains('tr', 'Eksempel Bruger')
         .find('app-chip .chip-error').should('contain', 'Blokeret');
       cy.getByDataCy('complete-batch-review').find('button').should('be.disabled');
@@ -324,7 +325,7 @@ describe('external-user-changes', () => {
       cy.getByDataCy('complete-user-review').should('contain', 'Fortsæt uden at overføre resterende roller');
       cy.getByDataCy('cancel-button').click();
       cy.get('@resolveChanges.all').should('have.length', 0);
-      cy.get('@lookupReviewUser.all').should('have.length', 1);
+      cy.get('@reviewUsers.all').should('have.length', 1);
       cy.getByDataCy('selection-count').should('contain', '1');
     });
   });

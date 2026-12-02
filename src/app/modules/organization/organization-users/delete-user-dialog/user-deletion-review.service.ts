@@ -1,43 +1,85 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, forkJoin, map, Observable, of, shareReplay, tap } from 'rxjs';
-import { userHasAnyAvailableRights } from 'src/app/shared/helpers/user-role.helpers';
 import {
-  adaptOrganizationUser,
-  ODataOrganizationUser,
-} from 'src/app/shared/models/organization/organization-user/organization-user.model';
+  type APIUserDeletionReviewAssignmentResponseDTO,
+  type APIUserDeletionReviewUserResponseDTO,
+  UsersInternalV2Service,
+} from 'src/app/api/v2';
+import { userHasAnyAvailableRights } from 'src/app/shared/helpers/user-role.helpers';
+import type { UserRoleAssignment } from 'src/app/shared/models/organization/organization-user/organization-user.model';
 import {
   type TransferRoleOptions,
   type UserDeletionReview,
+  type UserDeletionReviewBatch,
   type UserDeletionReviewState,
+  type UserDeletionReviewUser,
   UserDeletionReviewStatus,
 } from 'src/app/shared/models/organization/organization-user/user-deletion-review.types';
 import { RoleOptionTypeService } from 'src/app/shared/services/role-option-type.service';
 
+const blockedReview: UserDeletionReviewState = { status: UserDeletionReviewStatus.Blocked };
+
 @Injectable({ providedIn: 'root' })
 export class UserDeletionReviewService {
   constructor(
-    private readonly http: HttpClient,
+    private readonly usersApi: UsersInternalV2Service,
     private readonly roleOptions: RoleOptionTypeService,
   ) {}
 
-  public createReviews(organizationUuid: string, users: { userUuid: string; userName: string }[]): UserDeletionReview[] {
+  public createReviews(
+    organizationUuid: string,
+    users: { userUuid: string; userName: string }[],
+  ): UserDeletionReviewBatch {
     const options$ = this.loadRoleOptions(organizationUuid);
     const reviews = new Map<string, UserDeletionReview>();
-    return users.map(({ userUuid, userName }) => {
+    const reviewRows = users.map(({ userUuid, userName }) => {
       const existing = userUuid && reviews.get(userUuid);
       if (existing) return existing;
 
-      const state$ = new BehaviorSubject<UserDeletionReviewState>({ status: UserDeletionReviewStatus.Loading });
-      const review: UserDeletionReview = {
-        organizationUuid,
-        userName,
-        state$,
-        reload: () => this.loadReview(organizationUuid, userUuid, options$).pipe(tap((state) => state$.next(state))),
-      };
+      const review = this.createReview(organizationUuid, userUuid, userName, options$);
       if (userUuid) reviews.set(userUuid, review);
       return review;
     });
+
+    return {
+      reviews: reviewRows,
+      load: () => this.loadReviewBatch(organizationUuid, reviewRows, options$),
+    };
+  }
+
+  private createReview(
+    organizationUuid: string,
+    userUuid: string,
+    userName: string,
+    options$: Observable<TransferRoleOptions | null>,
+  ): UserDeletionReview {
+    const state$ = new BehaviorSubject<UserDeletionReviewState>({ status: UserDeletionReviewStatus.Loading });
+    return {
+      organizationUuid,
+      userUuid,
+      userName,
+      state$,
+      reload: () => this.loadReviewData(organizationUuid, userUuid ? [userUuid] : [], options$).pipe(
+        map(({ users, options }) => this.toReviewState(users.get(userUuid), userName, options)),
+        tap((state) => state$.next(state)),
+      ),
+    };
+  }
+
+  private loadReviewBatch(
+    organizationUuid: string,
+    reviews: UserDeletionReview[],
+    options$: Observable<TransferRoleOptions | null>,
+  ): Observable<void> {
+    const uniqueReviews = new Set(reviews);
+    const userUuids = Array.from(uniqueReviews, (review) => review.userUuid).filter(Boolean);
+    return this.loadReviewData(organizationUuid, userUuids, options$).pipe(
+      map(({ users, options }) => {
+        for (const review of uniqueReviews) {
+          review.state$.next(this.toReviewState(users.get(review.userUuid), review.userName, options));
+        }
+      }),
+    );
   }
 
   private loadRoleOptions(organizationUuid: string): Observable<TransferRoleOptions | null> {
@@ -53,51 +95,78 @@ export class UserDeletionReviewService {
     );
   }
 
-  private loadReview(
+  private loadReviewData(
     organizationUuid: string,
-    userUuid: string,
+    userUuids: string[],
     options$: Observable<TransferRoleOptions | null>,
-  ): Observable<UserDeletionReviewState> {
-    if (!userUuid) return of({ status: UserDeletionReviewStatus.Blocked });
+  ): Observable<{ users: Map<string, APIUserDeletionReviewUserResponseDTO>; options: TransferRoleOptions | null }> {
+    const unavailable = { users: new Map<string, APIUserDeletionReviewUserResponseDTO>(), options: null };
+    if (userUuids.length === 0) return of(unavailable);
 
-    return forkJoin({ user: this.lookupUser(organizationUuid, userUuid), options: options$ }).pipe(
-      map(({ user, options }): UserDeletionReviewState => {
-        if (!user || !options) return { status: UserDeletionReviewStatus.Blocked };
-        const hasRoles = userHasAnyAvailableRights(user, options.units, options.systems, options.contracts, options.dataProcessing);
-        return { status: UserDeletionReviewStatus.Ready, user, options, hasRoles };
-      }),
-      catchError(() => of<UserDeletionReviewState>({ status: UserDeletionReviewStatus.Blocked })),
+    return forkJoin({ users: this.lookupUsers(organizationUuid, userUuids), options: options$ }).pipe(
+      catchError(() => of(unavailable)),
     );
   }
 
-  private lookupUser(organizationUuid: string, userUuid: string): Observable<ODataOrganizationUser | undefined> {
-    const orgFilter = `Object/Organization/Uuid eq ${organizationUuid}`;
-    const role = 'Role($select=Name,Uuid,HasWriteAccess)';
-    const entity = 'Object($select=Name,Uuid)';
-    const expand = [
-      `OrganizationRights($filter=Organization/Uuid eq ${organizationUuid})`,
-      `OrganizationUnitRights($filter=${orgFilter};$expand=${role},${entity})`,
-      `ItSystemRights($filter=${orgFilter};$expand=${role},Object($select=ItSystem,Uuid;$expand=ItSystem($select=Name)))`,
-      `ItContractRights($filter=${orgFilter};$expand=${role},${entity})`,
-      `DataProcessingRegistrationRights($filter=${orgFilter};$expand=${role},${entity})`,
-    ].join(',');
-
-    return this.http
-      .get<{ value: Record<string, unknown>[] }>(`/odata/GetUsersByUuid(organizationUuid=${organizationUuid})`, {
-        params: { $filter: `Uuid eq ${userUuid}`, $expand: expand, $top: 1 },
-      })
-      .pipe(map(({ value }) => this.adaptReviewUser(value.find((user) => user['Uuid'] === userUuid))));
+  private lookupUsers(organizationUuid: string, userUuids: string[]): Observable<Map<string, APIUserDeletionReviewUserResponseDTO>> {
+    return this.usersApi.postSingleUsersInternalV2ReviewDeletion({
+      organizationUuid,
+      aPIUserDeletionReviewRequestDTO: { userUuids },
+    }).pipe(
+      map(({ users, missingUserUuids }) => {
+        const missing = new Set(missingUserUuids);
+        const found = new Map<string, APIUserDeletionReviewUserResponseDTO>();
+        for (const user of users ?? []) {
+          if (user.userUuid && !missing.has(user.userUuid)) found.set(user.userUuid, user);
+        }
+        return found;
+      }),
+    );
   }
 
-  private adaptReviewUser(user?: Record<string, unknown>): ODataOrganizationUser | undefined {
-    const requiredCollections = [
-      'OrganizationRights',
-      'OrganizationUnitRights',
-      'ItSystemRights',
-      'ItContractRights',
-      'DataProcessingRegistrationRights',
-    ];
-    if (!user || !requiredCollections.every((key) => Array.isArray(user[key]))) return undefined;
-    return adaptOrganizationUser(user);
+  private toReviewState(
+    response: APIUserDeletionReviewUserResponseDTO | undefined,
+    userName: string,
+    options: TransferRoleOptions | null,
+  ): UserDeletionReviewState {
+    if (!response || !options) return blockedReview;
+
+    const user = this.mapUser(response, userName);
+    if (!user) return blockedReview;
+
+    const hasRoles = userHasAnyAvailableRights(user, options.units, options.systems, options.contracts, options.dataProcessing);
+    return { status: UserDeletionReviewStatus.Ready, user, options, hasRoles };
+  }
+
+  private mapUser(response: APIUserDeletionReviewUserResponseDTO, userName: string): UserDeletionReviewUser | undefined {
+    const { userUuid, displayName } = response;
+    const units = this.mapAssignments(response.unitRights);
+    const systems = this.mapAssignments(response.systemRights);
+    const contracts = this.mapAssignments(response.contractRights);
+    const dataProcessing = this.mapAssignments(response.dataProcessingRights);
+    if (!userUuid || !units || !systems || !contracts || !dataProcessing) return undefined;
+
+    return {
+      Uuid: userUuid,
+      Name: displayName ?? userName,
+      OrganizationUnitRights: units,
+      ItSystemRights: systems,
+      ItContractRights: contracts,
+      DataProcessingRegistrationRights: dataProcessing,
+    };
+  }
+
+  private mapAssignments(assignments?: APIUserDeletionReviewAssignmentResponseDTO[] | null): UserRoleAssignment[] | undefined {
+    if (!Array.isArray(assignments)) return undefined;
+
+    const mapped: UserRoleAssignment[] = [];
+    for (const { assignmentId, roleUuid, roleName, entityUuid, entityName } of assignments) {
+      if (assignmentId == null || !roleUuid || !entityUuid) return undefined;
+      mapped.push({
+        role: { id: assignmentId, uuid: roleUuid, name: roleName ?? '' },
+        entity: { uuid: entityUuid, name: entityName ?? '' },
+      });
+    }
+    return mapped;
   }
 }

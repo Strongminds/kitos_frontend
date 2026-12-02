@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { from, mergeMap, takeUntil } from 'rxjs';
+import { takeUntil } from 'rxjs';
 import { BaseComponent } from 'src/app/shared/base/base.component';
 import { ButtonComponent } from 'src/app/shared/components/buttons/button/button.component';
 import { IconButtonComponent } from 'src/app/shared/components/buttons/icon-button/icon-button.component';
@@ -15,6 +15,7 @@ import { ParagraphComponent } from 'src/app/shared/components/paragraph/paragrap
 import { TableRowActionsComponent } from 'src/app/shared/components/table-row-actions/table-row-actions.component';
 import {
   type UserDeletionReview,
+  type UserDeletionReviewBatch,
   UserDeletionReviewStatus,
 } from 'src/app/shared/models/organization/organization-user/user-deletion-review.types';
 import { type ChipContent, ChipState } from 'src/app/shared/models/status/chip.types';
@@ -51,7 +52,7 @@ export class DeletionBatchReviewDialogComponent extends BaseComponent implements
   private readonly skipped = new Set<UserDeletionReview>();
 
   constructor(
-    @Inject(MAT_DIALOG_DATA) public readonly reviews: UserDeletionReview[],
+    @Inject(MAT_DIALOG_DATA) private readonly batch: UserDeletionReviewBatch,
     private readonly dialogRef: MatDialogRef<DeletionBatchReviewDialogComponent, boolean>,
     private readonly dialogOpener: DialogOpenerService,
   ) {
@@ -60,11 +61,12 @@ export class DeletionBatchReviewDialogComponent extends BaseComponent implements
 
   ngOnInit(): void {
     this.subscriptions.add(
-      from(new Set(this.reviews)).pipe(
-        mergeMap((review) => review.reload()),
-        takeUntil(this.dialogRef.beforeClosed()),
-      ).subscribe(),
+      this.batch.load().pipe(takeUntil(this.dialogRef.beforeClosed())).subscribe(),
     );
+  }
+
+  public get reviews(): UserDeletionReview[] {
+    return this.batch.reviews;
   }
 
   public canReview(review: UserDeletionReview): boolean {

@@ -1,11 +1,11 @@
 import { Observable, combineLatest, map } from 'rxjs';
 import { APIRoleOptionResponseDTO } from 'src/app/api/v2';
 import { BulkActionSection } from '../components/dialogs/bulk-action-dialog/bulk-action-dialog.component';
-import { ODataOrganizationUser, Right } from '../models/organization/organization-user/organization-user.model';
+import type { UserRoleAssignment, UserRoleAssignments } from '../models/organization/organization-user/organization-user.model';
 import { mapUserRightsToBulkOptions } from './user-role.helpers';
 
 export function getUserRoleSelectionDialogSections(
-  user$: Observable<ODataOrganizationUser>,
+  user$: Observable<UserRoleAssignments>,
   unitRoles$: Observable<Array<APIRoleOptionResponseDTO> | null>,
   contractRoles$: Observable<Array<APIRoleOptionResponseDTO> | null>,
   systemRoles$: Observable<Array<APIRoleOptionResponseDTO> | null>,
@@ -43,8 +43,8 @@ export function getUserRoleSelectionDialogSections(
   ] as BulkActionSection[];
 }
 
-export function filterNotAvailableUserRights(
-  userRights: Right[] | undefined,
+export function filterNotAvailableUserRights<Assignment extends UserRoleAssignment>(
+  userRights: Assignment[] | undefined,
   roles: APIRoleOptionResponseDTO[] | null | undefined
 ) {
   if (!userRights || !roles) return [];
@@ -53,9 +53,9 @@ export function filterNotAvailableUserRights(
 }
 
 function getAvailableRoles$(
-  user$: Observable<ODataOrganizationUser>,
+  user$: Observable<UserRoleAssignments>,
   roles$: Observable<Array<APIRoleOptionResponseDTO> | null>,
-  getRights: (user: ODataOrganizationUser) => Right[]
+  getRights: (user: UserRoleAssignments) => UserRoleAssignment[]
 ): Observable<ReturnType<typeof mapUserRightsToBulkOptions>> {
   return combineLatest([user$, roles$]).pipe(
     map(([user, roles]) => {

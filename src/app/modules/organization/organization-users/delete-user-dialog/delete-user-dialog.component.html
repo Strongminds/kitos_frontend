@@ -13,7 +13,7 @@
           }
           @case ('ready') {
             <app-paragraph [displayFlex]="false" i18n>
-              Gennemgå sletningen af <strong>{{ getUserName(state.user) }}</strong> fra
+              Gennemgå sletningen af <strong>{{ state.user.Name }}</strong> fra
               <strong>{{ organizationName$ | async }}</strong>.
             </app-paragraph>
             @if (state.hasRoles) {

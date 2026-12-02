@@ -1,6 +1,6 @@
 import { mapStartPreferenceChoiceFromV1, StartPreferenceChoice } from './start-preference.model';
 
-export interface ODataOrganizationUser {
+export interface ODataOrganizationUser extends UserRoleAssignments<Right> {
   id: string;
   Uuid: string;
   Name: string;
@@ -19,18 +19,24 @@ export interface ODataOrganizationUser {
   IsSystemModuleAdmin: boolean;
   DefaultStartPreference: StartPreferenceChoice | undefined;
   Roles: string;
-  OrganizationUnitRights: Right[];
-  ItSystemRights: Right[];
-  ItContractRights: Right[];
-  DataProcessingRegistrationRights: Right[];
   CreatedAt: string | undefined;
   LastLogin: string | undefined;
 }
 
-export interface Right {
-  id: string;
+export interface UserRoleAssignments<Assignment extends UserRoleAssignment = UserRoleAssignment> {
+  OrganizationUnitRights: Assignment[];
+  ItSystemRights: Assignment[];
+  ItContractRights: Assignment[];
+  DataProcessingRegistrationRights: Assignment[];
+}
+
+export interface UserRoleAssignment {
   role: { name: string; uuid: string; id: number };
   entity: { name: string; uuid: string };
+}
+
+export interface Right extends UserRoleAssignment {
+  id: string;
   writeAccess: boolean;
 }
 

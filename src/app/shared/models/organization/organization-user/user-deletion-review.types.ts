@@ -1,6 +1,11 @@
 import type { BehaviorSubject, Observable } from 'rxjs';
 import type { APIRoleOptionResponseDTO } from 'src/app/api/v2';
-import type { ODataOrganizationUser } from './organization-user.model';
+import type { UserRoleAssignments } from './organization-user.model';
+
+export interface UserDeletionReviewUser extends UserRoleAssignments {
+  Uuid: string;
+  Name: string;
+}
 
 export interface TransferRoleOptions {
   units: APIRoleOptionResponseDTO[];
@@ -19,16 +24,22 @@ export type UserDeletionReviewState =
   | { status: typeof UserDeletionReviewStatus.Loading | typeof UserDeletionReviewStatus.Blocked }
   | {
       status: typeof UserDeletionReviewStatus.Ready;
-      user: ODataOrganizationUser;
+      user: UserDeletionReviewUser;
       options: TransferRoleOptions;
       hasRoles: boolean;
     };
 
 export interface UserDeletionReview {
   organizationUuid: string;
+  userUuid: string;
   userName: string;
   state$: BehaviorSubject<UserDeletionReviewState>;
   reload: () => Observable<UserDeletionReviewState>;
+}
+
+export interface UserDeletionReviewBatch {
+  reviews: UserDeletionReview[];
+  load: () => Observable<void>;
 }
 
 export const UserDeletionReviewDecision = {

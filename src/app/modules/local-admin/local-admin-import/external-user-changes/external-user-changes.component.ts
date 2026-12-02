@@ -312,14 +312,14 @@ export class ExternalUserChangesComponent extends BaseComponent implements OnIni
       userUuid,
       userName: userName || email || uuid,
     }));
-    const reviews = this.deletionReview.createReviews(organizationUuid, users);
-    const reviewDialog = reviews.length === 1
-      ? this.dialogOpener.openUserDeletionReview(reviews[0])
-      : this.dialog.open<DeletionBatchReviewDialogComponent, typeof reviews, boolean>(DeletionBatchReviewDialogComponent, {
+    const batch = this.deletionReview.createReviews(organizationUuid, users);
+    const reviewDialog = batch.reviews.length === 1
+      ? this.dialogOpener.openUserDeletionReview(batch.reviews[0])
+      : this.dialog.open<DeletionBatchReviewDialogComponent, typeof batch, boolean>(DeletionBatchReviewDialogComponent, {
           width: '980px',
           maxWidth: '95vw',
           maxHeight: '90vh',
-          data: reviews,
+          data: batch,
           ariaLabel: $localize`Gennemgå sletninger`,
         });
 
@@ -488,7 +488,7 @@ export class ExternalUserChangesComponent extends BaseComponent implements OnIni
     this.applySelection(this.selectedChangeUuids);
     this.subscriptions.add(
       this.api
-        .postSingleExternalUserChangesInternalV2ResolveBatch({
+        .postManyExternalUserChangesInternalV2ResolveBatch({
           organizationUuid,
           aPIBulkResolutionRequest: { changeUuids, apply },
         })

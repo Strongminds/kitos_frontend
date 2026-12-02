@@ -134,7 +134,9 @@ export class GdprPersonalDataDeletionSectionComponent extends BaseAccordionCompo
   public changeCapability(capability: APIPersonalDataDeletionCapabilityChoice | null): void {
     if (!this.canModify) return;
     this.updateEnabledState(capability);
-    const gdpr: APIGDPRWriteRequestDTO = { personalDataDeletionCapability: capability };
+    const gdpr: APIGDPRWriteRequestDTO = {};
+    // The PATCH endpoint accepts an explicit null to clear the capability.
+    Object.assign(gdpr, { personalDataDeletionCapability: capability });
     if (!supportsPersonalDataDeletion(capability)) this.clearDeletionDetails(gdpr);
     this.store.dispatch(ITSystemUsageActions.patchITSystemUsage({ gdpr }));
   }

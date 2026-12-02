@@ -16,7 +16,7 @@ import { IconConfirmationDialogComponent } from '../components/dialogs/icon-conf
 import { GlobalOptionTypeDialogComponent } from '../components/global-option-type-view/global-option-type-dialog/global-option-type-dialog.component';
 import { MAX_DIALOG_HEIGHT } from '../constants/constants';
 import { GlobalAdminOptionType } from '../models/options/global-admin-option-type.model';
-import { ODataOrganizationUser } from '../models/organization/organization-user/organization-user.model';
+import type { ODataOrganizationUser } from '../models/organization/organization-user/organization-user.model';
 import { SupplierContractsDialogComponent } from 'src/app/modules/it-contracts/it-contract-supplier/supplier-contracts-dialog/supplier-contracts-dialog.component';
 import { SupplierContract } from '../models/it-contract/it-contract-supplier.model';
 import { getUserRoleSelectionDialogSections } from '../helpers/bulk-action.helpers';
@@ -109,7 +109,7 @@ export class DialogOpenerService {
 
   private transferReviewedRoles(
     review: UserDeletionReview,
-    user: ODataOrganizationUser,
+    user: Pick<ODataOrganizationUser, 'Uuid'>,
     result: BulkActionResult,
     dialogRef: UserRoleTransferDialogRef,
   ): void {
@@ -195,7 +195,7 @@ export class DialogOpenerService {
     return this.dialog.open(BulkActionDialogComponent, { ...defaultDialogMaxSize, width: '50%' });
   }
 
-  public openUserRoleSelectionDialog(user: ODataOrganizationUser) {
+  public openUserRoleSelectionDialog(user: Pick<ODataOrganizationUser, 'Uuid'>) {
     const dialogRef = this.openBulkActionDialog();
 
     const instance = dialogRef.componentInstance;
@@ -207,7 +207,7 @@ export class DialogOpenerService {
   }
 
   public openUserRoleTransferDialog(
-    user: ODataOrganizationUser,
+    user: Pick<ODataOrganizationUser, 'Uuid'>,
     sections: BulkActionSection[],
     transfer: (result: BulkActionResult, dialogRef: UserRoleTransferDialogRef) => void,
   ): UserRoleTransferDialogRef {
