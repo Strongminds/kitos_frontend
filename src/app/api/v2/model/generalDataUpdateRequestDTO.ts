@@ -60,6 +60,10 @@ export interface APIGeneralDataUpdateRequestDTO {
     systemUsageCriticalityLevelUuid?: string | null;
     criticalityLevelDocumentation?: APISimpleLinkDTO;
     /**
+     * Note about the criticality of this system usage.  Max length: 1000
+     */
+    criticalityNote?: string | null;
+    /**
      * The general purpose of this system usage.  Max length: 1000
      */
     purpose?: string | null;
