@@ -66,6 +66,7 @@ import {
   selectITSystemUsageEnableAndRecommendedCatalogArchiveDutyComment,
   selectITSystemUsageEnableAndRecommendedContainsAITechnology,
   selectITSystemUsageEnableAndRecommendedCriticalityFieldsLastChanged,
+  selectITSystemUsageEnableAndRecommendedCriticalityNote,
   selectITSystemUsageEnableAndRecommendedDataClassification,
   selectITSystemUsageEnableAndRecommendedDataProcessing,
   selectITSystemUsageEnableAndRecommendedDescription,
@@ -340,6 +341,9 @@ export class GridUIConfigService {
       this.store
         .select(selectITSystemUsageEnableAndRecommendedCriticalityFieldsLastChanged)
         .pipe(mapUIConfigStatusToEnabled(), shouldEnable([UsageFields.CriticalityFieldsLastChanged])),
+      this.store
+        .select(selectITSystemUsageEnableAndRecommendedCriticalityNote)
+        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([UsageFields.CriticalityNote])),
 
       //Contracts
       combineAND([

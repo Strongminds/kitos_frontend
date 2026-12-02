@@ -3638,6 +3638,9 @@
       <trans-unit id="5362915117064427453" datatype="html">
         <source>Reference for kritikalitetsvurdering</source>
       </trans-unit>
+      <trans-unit id="8675811926143320090" datatype="html">
+        <source>Kritikalitetsnote</source>
+      </trans-unit>
       <trans-unit id="6582475164338129292" datatype="html">
         <source>Systemanvendelse</source>
       </trans-unit>

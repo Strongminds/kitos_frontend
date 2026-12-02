@@ -53,6 +53,7 @@ import {
   selectITSystemUsageEnableAndRecommendedLicensingAndCodeModels,
   selectITSystemUsageEnableAndRecommendedLifeCycleStatus,
   selectITSystemUsageEnableAndRecommendedCriticalityLevelDocumentation,
+  selectITSystemUsageEnableAndRecommendedCriticalityNote,
   selectITSystemUsageEnableAndRecommendedFrontPageUsagePeriod,
   selectITSystemUsageEnableAndRecommendedGeneralPurpose,
   selectITSystemUsageEnableAndRecommendedName,
@@ -127,6 +128,7 @@ export function getItSystemUsageRecommendedTabBadges(
     generalField(selectITSystemUsageEnableAndRecommendedCriticalityLevelDocumentation, (g) =>
       hasValue(g?.criticalityLevelDocumentation),
     ),
+    generalField(selectITSystemUsageEnableAndRecommendedCriticalityNote, (g) => hasText(g?.criticalityNote)),
     generalField(selectITSystemUsageEnableAndRecommendedLifeCycleStatus, (g) => hasValue(g?.validity.lifeCycleStatus)),
     generalField(selectITSystemUsageEnableAndRecommendedFrontPageUsagePeriod, (g) => hasValue(g?.validity.validFrom)),
     generalField(selectITSystemUsageEnableAndRecommendedFrontPageUsagePeriod, (g) => hasValue(g?.validity.validTo)),

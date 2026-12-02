@@ -7761,6 +7761,10 @@
         <source>Reference for kritikalitetsvurdering</source>
         <target state="new">Reference for kritikalitetsvurdering</target>
       </trans-unit>
+      <trans-unit id="8675811926143320090" datatype="html">
+        <source>Kritikalitetsnote</source>
+        <target state="new">Kritikalitetsnote</target>
+      </trans-unit>
       <trans-unit id="6778544494529637057" datatype="html">
         <source>Under afprøvning</source>
         <target state="new">Under afprøvning</target>

@@ -60,6 +60,10 @@ export interface APIGeneralDataResponseDTO {
     systemUsageCriticalityLevel?: APIIdentityNamePairResponseDTO;
     criticalityLevelDocumentation?: APISimpleLinkDTO;
     /**
+     * Note about the criticality of this system usage.
+     */
+    criticalityNote?: string | null;
+    /**
      * Gets or sets the purpose associated with the system usage.
      */
     purpose?: string | null;

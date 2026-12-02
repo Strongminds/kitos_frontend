@@ -210,6 +210,17 @@
           (clearClick)="resetCriticalityLevelDocumentation()"
         ></app-edit-url-section>
       }
+      @if (criticalityNoteEnabled$ | async) {
+        <app-textarea
+          class="full-width"
+          text="Kritikalitetsnote"
+          i18n-text
+          [formGroup]="itSystemCriticalityForm"
+          formName="criticalityNote"
+          [recommended]="(criticalityNoteRecommended$ | async) === true"
+          (validatedValueChange)="patchGeneral({ criticalityNote: $event.value || null }, $event)"
+        ></app-textarea>
+      }
     </form>
   </app-card>
 }

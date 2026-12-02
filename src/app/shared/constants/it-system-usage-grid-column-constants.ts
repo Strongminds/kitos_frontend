@@ -64,6 +64,7 @@ export const SystemUsageCriticalityLevelName = 'SystemUsageCriticalityLevelName'
 export const TechnicalSystemTypeNamesAsCsv = 'TechnicalSystemTypeNamesAsCsv';
 export const IsSociallyCritical = 'IsSociallyCritical';
 export const CriticalityFieldsLastChanged = 'CriticalityFieldsLastChanged';
+export const CriticalityNote = 'CriticalityNote';
 export const IsDataProcessingAgreementRequired = 'IsDataProcessingAgreementRequired';
 export const ItInterfaceIdsAsCsv = 'ItInterfaceIdsAsCsv';
 export const ItInterfaceVersionsAsCsv = 'ItInterfaceVersionsAsCsv';
