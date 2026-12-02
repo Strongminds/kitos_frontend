@@ -29,6 +29,10 @@ import { APIUpdateUserRequestDTO } from '../model/aPIUpdateUserRequestDTO';
 // @ts-ignore
 import { APIUserCollectionPermissionsResponseDTO } from '../model/aPIUserCollectionPermissionsResponseDTO';
 // @ts-ignore
+import { APIUserDeletionReviewRequestDTO } from '../model/aPIUserDeletionReviewRequestDTO';
+// @ts-ignore
+import { APIUserDeletionReviewResponseDTO } from '../model/aPIUserDeletionReviewResponseDTO';
+// @ts-ignore
 import { APIUserIsPartOfCurrentOrgResponseDTO } from '../model/aPIUserIsPartOfCurrentOrgResponseDTO';
 // @ts-ignore
 import { APIUserResponseDTO } from '../model/aPIUserResponseDTO';
@@ -84,6 +88,13 @@ export interface PostSingleUsersInternalV2CopyRolesRequestParams {
 export interface PostSingleUsersInternalV2CreateUserRequestParams {
     organizationUuid: string;
     aPICreateUserRequestDTO?: APICreateUserRequestDTO;
+}
+
+export interface PostSingleUsersInternalV2ReviewDeletionRequestParams {
+    /** The organization whose users and assignments are reviewed. */
+    organizationUuid: string;
+    /** One or more user UUIDs to review. Duplicate UUIDs are processed once. */
+    aPIUserDeletionReviewRequestDTO: APIUserDeletionReviewRequestDTO;
 }
 
 export interface PostSingleUsersInternalV2SendNotificationRequestParams {
@@ -812,6 +823,87 @@ export class UsersInternalV2Service {
             {
                 context: localVarHttpContext,
                 body: aPICreateUserRequestDTO,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Gets current transferable role assignments for users being reviewed for deletion.
+     * Send the returned assignmentId as roleId when transferring an assignment.
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public postSingleUsersInternalV2ReviewDeletion(requestParameters: PostSingleUsersInternalV2ReviewDeletionRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<APIUserDeletionReviewResponseDTO>;
+    public postSingleUsersInternalV2ReviewDeletion(requestParameters: PostSingleUsersInternalV2ReviewDeletionRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<APIUserDeletionReviewResponseDTO>>;
+    public postSingleUsersInternalV2ReviewDeletion(requestParameters: PostSingleUsersInternalV2ReviewDeletionRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<APIUserDeletionReviewResponseDTO>>;
+    public postSingleUsersInternalV2ReviewDeletion(requestParameters: PostSingleUsersInternalV2ReviewDeletionRequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
+        const organizationUuid = requestParameters.organizationUuid;
+        if (organizationUuid === null || organizationUuid === undefined) {
+            throw new Error('Required parameter organizationUuid was null or undefined when calling postSingleUsersInternalV2ReviewDeletion.');
+        }
+        const aPIUserDeletionReviewRequestDTO = requestParameters.aPIUserDeletionReviewRequestDTO;
+        if (aPIUserDeletionReviewRequestDTO === null || aPIUserDeletionReviewRequestDTO === undefined) {
+            throw new Error('Required parameter aPIUserDeletionReviewRequestDTO was null or undefined when calling postSingleUsersInternalV2ReviewDeletion.');
+        }
+
+        let localVarHeaders = this.defaultHeaders;
+
+        let localVarCredential: string | undefined;
+        // authentication (Bearer) required
+        localVarCredential = this.configuration.lookupCredential('Bearer');
+        if (localVarCredential) {
+            localVarHeaders = localVarHeaders.set('Authorization', 'Bearer ' + localVarCredential);
+        }
+
+        let localVarHttpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+        if (localVarHttpHeaderAcceptSelected === undefined) {
+            // to determine the Accept header
+            const httpHeaderAccepts: string[] = [
+                'application/json'
+            ];
+            localVarHttpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        }
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        let localVarHttpContext: HttpContext | undefined = options && options.context;
+        if (localVarHttpContext === undefined) {
+            localVarHttpContext = new HttpContext();
+        }
+
+
+        // to determine the Content-Type header
+        const consumes: string[] = [
+            'application/json'
+        ];
+        const httpContentTypeSelected: string | undefined = this.configuration.selectHeaderContentType(consumes);
+        if (httpContentTypeSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Content-Type', httpContentTypeSelected);
+        }
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/api/v2/internal/organization/${this.configuration.encodeParam({name: "organizationUuid", value: organizationUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/users/deletion-review`;
+        return this.httpClient.request<APIUserDeletionReviewResponseDTO>('post', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                body: aPIUserDeletionReviewRequestDTO,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,

@@ -9,14 +9,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { APIExternalUserChangeType } from './externalUserChangeType';
 
 
-export interface APIExternalUserChangeInput { 
-    externalMessageId?: string | null;
-    organizationUuid?: string;
-    externalUserUuid?: string;
-    changeType?: APIExternalUserChangeType;
-    occurredAt?: string | null;
+export interface APIUserDeletionReviewRequestDTO { 
+    userUuids: Array<string>;
 }
 

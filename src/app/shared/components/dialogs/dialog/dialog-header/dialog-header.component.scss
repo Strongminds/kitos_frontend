@@ -21,17 +21,34 @@
 
   &.nested {
     justify-content: center;
-    position: relative;
+    padding-inline: theme.$padding-medium;
+
+    .container {
+      min-width: 0;
+    }
 
     h3 {
       flex-grow: 1;
+      min-width: 0;
       text-align: center;
     }
 
+    .arrow-button,
+    .close-button {
+      flex: none;
+    }
+
     .arrow-button {
-      position: absolute;
-      left: theme.$padding-medium;
-      margin-right: 0;
+      margin-inline-end: auto;
+    }
+
+    .close-button {
+      position: static;
+      margin-inline-start: auto;
+    }
+
+    .hide-help-button {
+      display: none;
     }
   }
 }

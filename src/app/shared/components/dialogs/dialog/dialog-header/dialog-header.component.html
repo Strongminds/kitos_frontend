@@ -1,7 +1,7 @@
 <ng-container>
   @if (title) {
     <div class="header" [ngClass]="{ nested: nested }">
-      @if (nested) {
+      @if (nested && closable) {
         <app-button class="arrow-button" buttonStyle="tertiary" (buttonClick)="close()">
           <app-arrow-left-icon></app-arrow-left-icon>
         </app-button>
@@ -23,12 +23,19 @@
         </h3>
         <app-help-button [helpTextKey]="helpText" [ngClass]="{ 'hide-help-button': !helpText }"></app-help-button>
       </div>
+      @if (nested && closable) {
+        <ng-container *ngTemplateOutlet="closeButton"></ng-container>
+      }
     </div>
   }
 </ng-container>
 
-@if (closable) {
+@if (closable && (!title || !nested)) {
+  <ng-container *ngTemplateOutlet="closeButton"></ng-container>
+}
+
+<ng-template #closeButton>
   <app-button class="close-button" buttonStyle="tertiary" (buttonClick)="close()"
     ><app-x-icon></app-x-icon
   ></app-button>
-}
+</ng-template>
