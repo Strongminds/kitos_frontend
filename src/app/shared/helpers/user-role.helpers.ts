@@ -3,7 +3,12 @@ import {
   BulkActionOption,
   BulkActionResult,
 } from '../components/dialogs/bulk-action-dialog/bulk-action-dialog.component';
-import { ODataOrganizationUser, Right } from '../models/organization/organization-user/organization-user.model';
+import type {
+  ODataOrganizationUser,
+  Right,
+  UserRoleAssignment,
+  UserRoleAssignments,
+} from '../models/organization/organization-user/organization-user.model';
 import { RegistrationEntityTypes } from '../models/registrations/registration-entity-categories.model';
 
 export function getRights(user: ODataOrganizationUser, entityType: RegistrationEntityTypes): Right[] {
@@ -52,13 +57,13 @@ export function getTypeTitleNameByType(entityType: RegistrationEntityTypes): str
 }
 
 export function userHasAnyAvailableRights(
-  user: ODataOrganizationUser,
+  user: UserRoleAssignments,
   availableUnitRoles: APIRoleOptionResponseDTO[] | null | undefined,
   availableSystemRoles: APIRoleOptionResponseDTO[] | null | undefined,
   availableContractRoles: APIRoleOptionResponseDTO[] | null | undefined,
   availableDprRoles: APIRoleOptionResponseDTO[] | null | undefined,
 ): boolean {
-  const hasMatchingRight = (rights: Right[] | undefined, roles: APIRoleOptionResponseDTO[] | null | undefined) => {
+  const hasMatchingRight = (rights: UserRoleAssignment[] | undefined, roles: APIRoleOptionResponseDTO[] | null | undefined) => {
     if (!rights || !roles) return false;
     const allowedRoleUuids = new Set(roles.map((r) => r.uuid));
     return rights.some((r) => allowedRoleUuids.has(r.role.uuid));
@@ -76,7 +81,7 @@ export function roleToCopyRoleRequestDTO(user: ODataOrganizationUser, role: Righ
   return { userUuid: user.Uuid, roleId: role.role.id, entityUuid: role.entity.uuid };
 }
 
-export function mapUserRightsToBulkOptions(rights: Right[]): BulkActionOption[] {
+export function mapUserRightsToBulkOptions(rights: UserRoleAssignment[]): BulkActionOption[] {
   return rights.map((right) => ({
     id: right.role.id,
     name: right.entity.name,
@@ -86,7 +91,7 @@ export function mapUserRightsToBulkOptions(rights: Right[]): BulkActionOption[] 
 
 export function getRoleActionRequest(
   result: BulkActionResult,
-  user: ODataOrganizationUser,
+  user: Pick<ODataOrganizationUser, 'Uuid'>,
 ): APIMutateUserRightsRequestDTO {
   return {
     unitRights: mapBulkActionResultsToMutateRightRequestDTOs(result, 'organization-unit', user),
@@ -99,7 +104,7 @@ export function getRoleActionRequest(
 function mapBulkActionResultsToMutateRightRequestDTOs(
   result: BulkActionResult,
   type: RegistrationEntityTypes,
-  user: ODataOrganizationUser,
+  user: Pick<ODataOrganizationUser, 'Uuid'>,
 ): APIMutateRightRequestDTO[] {
   if (!result.selectedEntityId) {
     throw new Error('Selected entity ID is undefined');

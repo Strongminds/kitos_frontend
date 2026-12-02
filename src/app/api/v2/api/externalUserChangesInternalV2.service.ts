@@ -21,6 +21,14 @@ import { Observable }                                        from 'rxjs';
 // @ts-ignore
 import { APIBulkResolutionRequest } from '../model/aPIBulkResolutionRequest';
 // @ts-ignore
+import { APIExternalUserChangeBatchResponse } from '../model/aPIExternalUserChangeBatchResponse';
+// @ts-ignore
+import { APIExternalUserChangeListResponse } from '../model/aPIExternalUserChangeListResponse';
+// @ts-ignore
+import { APIExternalUserChangePendingCountResponse } from '../model/aPIExternalUserChangePendingCountResponse';
+// @ts-ignore
+import { APIExternalUserChangeResponse } from '../model/aPIExternalUserChangeResponse';
+// @ts-ignore
 import { APIExternalUserChangeStatus } from '../model/aPIExternalUserChangeStatus';
 
 // @ts-ignore
@@ -48,6 +56,11 @@ export interface GetSingleExternalUserChangesInternalV2PendingCountRequestParams
     organizationUuid: string;
 }
 
+export interface PostManyExternalUserChangesInternalV2ResolveBatchRequestParams {
+    organizationUuid: string;
+    aPIBulkResolutionRequest?: APIBulkResolutionRequest;
+}
+
 export interface PostSingleExternalUserChangesInternalV2ApplyRequestParams {
     organizationUuid: string;
     changeUuid: string;
@@ -56,11 +69,6 @@ export interface PostSingleExternalUserChangesInternalV2ApplyRequestParams {
 export interface PostSingleExternalUserChangesInternalV2DismissRequestParams {
     organizationUuid: string;
     changeUuid: string;
-}
-
-export interface PostSingleExternalUserChangesInternalV2ResolveBatchRequestParams {
-    organizationUuid: string;
-    aPIBulkResolutionRequest?: APIBulkResolutionRequest;
 }
 
 
@@ -129,13 +137,14 @@ export class ExternalUserChangesInternalV2Service {
     }
 
     /**
+     * Gets the details of an external user change.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getSingleExternalUserChangesInternalV2Detail(requestParameters: GetSingleExternalUserChangesInternalV2DetailRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any>;
-    public getSingleExternalUserChangesInternalV2Detail(requestParameters: GetSingleExternalUserChangesInternalV2DetailRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<any>>;
-    public getSingleExternalUserChangesInternalV2Detail(requestParameters: GetSingleExternalUserChangesInternalV2DetailRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<any>>;
+    public getSingleExternalUserChangesInternalV2Detail(requestParameters: GetSingleExternalUserChangesInternalV2DetailRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<APIExternalUserChangeResponse>;
+    public getSingleExternalUserChangesInternalV2Detail(requestParameters: GetSingleExternalUserChangesInternalV2DetailRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<APIExternalUserChangeResponse>>;
+    public getSingleExternalUserChangesInternalV2Detail(requestParameters: GetSingleExternalUserChangesInternalV2DetailRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<APIExternalUserChangeResponse>>;
     public getSingleExternalUserChangesInternalV2Detail(requestParameters: GetSingleExternalUserChangesInternalV2DetailRequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
         const organizationUuid = requestParameters.organizationUuid;
         if (organizationUuid === null || organizationUuid === undefined) {
@@ -185,7 +194,7 @@ export class ExternalUserChangesInternalV2Service {
         }
 
         let localVarPath = `/api/v2/internal/organization/${this.configuration.encodeParam({name: "organizationUuid", value: organizationUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/users/external-changes/${this.configuration.encodeParam({name: "changeUuid", value: changeUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
-        return this.httpClient.request<any>('get', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<APIExternalUserChangeResponse>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,
@@ -198,13 +207,14 @@ export class ExternalUserChangesInternalV2Service {
     }
 
     /**
+     * Lists external user changes for an organization.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getSingleExternalUserChangesInternalV2List(requestParameters: GetSingleExternalUserChangesInternalV2ListRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any>;
-    public getSingleExternalUserChangesInternalV2List(requestParameters: GetSingleExternalUserChangesInternalV2ListRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<any>>;
-    public getSingleExternalUserChangesInternalV2List(requestParameters: GetSingleExternalUserChangesInternalV2ListRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<any>>;
+    public getSingleExternalUserChangesInternalV2List(requestParameters: GetSingleExternalUserChangesInternalV2ListRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<APIExternalUserChangeListResponse>;
+    public getSingleExternalUserChangesInternalV2List(requestParameters: GetSingleExternalUserChangesInternalV2ListRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<APIExternalUserChangeListResponse>>;
+    public getSingleExternalUserChangesInternalV2List(requestParameters: GetSingleExternalUserChangesInternalV2ListRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<APIExternalUserChangeListResponse>>;
     public getSingleExternalUserChangesInternalV2List(requestParameters: GetSingleExternalUserChangesInternalV2ListRequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
         const organizationUuid = requestParameters.organizationUuid;
         if (organizationUuid === null || organizationUuid === undefined) {
@@ -287,7 +297,7 @@ export class ExternalUserChangesInternalV2Service {
         }
 
         let localVarPath = `/api/v2/internal/organization/${this.configuration.encodeParam({name: "organizationUuid", value: organizationUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/users/external-changes`;
-        return this.httpClient.request<any>('get', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<APIExternalUserChangeListResponse>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 params: localVarQueryParameters,
@@ -301,13 +311,14 @@ export class ExternalUserChangesInternalV2Service {
     }
 
     /**
+     * Gets the number of unresolved external user changes for an organization.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getSingleExternalUserChangesInternalV2PendingCount(requestParameters: GetSingleExternalUserChangesInternalV2PendingCountRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any>;
-    public getSingleExternalUserChangesInternalV2PendingCount(requestParameters: GetSingleExternalUserChangesInternalV2PendingCountRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<any>>;
-    public getSingleExternalUserChangesInternalV2PendingCount(requestParameters: GetSingleExternalUserChangesInternalV2PendingCountRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<any>>;
+    public getSingleExternalUserChangesInternalV2PendingCount(requestParameters: GetSingleExternalUserChangesInternalV2PendingCountRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<APIExternalUserChangePendingCountResponse>;
+    public getSingleExternalUserChangesInternalV2PendingCount(requestParameters: GetSingleExternalUserChangesInternalV2PendingCountRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<APIExternalUserChangePendingCountResponse>>;
+    public getSingleExternalUserChangesInternalV2PendingCount(requestParameters: GetSingleExternalUserChangesInternalV2PendingCountRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<APIExternalUserChangePendingCountResponse>>;
     public getSingleExternalUserChangesInternalV2PendingCount(requestParameters: GetSingleExternalUserChangesInternalV2PendingCountRequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
         const organizationUuid = requestParameters.organizationUuid;
         if (organizationUuid === null || organizationUuid === undefined) {
@@ -353,7 +364,7 @@ export class ExternalUserChangesInternalV2Service {
         }
 
         let localVarPath = `/api/v2/internal/organization/${this.configuration.encodeParam({name: "organizationUuid", value: organizationUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/users/external-changes/pending-count`;
-        return this.httpClient.request<any>('get', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<APIExternalUserChangePendingCountResponse>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 responseType: <any>responseType_,
@@ -366,155 +377,18 @@ export class ExternalUserChangesInternalV2Service {
     }
 
     /**
+     * Applies or dismisses a batch of external user changes, returning a result for each item.
      * @param requestParameters
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public postSingleExternalUserChangesInternalV2Apply(requestParameters: PostSingleExternalUserChangesInternalV2ApplyRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any>;
-    public postSingleExternalUserChangesInternalV2Apply(requestParameters: PostSingleExternalUserChangesInternalV2ApplyRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<any>>;
-    public postSingleExternalUserChangesInternalV2Apply(requestParameters: PostSingleExternalUserChangesInternalV2ApplyRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<any>>;
-    public postSingleExternalUserChangesInternalV2Apply(requestParameters: PostSingleExternalUserChangesInternalV2ApplyRequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
+    public postManyExternalUserChangesInternalV2ResolveBatch(requestParameters: PostManyExternalUserChangesInternalV2ResolveBatchRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<Array<APIExternalUserChangeBatchResponse>>;
+    public postManyExternalUserChangesInternalV2ResolveBatch(requestParameters: PostManyExternalUserChangesInternalV2ResolveBatchRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<Array<APIExternalUserChangeBatchResponse>>>;
+    public postManyExternalUserChangesInternalV2ResolveBatch(requestParameters: PostManyExternalUserChangesInternalV2ResolveBatchRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<Array<APIExternalUserChangeBatchResponse>>>;
+    public postManyExternalUserChangesInternalV2ResolveBatch(requestParameters: PostManyExternalUserChangesInternalV2ResolveBatchRequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
         const organizationUuid = requestParameters.organizationUuid;
         if (organizationUuid === null || organizationUuid === undefined) {
-            throw new Error('Required parameter organizationUuid was null or undefined when calling postSingleExternalUserChangesInternalV2Apply.');
-        }
-        const changeUuid = requestParameters.changeUuid;
-        if (changeUuid === null || changeUuid === undefined) {
-            throw new Error('Required parameter changeUuid was null or undefined when calling postSingleExternalUserChangesInternalV2Apply.');
-        }
-
-        let localVarHeaders = this.defaultHeaders;
-
-        let localVarCredential: string | undefined;
-        // authentication (Bearer) required
-        localVarCredential = this.configuration.lookupCredential('Bearer');
-        if (localVarCredential) {
-            localVarHeaders = localVarHeaders.set('Authorization', 'Bearer ' + localVarCredential);
-        }
-
-        let localVarHttpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
-        if (localVarHttpHeaderAcceptSelected === undefined) {
-            // to determine the Accept header
-            const httpHeaderAccepts: string[] = [
-                'application/json'
-            ];
-            localVarHttpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        }
-        if (localVarHttpHeaderAcceptSelected !== undefined) {
-            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
-        }
-
-        let localVarHttpContext: HttpContext | undefined = options && options.context;
-        if (localVarHttpContext === undefined) {
-            localVarHttpContext = new HttpContext();
-        }
-
-
-        let responseType_: 'text' | 'json' | 'blob' = 'json';
-        if (localVarHttpHeaderAcceptSelected) {
-            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
-                responseType_ = 'text';
-            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
-                responseType_ = 'json';
-            } else {
-                responseType_ = 'blob';
-            }
-        }
-
-        let localVarPath = `/api/v2/internal/organization/${this.configuration.encodeParam({name: "organizationUuid", value: organizationUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/users/external-changes/${this.configuration.encodeParam({name: "changeUuid", value: changeUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/apply`;
-        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
-            {
-                context: localVarHttpContext,
-                responseType: <any>responseType_,
-                withCredentials: this.configuration.withCredentials,
-                headers: localVarHeaders,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
-
-    /**
-     * @param requestParameters
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public postSingleExternalUserChangesInternalV2Dismiss(requestParameters: PostSingleExternalUserChangesInternalV2DismissRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any>;
-    public postSingleExternalUserChangesInternalV2Dismiss(requestParameters: PostSingleExternalUserChangesInternalV2DismissRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<any>>;
-    public postSingleExternalUserChangesInternalV2Dismiss(requestParameters: PostSingleExternalUserChangesInternalV2DismissRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<any>>;
-    public postSingleExternalUserChangesInternalV2Dismiss(requestParameters: PostSingleExternalUserChangesInternalV2DismissRequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
-        const organizationUuid = requestParameters.organizationUuid;
-        if (organizationUuid === null || organizationUuid === undefined) {
-            throw new Error('Required parameter organizationUuid was null or undefined when calling postSingleExternalUserChangesInternalV2Dismiss.');
-        }
-        const changeUuid = requestParameters.changeUuid;
-        if (changeUuid === null || changeUuid === undefined) {
-            throw new Error('Required parameter changeUuid was null or undefined when calling postSingleExternalUserChangesInternalV2Dismiss.');
-        }
-
-        let localVarHeaders = this.defaultHeaders;
-
-        let localVarCredential: string | undefined;
-        // authentication (Bearer) required
-        localVarCredential = this.configuration.lookupCredential('Bearer');
-        if (localVarCredential) {
-            localVarHeaders = localVarHeaders.set('Authorization', 'Bearer ' + localVarCredential);
-        }
-
-        let localVarHttpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
-        if (localVarHttpHeaderAcceptSelected === undefined) {
-            // to determine the Accept header
-            const httpHeaderAccepts: string[] = [
-                'application/json'
-            ];
-            localVarHttpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
-        }
-        if (localVarHttpHeaderAcceptSelected !== undefined) {
-            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
-        }
-
-        let localVarHttpContext: HttpContext | undefined = options && options.context;
-        if (localVarHttpContext === undefined) {
-            localVarHttpContext = new HttpContext();
-        }
-
-
-        let responseType_: 'text' | 'json' | 'blob' = 'json';
-        if (localVarHttpHeaderAcceptSelected) {
-            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
-                responseType_ = 'text';
-            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
-                responseType_ = 'json';
-            } else {
-                responseType_ = 'blob';
-            }
-        }
-
-        let localVarPath = `/api/v2/internal/organization/${this.configuration.encodeParam({name: "organizationUuid", value: organizationUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/users/external-changes/${this.configuration.encodeParam({name: "changeUuid", value: changeUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/dismiss`;
-        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
-            {
-                context: localVarHttpContext,
-                responseType: <any>responseType_,
-                withCredentials: this.configuration.withCredentials,
-                headers: localVarHeaders,
-                observe: observe,
-                reportProgress: reportProgress
-            }
-        );
-    }
-
-    /**
-     * @param requestParameters
-     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
-     * @param reportProgress flag to report request and response progress.
-     */
-    public postSingleExternalUserChangesInternalV2ResolveBatch(requestParameters: PostSingleExternalUserChangesInternalV2ResolveBatchRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any>;
-    public postSingleExternalUserChangesInternalV2ResolveBatch(requestParameters: PostSingleExternalUserChangesInternalV2ResolveBatchRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<any>>;
-    public postSingleExternalUserChangesInternalV2ResolveBatch(requestParameters: PostSingleExternalUserChangesInternalV2ResolveBatchRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<any>>;
-    public postSingleExternalUserChangesInternalV2ResolveBatch(requestParameters: PostSingleExternalUserChangesInternalV2ResolveBatchRequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
-        const organizationUuid = requestParameters.organizationUuid;
-        if (organizationUuid === null || organizationUuid === undefined) {
-            throw new Error('Required parameter organizationUuid was null or undefined when calling postSingleExternalUserChangesInternalV2ResolveBatch.');
+            throw new Error('Required parameter organizationUuid was null or undefined when calling postManyExternalUserChangesInternalV2ResolveBatch.');
         }
         const aPIBulkResolutionRequest = requestParameters.aPIBulkResolutionRequest;
 
@@ -566,10 +440,150 @@ export class ExternalUserChangesInternalV2Service {
         }
 
         let localVarPath = `/api/v2/internal/organization/${this.configuration.encodeParam({name: "organizationUuid", value: organizationUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/users/external-changes/resolve`;
-        return this.httpClient.request<any>('post', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<Array<APIExternalUserChangeBatchResponse>>('post', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: aPIBulkResolutionRequest,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Applies a pending external deletion change.
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public postSingleExternalUserChangesInternalV2Apply(requestParameters: PostSingleExternalUserChangesInternalV2ApplyRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<APIExternalUserChangeResponse>;
+    public postSingleExternalUserChangesInternalV2Apply(requestParameters: PostSingleExternalUserChangesInternalV2ApplyRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<APIExternalUserChangeResponse>>;
+    public postSingleExternalUserChangesInternalV2Apply(requestParameters: PostSingleExternalUserChangesInternalV2ApplyRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<APIExternalUserChangeResponse>>;
+    public postSingleExternalUserChangesInternalV2Apply(requestParameters: PostSingleExternalUserChangesInternalV2ApplyRequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
+        const organizationUuid = requestParameters.organizationUuid;
+        if (organizationUuid === null || organizationUuid === undefined) {
+            throw new Error('Required parameter organizationUuid was null or undefined when calling postSingleExternalUserChangesInternalV2Apply.');
+        }
+        const changeUuid = requestParameters.changeUuid;
+        if (changeUuid === null || changeUuid === undefined) {
+            throw new Error('Required parameter changeUuid was null or undefined when calling postSingleExternalUserChangesInternalV2Apply.');
+        }
+
+        let localVarHeaders = this.defaultHeaders;
+
+        let localVarCredential: string | undefined;
+        // authentication (Bearer) required
+        localVarCredential = this.configuration.lookupCredential('Bearer');
+        if (localVarCredential) {
+            localVarHeaders = localVarHeaders.set('Authorization', 'Bearer ' + localVarCredential);
+        }
+
+        let localVarHttpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+        if (localVarHttpHeaderAcceptSelected === undefined) {
+            // to determine the Accept header
+            const httpHeaderAccepts: string[] = [
+                'application/json'
+            ];
+            localVarHttpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        }
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        let localVarHttpContext: HttpContext | undefined = options && options.context;
+        if (localVarHttpContext === undefined) {
+            localVarHttpContext = new HttpContext();
+        }
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/api/v2/internal/organization/${this.configuration.encodeParam({name: "organizationUuid", value: organizationUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/users/external-changes/${this.configuration.encodeParam({name: "changeUuid", value: changeUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/apply`;
+        return this.httpClient.request<APIExternalUserChangeResponse>('post', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
+                responseType: <any>responseType_,
+                withCredentials: this.configuration.withCredentials,
+                headers: localVarHeaders,
+                observe: observe,
+                reportProgress: reportProgress
+            }
+        );
+    }
+
+    /**
+     * Dismisses a pending external user change without applying it.
+     * @param requestParameters
+     * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
+     * @param reportProgress flag to report request and response progress.
+     */
+    public postSingleExternalUserChangesInternalV2Dismiss(requestParameters: PostSingleExternalUserChangesInternalV2DismissRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<APIExternalUserChangeResponse>;
+    public postSingleExternalUserChangesInternalV2Dismiss(requestParameters: PostSingleExternalUserChangesInternalV2DismissRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<APIExternalUserChangeResponse>>;
+    public postSingleExternalUserChangesInternalV2Dismiss(requestParameters: PostSingleExternalUserChangesInternalV2DismissRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<APIExternalUserChangeResponse>>;
+    public postSingleExternalUserChangesInternalV2Dismiss(requestParameters: PostSingleExternalUserChangesInternalV2DismissRequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
+        const organizationUuid = requestParameters.organizationUuid;
+        if (organizationUuid === null || organizationUuid === undefined) {
+            throw new Error('Required parameter organizationUuid was null or undefined when calling postSingleExternalUserChangesInternalV2Dismiss.');
+        }
+        const changeUuid = requestParameters.changeUuid;
+        if (changeUuid === null || changeUuid === undefined) {
+            throw new Error('Required parameter changeUuid was null or undefined when calling postSingleExternalUserChangesInternalV2Dismiss.');
+        }
+
+        let localVarHeaders = this.defaultHeaders;
+
+        let localVarCredential: string | undefined;
+        // authentication (Bearer) required
+        localVarCredential = this.configuration.lookupCredential('Bearer');
+        if (localVarCredential) {
+            localVarHeaders = localVarHeaders.set('Authorization', 'Bearer ' + localVarCredential);
+        }
+
+        let localVarHttpHeaderAcceptSelected: string | undefined = options && options.httpHeaderAccept;
+        if (localVarHttpHeaderAcceptSelected === undefined) {
+            // to determine the Accept header
+            const httpHeaderAccepts: string[] = [
+                'application/json'
+            ];
+            localVarHttpHeaderAcceptSelected = this.configuration.selectHeaderAccept(httpHeaderAccepts);
+        }
+        if (localVarHttpHeaderAcceptSelected !== undefined) {
+            localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
+        }
+
+        let localVarHttpContext: HttpContext | undefined = options && options.context;
+        if (localVarHttpContext === undefined) {
+            localVarHttpContext = new HttpContext();
+        }
+
+
+        let responseType_: 'text' | 'json' | 'blob' = 'json';
+        if (localVarHttpHeaderAcceptSelected) {
+            if (localVarHttpHeaderAcceptSelected.startsWith('text')) {
+                responseType_ = 'text';
+            } else if (this.configuration.isJsonMime(localVarHttpHeaderAcceptSelected)) {
+                responseType_ = 'json';
+            } else {
+                responseType_ = 'blob';
+            }
+        }
+
+        let localVarPath = `/api/v2/internal/organization/${this.configuration.encodeParam({name: "organizationUuid", value: organizationUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/users/external-changes/${this.configuration.encodeParam({name: "changeUuid", value: changeUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}/dismiss`;
+        return this.httpClient.request<APIExternalUserChangeResponse>('post', `${this.configuration.basePath}${localVarPath}`,
+            {
+                context: localVarHttpContext,
                 responseType: <any>responseType_,
                 withCredentials: this.configuration.withCredentials,
                 headers: localVarHeaders,

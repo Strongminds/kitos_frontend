@@ -1,6 +1,6 @@
 import { MatDialogRef } from '@angular/material/dialog';
 import { Actions } from '@ngrx/effects';
-import { of, Subject } from 'rxjs';
+import { EMPTY, of, Subject } from 'rxjs';
 import {
   BulkActionDialogComponent,
   BulkActionOption,
@@ -77,7 +77,10 @@ function mountComponent(exampleContract1: BulkActionOption, exampleContract2: Bu
       errorActionTypes: [ITContractActions.bulkAddItContractRoleError],
     },
     providers: [
-      { provide: MatDialogRef, useValue: { close: cy.spy().as('close') } },
+      {
+        provide: MatDialogRef,
+        useValue: { close: cy.spy().as('close'), keydownEvents: () => EMPTY },
+      },
       EntitySelectionService<BulkActionOption, RegistrationEntityTypes>,
       { provide: Actions, useValue: actions$ },
     ],

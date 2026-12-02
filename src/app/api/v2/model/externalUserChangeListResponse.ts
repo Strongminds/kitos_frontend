@@ -9,10 +9,12 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import { APIExternalUserChangeInput } from './externalUserChangeInput';
+import { APIExternalUserChangeResponse } from './externalUserChangeResponse';
 
 
-export interface APIExternalUserChangePublication { 
-    payload?: APIExternalUserChangeInput;
+export interface APIExternalUserChangeListResponse { 
+    total?: number;
+    pendingCount?: number;
+    items?: Array<APIExternalUserChangeResponse> | null;
 }
 

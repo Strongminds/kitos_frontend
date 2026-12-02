@@ -1,4 +1,4 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 
 function dismissKendoLicenseNotice() {
   cy.get('body').then(($body) => {

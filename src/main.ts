@@ -1,3 +1,4 @@
+import { OVERLAY_DEFAULT_CONFIG } from '@angular/cdk/overlay';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
@@ -14,6 +15,8 @@ import { RootStoreModule } from './app/store/root-store.module';
 bootstrapApplication(AppComponent, {
   providers: [
     provideZoneChangeDetection(),
+    // Keep application notifications above dialog backdrops in the same stacking context.
+    { provide: OVERLAY_DEFAULT_CONFIG, useValue: { usePopover: false } },
     importProvidersFrom(
       BrowserModule,
       AppRoutingModule,

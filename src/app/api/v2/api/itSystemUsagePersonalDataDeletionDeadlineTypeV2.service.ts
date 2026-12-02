@@ -19,6 +19,8 @@ import { CustomHttpParameterCodec }                          from '../encoder';
 import { Observable }                                        from 'rxjs';
 
 // @ts-ignore
+import { APIRegularOptionExtendedResponseDTO } from '../model/aPIRegularOptionExtendedResponseDTO';
+// @ts-ignore
 import { APIRegularOptionResponseDTO } from '../model/aPIRegularOptionResponseDTO';
 
 // @ts-ignore
@@ -193,9 +195,9 @@ export class ItSystemUsagePersonalDataDeletionDeadlineTypeV2Service {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1(requestParameters: GetSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<APIRegularOptionResponseDTO>;
-    public getSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1(requestParameters: GetSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<APIRegularOptionResponseDTO>>;
-    public getSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1(requestParameters: GetSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<APIRegularOptionResponseDTO>>;
+    public getSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1(requestParameters: GetSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1RequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<APIRegularOptionExtendedResponseDTO>;
+    public getSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1(requestParameters: GetSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1RequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<APIRegularOptionExtendedResponseDTO>>;
+    public getSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1(requestParameters: GetSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1RequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<APIRegularOptionExtendedResponseDTO>>;
     public getSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1(requestParameters: GetSingleItSystemUsagePersonalDataDeletionDeadlineTypeV2GetV1RequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
         const personalDataDeletionDeadlineTypeUuid = requestParameters.personalDataDeletionDeadlineTypeUuid;
         if (personalDataDeletionDeadlineTypeUuid === null || personalDataDeletionDeadlineTypeUuid === undefined) {
@@ -248,7 +250,7 @@ export class ItSystemUsagePersonalDataDeletionDeadlineTypeV2Service {
         }
 
         let localVarPath = `/api/v2/it-system-usage-personal-data-deletion-deadline-types/${this.configuration.encodeParam({name: "personalDataDeletionDeadlineTypeUuid", value: personalDataDeletionDeadlineTypeUuid, in: "path", style: "simple", explode: false, dataType: "string", dataFormat: "uuid"})}`;
-        return this.httpClient.request<APIRegularOptionResponseDTO>('get', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<APIRegularOptionExtendedResponseDTO>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 params: localVarQueryParameters,
