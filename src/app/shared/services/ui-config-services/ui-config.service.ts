@@ -49,6 +49,7 @@ export class UIConfigService {
       cannotBeRecommended: node.cannotBeRecommended,
       isRecommended: false,
       disableIfSubtreeDisabled: node.disableIfSubtreeDisabled,
+      dependsOnField: node.dependsOnField,
     };
 
     const nodeCustomization = this.findCustomizedUINode(uiNodeCustomizations, nodeFullKey);

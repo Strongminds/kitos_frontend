@@ -362,6 +362,23 @@ export const selectITSystemUsageEnableGdprRetentionPeriod = createItSystemUsageG
 export const selectITSystemUsageEnableAndRecommendedGdprRetentionPeriod =
   createItSystemUsageGdprFieldEnableAndRecommendedSelector('retentionPeriod');
 
+export const selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletion =
+  createItSystemUsageGdprFieldEnableAndRecommendedSelector('personalDataDeletion');
+
+const createItSystemUsagePersonalDataDeletionFieldSelector = (fieldKey: string) =>
+  createSelector(
+    selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletion,
+    createItSystemUsageGdprFieldEnableAndRecommendedSelector(fieldKey),
+    (section, field) => ({ enabled: section.enabled && field.enabled, recommended: field.recommended }),
+  );
+
+export const selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionResponsibleUser =
+  createItSystemUsagePersonalDataDeletionFieldSelector('personalDataDeletionResponsibleUser');
+export const selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerifiedDate =
+  createItSystemUsagePersonalDataDeletionFieldSelector('personalDataDeletionVerifiedDate');
+export const selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletionVerificationDocumentation =
+  createItSystemUsagePersonalDataDeletionFieldSelector('personalDataDeletionVerificationDocumentation');
+
 //IT System Usage > Relations
 const createItSystemUsageRelationsFieldSelector = (fieldKey: string) =>
   createFieldOrGroupEnabledSelector(UIModuleConfigKey.ItSystemUsage, 'systemRelations', fieldKey);
@@ -678,6 +695,3 @@ function getTabViewModelFromModule(
   if (!moduleConfigChildren) return undefined;
   return moduleConfigChildren.find((vm) => vm.fullKey === tabFullKey);
 }
-
-export const selectITSystemUsageEnableAndRecommendedGdprPersonalDataDeletion =
-  createItSystemUsageGdprFieldEnableAndRecommendedSelector('personalDataDeletion');

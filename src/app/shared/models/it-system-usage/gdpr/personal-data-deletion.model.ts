@@ -11,6 +11,3 @@ export const personalDataDeletionMethodOptions: DropdownOption<APIPersonalDataDe
   { value: 'ManuallyByOrganization', name: $localize`Sletning foretages manuelt i organisationen` },
   { value: 'BySupplierOnRequest', name: $localize`Sletning foretages på bestilling hos leverandøren` },
 ];
-export function supportsPersonalDataDeletion(capability?: APIPersonalDataDeletionCapabilityChoice | null): boolean {
-  return capability === 'IndividualRecords' || capability === 'BulkDeletion';
-}

@@ -158,6 +158,18 @@ export const ItSystemUsageUiBluePrint = {
           text: $localize`Sletning af persondata`,
           disableByDefault: true,
         },
+        personalDataDeletionResponsibleUser: {
+          text: $localize`Ansvarlig for sletning i systemet`,
+          dependsOnField: 'personalDataDeletion',
+        },
+        personalDataDeletionVerifiedDate: {
+          text: $localize`Kontrol af at der er foretaget sletning`,
+          dependsOnField: 'personalDataDeletion',
+        },
+        personalDataDeletionVerificationDocumentation: {
+          text: $localize`Link til kontrol af sletning`,
+          dependsOnField: 'personalDataDeletion',
+        },
       },
     },
     systemRoles: {

@@ -54,8 +54,16 @@ export class UiConfigTabSectionComponent {
     return this.tabViewModel.fullKey.endsWith('.usageArchive') ? $localize`undermodul` : $localize`faneblad`;
   }
 
+  public visibleFields(): UIConfigNodeViewModel[] {
+    return this.tabViewModel.children?.filter((field) => {
+      if (!field.dependsOnField) return true;
+      const dependencyKey = `${this.tabViewModel.fullKey}.${field.dependsOnField}`;
+      return this.findFieldViewModel(dependencyKey)?.isEnabled === true;
+    }) ?? [];
+  }
+
   public recommendableFields(): UIConfigNodeViewModel[] {
-    return this.tabViewModel.children?.filter((field) => !field.cannotBeRecommended && field.isEnabled) ?? [];
+    return this.visibleFields().filter((field) => !field.cannotBeRecommended && field.isEnabled);
   }
 
   public hasRecommendedFields(): boolean {

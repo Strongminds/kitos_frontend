@@ -6,5 +6,6 @@ export interface UINodeBlueprint {
   helpText?: string;
   disableIfSubtreeDisabled?: boolean;
   disableByDefault?: boolean;
+  dependsOnField?: string;
   cannotBeRecommended?: boolean;
 }

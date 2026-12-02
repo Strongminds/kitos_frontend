@@ -4,12 +4,16 @@ import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideEffects } from '@ngrx/effects';
 import { provideStore, Store } from '@ngrx/store';
 import { filter, firstValueFrom, take } from 'rxjs';
+import { APICustomizedUINodeResponseDTO } from '../../../api/v2';
 import { UiConfigComponent } from '../../../modules/local-admin/ui-config/ui-config.component';
 import { UIModuleConfigKey } from '../../../shared/enums/ui-module-config-key';
 import { UIModuleConfigActions } from '../../../store/organization/ui-module-customization/actions';
 import { UIModuleCustomizationEffects } from '../../../store/organization/ui-module-customization/effects';
 import { uiModuleConfigFeature } from '../../../store/organization/ui-module-customization/reducer';
-import { selectModuleConfig, selectUIConfigLoading } from '../../../store/organization/ui-module-customization/selectors';
+import {
+  selectModuleConfig,
+  selectUIConfigLoading,
+} from '../../../store/organization/ui-module-customization/selectors';
 
 const modules = [
   UIModuleConfigKey.ItSystemUsage,
@@ -57,17 +61,23 @@ for (const module of modules) {
         } else {
           cy.get(recommended).first().click();
         }
-        cy.wait('@putCustomization').its('request.body.nodes').should((nodes) => {
-          expect(nodes.some((node: { recommended?: boolean }) => node.recommended === true)).to.equal(true);
-        });
+        cy.wait('@putCustomization')
+          .its('request.body.nodes')
+          .should((nodes) => {
+            expect(nodes.some((node: { recommended?: boolean }) => node.recommended === true)).to.equal(true);
+          });
         cy.get(recommended).first().should('not.be.checked');
         cy.then(() => {
           const store = TestBed.inject(Store);
-          store.select(selectModuleConfig(module)).pipe(take(1)).subscribe((config) => {
-            expect(config?.cacheTime).to.be.a('number');
-            expect(config?.moduleConfigViewModel?.children?.[0].children?.every((node) => !node.isRecommended))
-              .to.equal(true);
-          });
+          store
+            .select(selectModuleConfig(module))
+            .pipe(take(1))
+            .subscribe((config) => {
+              expect(config?.cacheTime).to.be.a('number');
+              expect(
+                config?.moduleConfigViewModel?.children?.[0].children?.every((node) => !node.isRecommended),
+              ).to.equal(true);
+            });
           // Simulate dependent components requesting customization after saving.
           store.dispatch(UIModuleConfigActions.getUIModuleConfig({ module }));
           return firstValueFrom(store.select(selectUIConfigLoading).pipe(filter((loading) => !loading)));
@@ -97,8 +107,7 @@ for (const module of modules) {
       cy.get('@fieldButton').find('input').should('be.checked');
       cy.get('@fieldButton').click();
       cy.wait('@failedPut');
-      cy.get(`${field} [data-cy="field-checkbox"] button:not(:disabled)`).first()
-        .find('input').should('be.checked');
+      cy.get(`${field} [data-cy="field-checkbox"] button:not(:disabled)`).first().find('input').should('be.checked');
     });
 
     it('restores the persisted value if the read-before-write GET fails', () => {
@@ -109,5 +118,40 @@ for (const module of modules) {
       cy.get(recommended).first().should('not.be.checked');
       cy.get('@unexpectedPut.all').should('have.length', 0);
     });
+
+    if (module === UIModuleConfigKey.ItSystemUsage) {
+      it('shows deletion field settings only while the deletion section is enabled', () => {
+        const dependentLabels = [
+          'Ansvarlig for sletning i systemet',
+          'Kontrol af at der er foretaget sletning',
+          'Link til kontrol af sletning',
+        ];
+        let nodes: APICustomizedUINodeResponseDTO[] = [];
+        cy.intercept('GET', endpoint, (request) => request.reply({ body: { module, nodes } }));
+        cy.intercept('PUT', endpoint, (request) => {
+          nodes = request.body.nodes;
+          request.reply({ body: { module, nodes } });
+        }).as('saveDeletionSettings');
+
+        const toggleDeletionSection = () => {
+          cy.contains('[data-cy="field-checkbox"]', 'Sletning af persondata').find('button').click();
+          cy.wait('@saveDeletionSettings');
+        };
+        const responsibleUserRecommendation = () =>
+          cy.contains('.field-config-option', dependentLabels[0]).find('.recommended-checkbox input');
+
+        dependentLabels.forEach((label) => cy.contains('.field-config-option', label).should('not.exist'));
+        toggleDeletionSection();
+        dependentLabels.forEach((label) => cy.contains('.field-config-option', label).should('be.visible'));
+        responsibleUserRecommendation().click();
+        cy.wait('@saveDeletionSettings');
+        responsibleUserRecommendation().should('be.checked');
+
+        toggleDeletionSection();
+        dependentLabels.forEach((label) => cy.contains('.field-config-option', label).should('not.exist'));
+        toggleDeletionSection();
+        responsibleUserRecommendation().should('be.checked');
+      });
+    }
   });
 }
