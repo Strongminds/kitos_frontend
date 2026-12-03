@@ -210,7 +210,7 @@
           [addTag]="true"
           [recommended]="(contractInternalSignerRecommended$ | async) === true"
           (filterChange)="searchUsers($event)"
-          (valueChange)="patchFrontPage({ responsible: { signedBy: $event } })"
+          (valueChange)="patchResponsibleSigner($event)"
         ></app-connected-dropdown>
         <app-datepicker
           text="Dato"
