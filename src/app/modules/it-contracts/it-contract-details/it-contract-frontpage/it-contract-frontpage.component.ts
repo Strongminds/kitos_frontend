@@ -465,6 +465,10 @@ export class ItContractFrontpageComponent extends BaseComponent implements OnIni
     this.syncSupplierOrganizationToCurrentOrganization(isCurrentOrganization);
   }
 
+  public patchResponsibleSigner(signer: string | undefined): void {
+    this.patchFrontPage({ responsible: { signedBy: signer ?? null } });
+  }
+
   patchSignedBy(value: string | undefined, valueChange?: ValidatedValueChange<unknown>) {
     if (valueChange && !valueChange.valid) {
       this.notificationService.showError($localize`"${valueChange.text}" er ugyldig`);
