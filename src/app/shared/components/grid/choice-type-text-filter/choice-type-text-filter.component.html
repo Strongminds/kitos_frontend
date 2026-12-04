@@ -1,0 +1,14 @@
+@if (selection$ | async; as selection) {
+  <app-dropdown
+    size="medium"
+    text="Vælg..."
+    [data]="selection.options"
+    [loading]="selection.loading"
+    [value]="selection.selectedOption"
+    (valueChange)="didChange($event)"
+    (click)="retryFailedLoad(selection.failed)"
+    (focusin)="retryFailedLoad(selection.failed)"
+    appendTo=".k-grid-aria-root"
+    i18n-text
+  ></app-dropdown>
+}
