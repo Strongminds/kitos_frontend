@@ -23,8 +23,8 @@ import { APIRiskLevelChoice } from './riskLevelChoice';
 
 
 export interface APIGDPRWriteRequestDTO { 
-    personalDataDeletionCapability?: APIPersonalDataDeletionCapabilityChoice | null;
-    personalDataDeletionMethod?: APIPersonalDataDeletionMethodChoice | null;
+    personalDataDeletionCapability?: APIPersonalDataDeletionCapabilityChoice;
+    personalDataDeletionMethod?: APIPersonalDataDeletionMethodChoice;
     /**
      * Identifies a deadline choice available in the usage organization. An existing selection may be retained after it becomes unavailable.
      */
