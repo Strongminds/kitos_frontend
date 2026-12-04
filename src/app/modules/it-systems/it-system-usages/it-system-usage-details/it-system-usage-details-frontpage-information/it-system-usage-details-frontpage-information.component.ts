@@ -74,7 +74,6 @@ import {
   selectITSystemUsageEnableAndRecommendedCriticalityFieldsLastChanged,
   selectITSystemUsageEnableAndRecommendedCriticalityLevelDocumentation,
   selectITSystemUsageEnableAndRecommendedCriticalityNote,
-  selectITSystemUsageEnableAndRecommendedDataClassification,
   selectITSystemUsageEnableAndRecommendedDescription,
   selectITSystemUsageEnableAndRecommendedFrontPageUsagePeriod,
   selectITSystemUsageEnableAndRecommendedGeneralHostedAt,
@@ -105,6 +104,7 @@ import { StatusChipComponent } from '../../../../../shared/components/status-chi
 import { TextAreaComponent } from '../../../../../shared/components/textarea/textarea.component';
 import { TextBoxComponent } from '../../../../../shared/components/textbox/textbox.component';
 import { EditUrlSectionComponent } from '../../../shared/edit-url-section/edit-url-section.component';
+import { DataClassificationsComponent } from './data-classifications/data-classifications.component';
 
 const CRITICALITY_NOTE_MAX_LENGTH = 1000;
 
@@ -126,6 +126,7 @@ const CRITICALITY_NOTE_MAX_LENGTH = 1000;
     AsyncPipe,
     TooltipComponent,
     EditUrlSectionComponent,
+    DataClassificationsComponent,
   ],
 })
 export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseComponent implements OnInit {
@@ -139,7 +140,6 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
         undefined,
       ),
       numberOfExpectedUsers: new FormControl<NumberOfExpectedUsers | undefined>(undefined),
-      dataClassification: new FormControl<APIIdentityNamePairResponseDTO | undefined>(undefined),
       notes: new FormControl<string | undefined>(undefined),
       aiTechnology: new FormControl<YesNoDontKnowOption | undefined>(undefined),
       hostedAt: new FormControl<HostedAt | undefined>(undefined),
@@ -203,12 +203,6 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
     .pipe(mapUIConfigStatusToEnabled());
   public readonly amountOfUsersRecommended$ = this.store
     .select(selectITSystemUsageEnableAndRecommendedAmountOfUsers)
-    .pipe(mapUIConfigStatusToRecommended());
-  public readonly dataClassificationEnabled$ = this.store
-    .select(selectITSystemUsageEnableAndRecommendedDataClassification)
-    .pipe(mapUIConfigStatusToEnabled());
-  public readonly dataClassificationRecommended$ = this.store
-    .select(selectITSystemUsageEnableAndRecommendedDataClassification)
     .pipe(mapUIConfigStatusToRecommended());
   public readonly descriptionEnabled$ = this.store
     .select(selectITSystemUsageEnableAndRecommendedDescription)
@@ -373,9 +367,6 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
 
   public readonly hasModifyPermission$ = this.store.select(selectITSystemUsageHasModifyPermission);
 
-  public readonly dataClassificationTypes$ = this.store
-    .select(selectRegularOptionTypes('it-system_usage-data-classification-type'))
-    .pipe(filterNullish());
   public readonly invalidReason$ = this.store.select(selectItSystemUsageGeneral).pipe(
     map((general) => {
       if (general?.validity.valid) return undefined;
@@ -401,7 +392,6 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
     this.addDateValidators();
     this.itSystemCriticalityForm.controls.criticalityFieldsLastChanged.disable();
 
-    this.store.dispatch(RegularOptionTypeActions.getOptions('it-system_usage-data-classification-type'));
     this.store.dispatch(RegularOptionTypeActions.getOptions('it-system-usage_system-usage-criticality-level'));
     this.store.dispatch(RegularOptionTypeActions.getOptions('it-system-usage_technical-system-type'));
 
@@ -500,7 +490,6 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
             localSystemId: general.localSystemId,
             systemVersion: general.systemVersion,
             numberOfExpectedUsers: mapNumberOfExpectedUsers(general.numberOfExpectedUsers ?? undefined),
-            dataClassification: general.dataClassification,
             notes: general.notes,
             aiTechnology: mapToYesNoEnum(general.containsAITechnology),
             hostedAt: mapHostedAt(general.hostedAt ?? undefined),

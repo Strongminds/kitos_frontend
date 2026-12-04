@@ -318,7 +318,7 @@ export class GridUIConfigService {
       this.store.select(selectITSystemUsageEnableAndRecommendedAmountOfUsers).pipe(mapUIConfigStatusToEnabled(), shouldEnable([UsageFields.UserCount])),
       this.store
         .select(selectITSystemUsageEnableAndRecommendedDataClassification)
-        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([UsageFields.ItSystemCategoriesUuid])),
+        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([UsageFields.DataClassificationNamesAsCsv])),
       this.store
         .select(selectITSystemUsageEnableAndRecommendedContainsAITechnology)
         .pipe(mapUIConfigStatusToEnabled(), shouldEnable([UsageFields.ContainsAITechnology])),

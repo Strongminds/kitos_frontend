@@ -24,8 +24,8 @@ import { APIRiskLevelChoice } from './riskLevelChoice';
 
 
 export interface APIGDPRRegistrationsResponseDTO { 
-    personalDataDeletionCapability?: APIPersonalDataDeletionCapabilityChoice | null;
-    personalDataDeletionMethod?: APIPersonalDataDeletionMethodChoice | null;
+    personalDataDeletionCapability?: APIPersonalDataDeletionCapabilityChoice;
+    personalDataDeletionMethod?: APIPersonalDataDeletionMethodChoice;
     personalDataDeletionDeadlineType?: APIIdentityNamePairResponseDTO;
     personalDataDeletionProcedureDocumentation?: APISimpleLinkDTO;
     personalDataDeletionResponsibleUser?: APIIdentityNamePairResponseDTO;

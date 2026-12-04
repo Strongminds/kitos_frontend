@@ -105,6 +105,21 @@ export function usageGridStateToAction(gridState: GridState): any {
   return ITSystemUsageActions.getITSystemUsages(newGridState, filter?.value as string | undefined);
 }
 
+export function migrateUsageClassificationGridState(state: GridState): GridState {
+  const legacyField = UsageFields.ItSystemCategoriesUuid;
+  const { gridState, filter } = extractAndRemoveFilter(state, legacyField);
+  const sort = gridState.sort?.map((descriptor) =>
+    descriptor.field === legacyField ? { ...descriptor, field: UsageFields.DataClassificationNamesAsCsv } : descriptor,
+  );
+
+  // The retired UUID filter only matched the first classification. The new text filter expects a name.
+  return {
+    ...gridState,
+    sort,
+    filter: filter && !gridState.filter?.filters.length ? undefined : gridState.filter,
+  };
+}
+
 //eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function contractsGridStateToAction(gridState: GridState): any {
   const { gridState: newGridState, filter } = extractAndRemoveFilter(gridState, ContractFields.ResponsibleOrgUnitName);

@@ -1,0 +1,18 @@
+<app-dialog title="Tilføj klassifikationer" i18n-title overflow="none">
+  <app-standard-vertical-content-grid>
+    <app-multi-select-dropdown
+      text="Klassifikationer"
+      i18n-text
+      [data]="options$ | async"
+      [showDescription]="true"
+      (selectedEvent)="selected = $event"
+      (cleared)="selected = []"
+    ></app-multi-select-dropdown>
+    <app-dialog-actions>
+      <app-button buttonStyle="secondary" (buttonClick)="cancel()" i18n>Annuller</app-button>
+      <app-button [disabled]="selected.length === 0 || (isPatching$ | async) === true" (buttonClick)="save()" i18n
+        >Gem</app-button
+      >
+    </app-dialog-actions>
+  </app-standard-vertical-content-grid>
+</app-dialog>

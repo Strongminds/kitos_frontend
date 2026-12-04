@@ -29,9 +29,13 @@ export interface APIGeneralDataUpdateRequestDTO {
      */
     localCallName?: string | null;
     /**
-     * Optional classification of the registered data  Constraint: If an update changes this field, the option identified must be currently available in the organization context
+     * Legacy single-selection field. Use DataClassificationUuids to assign multiple classifications.
      */
     dataClassificationUuid?: string | null;
+    /**
+     * Replaces the classifications of the registered data. A list takes precedence over DataClassificationUuid.  An empty list clears the selections. Null also clears them when no legacy UUID is supplied.  New selections must be available in the organization.
+     */
+    dataClassificationUuids?: Array<string> | null;
     /**
      * Notes relevant to the system usage within the organization
      */

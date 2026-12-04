@@ -51,6 +51,7 @@ export const RiskAssessmentResult = 'RiskAssessmentResult';
 export const Note = 'Note';
 export const UserCount = 'UserCount';
 export const ItSystemCategoriesUuid = 'ItSystemCategoriesUuid';
+export const DataClassificationNamesAsCsv = 'DataClassificationNamesAsCsv';
 export const DpiaConducted = 'DpiaConducted';
 export const IsBusinessCritical = 'IsBusinessCritical';
 export const ContainsAITechnology = 'ContainsAITechnology';

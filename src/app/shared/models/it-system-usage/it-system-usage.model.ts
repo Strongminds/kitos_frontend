@@ -98,7 +98,7 @@ export interface ITSystemUsage {
   IncomingRelatedItSystemUsages: { id: string; value: string }[];
   RelevantOrganizationUnitNamesAsCsv: string;
   AssociatedContracts: { id: string; value: string }[];
-  ItSystemCategoriesName: string;
+  DataClassificationNamesAsCsv: string;
   Note: string;
   RiskAssessmentDate: Date;
   PlannedRiskAssessmentDate: Date;
@@ -242,7 +242,7 @@ export const adaptITSystemUsage = (value: any): ITSystemUsage | undefined => {
     PlannedRiskAssessmentDate: value.PlannedRiskAssessmentDate,
     RiskAssessmentResult: mapGridRiskAssessmentEnum(value.RiskAssessmentResult),
     UserCount: mapGridNumberOfExpectedUsers(value.UserCount),
-    ItSystemCategoriesName: value.ItSystemCategoriesName,
+    DataClassificationNamesAsCsv: value.DataClassificationNamesAsCsv ?? value.ItSystemCategoriesName ?? '',
     Roles: mapRoleAssignmentsToUserFullNames(value.RoleAssignments),
     RoleEmails: mapRoleAssignmentsToEmails(value.RoleAssignments),
     PersonalDataDeletionCapability: personalDataDeletionCapabilityOptions.find(

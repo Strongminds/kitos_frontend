@@ -23,6 +23,7 @@ import {
 } from 'src/app/shared/constants/persistent-state-constants';
 import { UIModuleConfigKey } from 'src/app/shared/enums/ui-module-config-key';
 import { getColumnsToShow } from 'src/app/shared/helpers/grid-config-helper';
+import { migrateUsageClassificationGridState } from 'src/app/shared/helpers/grid-filter.helpers';
 import { mapUIConfigStatusToEnabled } from 'src/app/shared/helpers/observable-helpers';
 import { dpiaConductedOptions } from 'src/app/shared/models/dpia-conducted.model';
 import { GridColumn } from 'src/app/shared/models/grid-column.model';
@@ -615,13 +616,11 @@ export class ITSystemUsagesComponent extends BaseOverviewComponent implements On
       persistId: 'userCount',
     },
     {
-      field: GridFields.ItSystemCategoriesUuid,
-      dataField: 'ItSystemCategoriesName',
+      field: GridFields.DataClassificationNamesAsCsv,
       title: $localize`Klassifikation af data i systemet`,
       section: this.systemSectionName,
       extraData: 'it-system_usage-data-classification-type',
-      extraFilter: 'choice-type',
-      style: 'uuid-to-name',
+      extraFilter: 'choice-type-text',
       hidden: true,
       persistId: 'itSystemCategoriesUuid',
     },
@@ -907,7 +906,7 @@ export class ITSystemUsagesComponent extends BaseOverviewComponent implements On
   }
 
   public stateChange(gridState: GridState) {
-    this.store.dispatch(ITSystemUsageActions.updateGridState(gridState));
+    this.store.dispatch(ITSystemUsageActions.updateGridState(migrateUsageClassificationGridState(gridState)));
   }
   override rowIdSelect(event: CellClickEvent) {
     super.rowIdSelect(event, this.router, this.route);
