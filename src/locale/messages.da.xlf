@@ -8669,6 +8669,22 @@
         <source>Ansvarlig for sletning i systemet</source>
         <target state="new">Ansvarlig for sletning i systemet</target>
       </trans-unit>
+      <trans-unit id="8420929919813352785" datatype="html">
+        <source>Klassifikationer</source>
+        <target state="new">Klassifikationer</target>
+      </trans-unit>
+      <trans-unit id="8572566946714055799" datatype="html">
+        <source>Tilføj klassifikationer</source>
+        <target state="new">Tilføj klassifikationer</target>
+      </trans-unit>
+      <trans-unit id="3999888787752114298" datatype="html">
+        <source>Ingen klassifikationer tilføjet endnu</source>
+        <target state="new">Ingen klassifikationer tilføjet endnu</target>
+      </trans-unit>
+      <trans-unit id="4628922935068291178" datatype="html">
+        <source>Slet <x id="INTERPOLATION" equiv-text="{{ classification.name }}"/></source>
+        <target state="new">Slet <x id="INTERPOLATION" equiv-text="{{ classification.name }}"/></target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

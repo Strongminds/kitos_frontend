@@ -40,6 +40,9 @@ export const selectItSystemUsageGeneral = createSelector(
   selectItSystemUsage,
   (itSystemUsage) => itSystemUsage?.general,
 );
+export const selectItSystemUsageDataClassifications = createSelector(selectItSystemUsageGeneral, (general) =>
+  general?.dataClassifications ?? (general?.dataClassification ? [general.dataClassification] : []),
+);
 export const selectItSystemUsageMainContract = createSelector(
   selectItSystemUsageGeneral,
   (general) => general?.mainContract,
