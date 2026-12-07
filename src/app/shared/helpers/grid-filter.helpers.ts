@@ -107,23 +107,16 @@ export function usageGridStateToAction(gridState: GridState): any {
 
 export function migrateUsageClassificationGridState(state: GridState): GridState {
   const legacyField = UsageFields.ItSystemCategoriesUuid;
-  const sort = state.sort?.map((descriptor) =>
+  const { gridState, filter } = extractAndRemoveFilter(state, legacyField);
+  const sort = gridState.sort?.map((descriptor) =>
     descriptor.field === legacyField ? { ...descriptor, field: UsageFields.DataClassificationNamesAsCsv } : descriptor,
   );
-  const filters = state.filter?.filters
-    .filter((descriptor) =>
-      isCompositeFilterDescriptor(descriptor) ||
-      descriptor.field !== UsageFields.DataClassificationNamesAsCsv ||
-      descriptor.operator === 'eq',
-    )
-    .map((descriptor) =>
-      isTargetFilter(descriptor, legacyField) ? { ...descriptor, field: UsageFields.DataClassificationNamesAsCsv } : descriptor,
-    );
 
+  // The retired UUID filter only matched the first classification. The new text filter expects a name.
   return {
-    ...state,
+    ...gridState,
     sort,
-    filter: state.filter && filters?.length ? { ...state.filter, filters } : undefined,
+    filter: filter && !gridState.filter?.filters.length ? undefined : gridState.filter,
   };
 }
 
@@ -133,7 +126,7 @@ export function contractsGridStateToAction(gridState: GridState): any {
   return ITContractActions.getITContracts(newGridState, filter?.value as string | undefined);
 }
 
-export function extractAndRemoveFilter(
+function extractAndRemoveFilter(
   gridState: GridState,
   targetFilterName: string,
 ): { gridState: GridState; filter: FilterDescriptor | undefined } {

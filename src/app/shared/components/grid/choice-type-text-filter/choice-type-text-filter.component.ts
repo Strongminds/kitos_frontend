@@ -1,5 +1,6 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { Actions } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { ColumnComponent, FilterService } from '@progress/kendo-angular-grid';
 import { CompositeFilterDescriptor } from '@progress/kendo-data-query';
@@ -16,7 +17,9 @@ import {
   switchMap,
 } from 'rxjs';
 import type { APIRegularOptionResponseDTO } from 'src/app/api/v2';
+import { initializeApplyFilterSubscription } from 'src/app/shared/helpers/grid-filter.helpers';
 import type { RegularOptionType } from 'src/app/shared/models/options/regular-option-types.model';
+import type { RegistrationEntityTypes } from 'src/app/shared/models/registrations/registration-entity-categories.model';
 import { filterNullish } from 'src/app/shared/pipes/filter-nullish';
 import { RegularOptionTypeService } from 'src/app/shared/services/regular-option-type.service';
 import { selectOrganizationUuid } from 'src/app/store/user-store/selectors';
@@ -30,16 +33,17 @@ interface ChoiceTypeOptionsState {
 }
 
 @Component({
-  selector: 'app-choice-type-collection-filter',
-  templateUrl: './choice-type-collection-filter.component.html',
+  selector: 'app-choice-type-text-filter',
+  templateUrl: './choice-type-text-filter.component.html',
   imports: [AsyncPipe, DropdownComponent],
 })
-export class ChoiceTypeCollectionFilterComponent extends AppBaseFilterCellComponent implements OnChanges, OnInit {
+export class ChoiceTypeTextFilterComponent extends AppBaseFilterCellComponent implements OnInit {
   @Input() override filter!: CompositeFilterDescriptor;
   @Input() override column!: ColumnComponent;
   @Input({ required: true }) choiceTypeName!: RegularOptionType;
+  @Input() entityType!: RegistrationEntityTypes;
 
-  private readonly selectedUuid$ = new BehaviorSubject<string | undefined>(undefined);
+  private readonly selectedName$ = new BehaviorSubject<string | undefined>(undefined);
   private readonly retryOptions$ = new Subject<void>();
   public selection$!: Observable<ChoiceTypeOptionsState & {
     selectedOption: APIRegularOptionResponseDTO | undefined;
@@ -48,6 +52,7 @@ export class ChoiceTypeCollectionFilterComponent extends AppBaseFilterCellCompon
   constructor(
     filterService: FilterService,
     private readonly store: Store,
+    private readonly actions$: Actions,
     private readonly optionTypeService: RegularOptionTypeService,
   ) {
     super(filterService);
@@ -55,17 +60,19 @@ export class ChoiceTypeCollectionFilterComponent extends AppBaseFilterCellCompon
 
   public ngOnInit(): void {
     this.selection$ = this.observeSelection();
-  }
-
-  public ngOnChanges(): void {
-    this.selectedUuid$.next(this.getColumnFilter()?.value);
+    this.selectedName$.next(this.getColumnFilter()?.value);
+    this.subscriptions.add(
+      initializeApplyFilterSubscription(this.actions$, this.entityType, this.column.field, (filter) =>
+        this.selectedName$.next(filter?.value),
+      ),
+    );
   }
 
   public didChange(option?: APIRegularOptionResponseDTO | null): void {
-    this.selectedUuid$.next(option?.uuid);
+    this.selectedName$.next(option?.name);
     this.applyFilter(
       option
-        ? this.updateFilter({ field: this.column.field, operator: 'eq', value: option.uuid })
+        ? this.updateFilter({ field: this.column.field, operator: 'contains', value: option.name })
         : this.removeFilter(this.column.field),
     );
   }
@@ -81,10 +88,10 @@ export class ChoiceTypeCollectionFilterComponent extends AppBaseFilterCellCompon
       filterNullish(),
       switchMap((organizationUuid) => this.loadOptions(organizationUuid)),
     );
-    return combineLatest([options$, this.selectedUuid$]).pipe(
-      map(([state, uuid]) => ({
+    return combineLatest([options$, this.selectedName$]).pipe(
+      map(([state, name]) => ({
         ...state,
-        selectedOption: state.options.find((option) => option.uuid === uuid),
+        selectedOption: state.options.find((option) => option.name === name),
       })),
     );
   }

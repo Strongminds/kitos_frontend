@@ -14,10 +14,9 @@ import {
   ItSystemUsageV2Service,
   OrganizationGridInternalV2Service,
 } from 'src/app/api/v2';
-import { DataClassificationNamesAsCsv } from 'src/app/shared/constants/it-system-usage-grid-column-constants';
 import { USAGE_COLUMNS_ID } from 'src/app/shared/constants/persistent-state-constants';
 import { hasValidCache } from 'src/app/shared/helpers/date.helpers';
-import { extractAndRemoveFilter, usageGridStateToAction } from 'src/app/shared/helpers/grid-filter.helpers';
+import { usageGridStateToAction } from 'src/app/shared/helpers/grid-filter.helpers';
 import { findUnitParentUuids } from 'src/app/shared/helpers/hierarchy.helpers';
 import { addSecondaryContainsField, castContainsFieldToString } from 'src/app/shared/helpers/odata-query.helpers';
 import { GridState } from 'src/app/shared/models/grid-state.model';
@@ -87,7 +86,17 @@ export class ITSystemUsageEffects {
           return of(ITSystemUsageActions.getITSystemUsagesSuccess(cachedRange.data, cachedRange.total));
         }
 
-        const query = this.buildOverviewQuery(gridState, organizationUuid, responsibleUnitUuid, systemRoles);
+        // Remap sort fields before building OData query
+        const remappedGridState = this.remapSortFieldsForOData(gridState);
+        const cacheableOdataString = this.gridDataCacheService.toChunkedODataString(remappedGridState, {
+          utcDates: true,
+        });
+        const fixedOdataString = applyQueryFixes(cacheableOdataString, systemRoles);
+
+        const query =
+          `/odata/ItSystemUsageOverviewReadModels?organizationUuid=${organizationUuid}` +
+          `&$expand=RoleAssignments,DataProcessingRegistrations,DependsOnInterfaces,IncomingRelatedItSystemUsages,` +
+          `OutgoingRelatedItSystemUsages,AssociatedContracts&responsibleOrganizationUnitUuid=${responsibleUnitUuid}&${fixedOdataString}&$count=true`;
         return this.httpClient.get<OData>(query).pipe(
           map((data) => {
             const dataItems = compact(data.value.map(adaptITSystemUsage)) as ITSystemUsage[];
@@ -834,30 +843,6 @@ export class ITSystemUsageEffects {
       ),
     );
   });
-
-  private buildOverviewQuery(
-    gridState: GridState,
-    organizationUuid: string | undefined,
-    responsibleUnitUuid: string | undefined,
-    systemRoles: APIBusinessRoleDTO[] | undefined,
-  ): string {
-    const { gridState: odataGridState, filter: classificationFilter } = extractAndRemoveFilter(
-      gridState,
-      DataClassificationNamesAsCsv,
-    );
-    const classificationQuery = classificationFilter
-      ? `&dataClassificationUuid=${encodeURIComponent(classificationFilter.value)}`
-      : '';
-    const remappedGridState = this.remapSortFieldsForOData(odataGridState);
-    const odataQuery = this.gridDataCacheService.toChunkedODataString(remappedGridState, { utcDates: true });
-
-    return (
-      `/odata/ItSystemUsageOverviewReadModels?organizationUuid=${organizationUuid}` +
-      `&$expand=RoleAssignments,DataProcessingRegistrations,DependsOnInterfaces,IncomingRelatedItSystemUsages,` +
-      `OutgoingRelatedItSystemUsages,AssociatedContracts&responsibleOrganizationUnitUuid=${responsibleUnitUuid}` +
-      `${classificationQuery}&${applyQueryFixes(odataQuery, systemRoles)}&$count=true`
-    );
-  }
 
   private remapSortFieldsForOData(gridState: GridState): GridState {
     if (!gridState.sort || gridState.sort.length === 0) return gridState;

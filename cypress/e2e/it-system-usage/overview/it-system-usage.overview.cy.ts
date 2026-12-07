@@ -22,12 +22,10 @@ function showClassificationColumn() {
 }
 
 describe('it-system-usage', () => {
-  it('shows all data classifications in one column and filters by the selected classification UUID', () => {
+  it('shows all data classifications in one column and searches any classification name', () => {
     const columnTitle = 'Klassifikation af data i systemet';
     const firstClassification = 'Almindelige oplysninger';
     const secondClassification = 'Hemmelige oplysninger';
-    const similarClassification = 'Tophemmelige oplysninger';
-    const secondClassificationUuid = 'd00730b2-82cc-45b5-8dd3-f771d61b2d7d';
     const classificationNames = `${firstClassification}, ${secondClassification}`;
 
     setupTest();
@@ -37,9 +35,10 @@ describe('it-system-usage', () => {
     showClassificationColumn();
     cy.fixture('it-system-usage/it-system-usages.json').then((overview) => {
       overview.value[0].DataClassificationNamesAsCsv = classificationNames;
-      overview.value[1].DataClassificationNamesAsCsv = similarClassification;
+      overview.value[0].ItSystemCategoriesName = firstClassification;
       cy.intercept('GET', '/odata/ItSystemUsageOverviewReadModels*', (request) => {
-        if (request.query['dataClassificationUuid'] === secondClassificationUuid) {
+        const filter = String(request.query['$filter'] ?? '');
+        if (filter.includes('DataClassificationNamesAsCsv')) {
           request.alias = 'classificationSearch';
           request.reply({ body: { ...overview, '@odata.count': 1, value: [overview.value[0]] } });
         } else {
@@ -51,20 +50,18 @@ describe('it-system-usage', () => {
     cy.setup(true, 'it-systems/it-system-usages');
     cy.wait('@classificationOptions');
     cy.contains('td', classificationNames).should('exist');
-    cy.contains('td', similarClassification).should('exist');
     cy.contains('th', columnTitle).invoke('index').then((columnIndex) => {
       const filterDropdown = () =>
-        cy.get('.k-filter-row').children().eq(columnIndex).find('app-choice-type-collection-filter');
+        cy.get('.k-filter-row').children().eq(columnIndex).find('app-choice-type-text-filter');
 
       filterDropdown().find('.ng-select-container').click();
       cy.get('ng-dropdown-panel .ng-option')
         .filter((_, option) => option.textContent?.trim() === secondClassification)
         .should('have.length', 1)
         .click();
-      cy.wait('@classificationSearch').its('request.query').should((query) => {
-        expect(query['dataClassificationUuid']).to.equal(secondClassificationUuid);
-        expect(query['$filter'] ?? '').not.to.contain('DataClassificationNamesAsCsv');
-      });
+      cy.wait('@classificationSearch')
+        .its('request.query.$filter')
+        .should('equal', `contains(DataClassificationNamesAsCsv,'${secondClassification}')`);
       cy.contains('System 2').should('not.exist');
 
       filterDropdown().find('.ng-clear-wrapper').click();
@@ -83,7 +80,7 @@ describe('it-system-usage', () => {
 
     cy.setup(true, 'it-systems/it-system-usages');
     cy.wait('@failedClassificationOptions');
-    cy.get('app-choice-type-collection-filter .ng-select-container').click();
+    cy.get('app-choice-type-text-filter .ng-select-container').click();
     cy.wait('@classificationOptions');
     cy.contains('ng-dropdown-panel .ng-option', 'Almindelige oplysninger').should('be.visible');
   });

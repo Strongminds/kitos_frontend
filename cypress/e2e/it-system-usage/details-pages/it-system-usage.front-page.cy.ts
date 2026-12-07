@@ -417,7 +417,7 @@ function expectGeneralPropertyUpdate(generalBody: object, initiator: () => void)
 
   initiator();
 
-  cy.wait(`@${randomPatchName}`)
+  cy.wait('@' + randomPatchName)
     .its('request.body')
     .should('deep.eq', {
       general: generalBody,

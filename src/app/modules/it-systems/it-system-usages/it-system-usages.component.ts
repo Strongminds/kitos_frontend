@@ -620,7 +620,7 @@ export class ITSystemUsagesComponent extends BaseOverviewComponent implements On
       title: $localize`Klassifikation af data i systemet`,
       section: this.systemSectionName,
       extraData: 'it-system_usage-data-classification-type',
-      extraFilter: 'choice-type-collection',
+      extraFilter: 'choice-type-text',
       hidden: true,
       persistId: 'itSystemCategoriesUuid',
     },
