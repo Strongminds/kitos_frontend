@@ -110,7 +110,7 @@ export class ItContractSupplierComponent extends BaseOverviewComponent implement
     {
       field: 'ItSystemUsagesCsv',
       dataField: 'ItSystemUsages',
-      title: $localize`Relateret Systemer`,
+      title: $localize`Relaterede systemer`,
       style: 'page-link-array',
       entityType: 'it-system-usage',
       section: this.supplierSectionName,
