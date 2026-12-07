@@ -18,7 +18,7 @@ import { MAX_DIALOG_HEIGHT } from '../constants/constants';
 import { GlobalAdminOptionType } from '../models/options/global-admin-option-type.model';
 import type { ODataOrganizationUser } from '../models/organization/organization-user/organization-user.model';
 import { SupplierContractsDialogComponent } from 'src/app/modules/it-contracts/it-contract-supplier/supplier-contracts-dialog/supplier-contracts-dialog.component';
-import { SupplierContract } from '../models/it-contract/it-contract-supplier.model';
+import type { SupplierContractsDialogData } from '../models/it-contract/it-contract-supplier.model';
 import { getUserRoleSelectionDialogSections } from '../helpers/bulk-action.helpers';
 import { getRoleActionRequest } from '../helpers/user-role.helpers';
 import { OrganizationUserActions } from 'src/app/store/organization/organization-user/actions';
@@ -48,11 +48,11 @@ export class DialogOpenerService {
     private readonly store: Store,
   ) {}
 
-  public openSupplierContractsDialog(supplierName: string, contracts: SupplierContract[]): MatDialogRef<SupplierContractsDialogComponent>{
-    const dialogRef = this.dialog.open(SupplierContractsDialogComponent);
-    dialogRef.componentInstance.supplierName = supplierName;
-    dialogRef.componentInstance.contracts = contracts;
-    return dialogRef;
+  public openSupplierContractsDialog(data: SupplierContractsDialogData): MatDialogRef<SupplierContractsDialogComponent> {
+    return this.dialog.open<SupplierContractsDialogComponent, SupplierContractsDialogData>(
+      SupplierContractsDialogComponent,
+      { data, width: '600px' },
+    );
   }
 
   public openEditUserDialog(

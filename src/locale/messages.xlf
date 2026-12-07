@@ -6635,6 +6635,24 @@
       <trans-unit id="4628922935068291178" datatype="html">
         <source>Slet <x id="INTERPOLATION" equiv-text="{{ classification.name }}"/></source>
       </trans-unit>
+      <trans-unit id="4162476513625369832" datatype="html">
+        <source>Relateret Systemer</source>
+      </trans-unit>
+      <trans-unit id="4351729958270585885" datatype="html">
+        <source>Beregnet Systemkritikalitet</source>
+      </trans-unit>
+      <trans-unit id="1885798658720417112" datatype="html">
+        <source>Relaterede systemer</source>
+      </trans-unit>
+      <trans-unit id="2618645594912333330" datatype="html">
+        <source>Ingen relaterede systemer</source>
+      </trans-unit>
+      <trans-unit id="1991744933900821585" datatype="html">
+        <source>Kunne ikke hente relaterede systemer</source>
+      </trans-unit>
+      <trans-unit id="5566123892027343016" datatype="html">
+        <source>Henter relaterede systemer …</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

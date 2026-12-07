@@ -2,10 +2,17 @@
 
 import { TestRunner } from 'cypress/support/test-runner';
 
+const systemCriticalityTypesPath = '/api/v2/internal/it-systems/global-option-types/system-usage-criticality-level-types';
+
 function setupTest() {
   cy.requireIntercept();
 
-  cy.intercept('/api/v2/internal/it-systems/global-option-types/system-usage-criticality-level-types', {});
+  cy.intercept('GET', systemCriticalityTypesPath, {
+    body: [
+      { uuid: 'b6f1c131-3cfa-450f-8fd1-08a6caef2bcc', name: 'Lav kritikalitet', priority: 1, isEnabled: true },
+      { uuid: 'd40cf87b-a0ea-40ab-8467-6c375776fcc1', name: 'Høj kritikalitet', priority: 2, isEnabled: true },
+    ],
+  });
   cy.intercept('/api/v2/internal/it-systems/global-option-types/technical-system-types', { body: [] });
   cy.intercept('api/v2/internal/it-systems/global-option-types/business-types', {
     fixture: './global-admin/it-system/business-types.json',
@@ -25,6 +32,25 @@ function setupTest() {
 }
 
 describe('global-admin-organizations', () => {
+  it('shows system criticality priorities and enables reordering', () => {
+    setupTest();
+
+    cy.contains('app-global-option-type-view', 'Kritikalitet').within(() => {
+      cy.getByDataCy('option-type-accordion').click();
+      cy.contains('th', 'Kritikalitetsprioritet').should('be.visible');
+      cy.get('tbody tr')
+        .first()
+        .should('contain.text', 'Høj kritikalitet')
+        .find('td')
+        .eq(2)
+        .contains(/^\s*2\s*$/);
+      cy.contains('button', 'Omstrukturer').click();
+      cy.get('tbody .k-drag-cell').should('have.length', 2);
+      cy.contains('button', 'Færdig').click();
+      cy.get('tbody .k-drag-cell').should('not.exist');
+    });
+  });
+
   it('Tests', () => {
     const testRunner = new TestRunner(setupTest);
 

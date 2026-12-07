@@ -1,25 +1,45 @@
-<app-scrollbar-dialog title="Udslagsgivende kontrakter" [closable]="true" overflow="none" i18n-title>
+<app-scrollbar-dialog [title]="data.supplierName" [closable]="true">
+  @let systemUsagesByContract = systemUsagesByContract$ | async;
   <app-native-table>
-    <tbody>     
-        <th>{{ supplierName }}</th>
-      @for (contract of contracts; track contract) {
-        <tr>
-          <td>
-            <app-content-space-between>
-              <app-paragraph [bold]="true">
-                {{ contract.value }}
-              </app-paragraph>
-                <app-icon-button
-                  (buttonClick)="onLinkClick(contract.id)"
-                  ><app-arrow-right-icon></app-arrow-right-icon
-            ></app-icon-button>
-            </app-content-space-between>
-          </td>
-        </tr>
+    <thead>
+      <tr>
+        <th scope="col"><app-paragraph [bold]="true" i18n>Kontrakt</app-paragraph></th>
+        <th scope="col"><app-paragraph [bold]="true" i18n>Relaterede systemer</app-paragraph></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (contract of data.contracts; track contract.id) {
+      <tr>
+        <td>
+          <app-details-page-link linkFontSize="small" itemType="it-contract" [itemPath]="contract.id">
+            {{ contract.value }}
+          </app-details-page-link>
+        </td>
+        <td>
+          @if (systemUsagesByContract) {
+            @if (systemUsagesByContract.get(contract.id); as systemUsages) {
+              @for (usage of systemUsages; track usage.ItSystemUsageUuid) {
+              <div>
+                <app-details-page-link linkFontSize="small" itemType="it-system-usage" [itemPath]="usage.ItSystemUsageUuid">
+                  {{ usage.ItSystemUsageName }}
+                </app-details-page-link>
+              </div>
+              } @empty {
+              <app-paragraph [dimmed]="true" i18n>Ingen relaterede systemer</app-paragraph>
+              }
+            } @else {
+            <app-paragraph i18n>Kunne ikke hente relaterede systemer</app-paragraph>
+            }
+          } @else {
+          <app-paragraph [dimmed]="true" i18n>Henter relaterede systemer …</app-paragraph>
+          }
+        </td>
+      </tr>
+      } @empty {
+      <tr>
+        <td colspan="2"><app-paragraph i18n>Ingen kontrakter fundet</app-paragraph></td>
+      </tr>
       }
-      @empty {
-      <app-paragraph i18n>Ingen kontrakter fundet</app-paragraph>
-    }
     </tbody>
   </app-native-table>
 </app-scrollbar-dialog>

@@ -59,3 +59,34 @@ describe('adaptITContractSupplier CVR fallback', () => {
     expect(result?.SupplierCvr).to.equal(null);
   });
 });
+
+describe('adaptITContractSupplier system usages', () => {
+  it('uses the system usage UUID for links and preserves the calculated criticality', () => {
+    const result = adaptITContractSupplier({
+      ...baseValue,
+      ItSystemUsagesCsv: 'Journal',
+      ItSystemUsages: [{ ItSystemUsageUuid: 'usage-uuid', ItSystemUuid: 'system-uuid', ItSystemName: 'Journal' }],
+      HighestSystemCriticalityUuid: 'criticality-uuid',
+      HighestSystemCriticalityName: 'Høj',
+    });
+
+    expect(result?.ItSystemUsagesCsv).to.equal('Journal');
+    expect(result?.ItSystemUsages).to.deep.equal([{ id: 'usage-uuid', value: 'Journal' }]);
+    expect(result?.HighestSystemCriticalityUuid).to.equal('criticality-uuid');
+    expect(result?.HighestSystemCriticalityName).to.equal('Høj');
+  });
+
+  it('keeps the system data empty when the response has no related systems or criticality', () => {
+    const result = adaptITContractSupplier({
+      ...baseValue,
+      ItSystemUsagesCsv: '',
+      HighestSystemCriticalityUuid: null,
+      HighestSystemCriticalityName: null,
+    });
+
+    expect(result?.ItSystemUsagesCsv).to.equal('');
+    expect(result?.ItSystemUsages).to.deep.equal([]);
+    expect(result?.HighestSystemCriticalityUuid).to.equal(null);
+    expect(result?.HighestSystemCriticalityName).to.equal(null);
+  });
+});
