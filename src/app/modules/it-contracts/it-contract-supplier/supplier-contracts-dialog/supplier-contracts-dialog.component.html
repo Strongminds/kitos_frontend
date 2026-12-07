@@ -18,10 +18,10 @@
         <td>
           @if (systemUsagesByContract) {
             @if (systemUsagesByContract.get(contract.id); as systemUsages) {
-              @for (usage of systemUsages; track usage.ItSystemUsageUuid) {
+              @for (usage of systemUsages; track usage.uuid) {
               <div>
-                <app-details-page-link linkFontSize="small" itemType="it-system-usage" [itemPath]="usage.ItSystemUsageUuid">
-                  {{ usage.ItSystemUsageName }}
+                <app-details-page-link linkFontSize="small" itemType="it-system-usage" [itemPath]="usage.uuid">
+                  {{ usage.name }}
                 </app-details-page-link>
               </div>
               } @empty {
