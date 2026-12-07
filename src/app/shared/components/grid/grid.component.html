@@ -127,14 +127,13 @@
         [entityType]="entityType"
         class="overflow-hidden-container"
       ></app-choice-type-dropdown-filter>
-      } @if (columnFilter.filter === 'text' && columnConfig.extraFilter === 'choice-type-text') {
-      <app-choice-type-text-filter
+      } @if (columnFilter.filter === 'text' && columnConfig.extraFilter === 'choice-type-collection') {
+      <app-choice-type-collection-filter
         [column]="columnFilter"
         [filter]="filter"
         [choiceTypeName]="columnConfig.extraData"
-        [entityType]="entityType"
         class="overflow-hidden-container"
-      ></app-choice-type-text-filter>
+      ></app-choice-type-collection-filter>
       } }
     </ng-template>
     <ng-template kendoGridCellTemplate let-dataItem>

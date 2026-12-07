@@ -20,7 +20,7 @@ export interface GridColumn {
     | 'choice-type'
     | 'dropdown-from-column-data'
     | 'choice-type-by-name'
-    | 'choice-type-text'; //Filters other than the base kendo filters
+    | 'choice-type-collection'; //Filters other than the base kendo filters
   noFilter?: boolean; //If true hides the filter for the column
   sortable?: boolean; //If true allows sorting for the column
   sortField?: string; //Field to use for sorting (if different from display field)

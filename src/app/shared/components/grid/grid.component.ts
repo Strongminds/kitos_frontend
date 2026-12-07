@@ -68,7 +68,7 @@ import { LoadingComponent } from '../loading/loading.component';
 import { ParagraphComponent } from '../paragraph/paragraph.component';
 import { TooltipComponent } from '../tooltip/tooltip.component';
 import { ChoiceTypeDropdownFilterComponent } from './choice-type-dropdown-filter/choice-type-dropdown-filter.component';
-import { ChoiceTypeTextFilterComponent } from './choice-type-text-filter/choice-type-text-filter.component';
+import { ChoiceTypeCollectionFilterComponent } from './choice-type-collection-filter/choice-type-collection-filter.component';
 import { DateFilterComponent } from './date-filter/date-filter.component';
 import { DropdownColumnDataFilterComponent } from './dropdown-column-data-filter/dropdown-column-data-filter.component';
 import { DropdownFilterComponent } from './dropdown-filter/dropdown-filter.component';
@@ -99,7 +99,7 @@ import { ITContractSupplierActions } from 'src/app/store/it-contract/it-contract
     DropdownFilterComponent,
     UnitDropdownFilterComponent,
     ChoiceTypeDropdownFilterComponent,
-    ChoiceTypeTextFilterComponent,
+    ChoiceTypeCollectionFilterComponent,
     DropdownColumnDataFilterComponent,
     CellTemplateDirective,
     GridCellComponent,
