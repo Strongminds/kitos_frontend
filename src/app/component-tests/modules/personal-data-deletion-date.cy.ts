@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Actions } from '@ngrx/effects';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { EMPTY } from 'rxjs';
-import { APIGDPRRegistrationsResponseDTO, OrganizationV2Service } from '../../api/v2';
+import { APIGDPRRegistrationsResponseDTO, APIPersonalDataDeletionMethodChoice, OrganizationV2Service } from '../../api/v2';
 import { GdprPersonalDataDeletionSectionComponent } from '../../modules/it-systems/it-system-usages/it-system-usage-details/it-system-usage-details-gdpr/gdpr-personal-data-deletion-section/gdpr-personal-data-deletion-section.component';
 import { ITSystemUsageActions } from '../../store/it-system-usage/actions';
 import { selectItSystemUsageGdpr, selectITSystemUsageHasModifyPermission } from '../../store/it-system-usage/selectors';
@@ -53,8 +53,8 @@ describe('Personal data deletion verification date', () => {
     expect(dispatch).to.have.been.calledOnce;
   });
 
-  for (const capability of ['No', null] as const) {
-    it(`allows independent saves with capability ${capability}`, () => {
+  for (const capability of ['No', undefined] as const) {
+    it(`allows saving the deletion method with capability ${capability ?? 'unset'}`, () => {
       const savedGdpr: APIGDPRRegistrationsResponseDTO = {
         dataSensitivityLevels: [],
         sensitivePersonData: [],
@@ -72,7 +72,7 @@ describe('Personal data deletion verification date', () => {
 
       const dispatch = cy.spy(store, 'dispatch');
       component.formGroup.controls.verifiedDate.setValue(new Date(3999, 11, 31));
-      const gdpr = { personalDataDeletionCapability: capability };
+      const gdpr = { personalDataDeletionMethod: APIPersonalDataDeletionMethodChoice.ManuallyByOrganization };
       component.patchGdpr(gdpr);
       expect(dispatch).to.have.been.calledOnceWithExactly(ITSystemUsageActions.patchITSystemUsage({ gdpr }));
       expect(component.formGroup.controls.method.value?.value).to.equal(savedGdpr.personalDataDeletionMethod);
