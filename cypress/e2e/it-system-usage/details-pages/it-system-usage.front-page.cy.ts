@@ -127,6 +127,54 @@ describe('it-system-usage frontpage', () => {
       });
   });
 
+  it('can add multiple data classifications and remove an assigned classification', () => {
+    const collection = () => cy.contains('app-card', 'Klassifikation af data i systemet');
+    const rows = () => collection().find('tbody tr');
+
+    cy.fixture('it-system-usage/it-system-usage.json').then((usage) => {
+      cy.fixture('it-system-usage/classification-types.json').then((options) => {
+        const [existing, firstToAdd, secondToAdd] = options;
+        cy.intercept('PATCH', '/api/v2/it-system-usages/*', (request) => {
+          const uuids: string[] = request.body.general.dataClassificationUuids;
+          request.reply({
+            body: {
+              ...usage,
+              general: {
+                ...usage.general,
+                dataClassifications: options.filter(({ uuid }: { uuid: string }) => uuids.includes(uuid)),
+              },
+            },
+          });
+        }).as('patchClassifications');
+
+        cy.contains('System 3').click();
+        rows().should('have.length', 1).and('contain.text', existing.name);
+        collection().getByDataCy('add-data-classifications-button').click();
+        cy.get('app-add-data-classifications-dialog').within(() => {
+          cy.get('.ng-select-container').click();
+          cy.get('.ng-option').should('have.length', 2);
+          cy.contains('.ng-option', firstToAdd.name).click();
+          cy.contains('.ng-option', secondToAdd.name).click();
+          cy.contains('app-dialog-header', 'Tilføj klassifikationer').click();
+          cy.contains('button', 'Gem').click();
+        });
+        cy.wait('@patchClassifications').its('request.body.general').should('deep.eq', {
+          dataClassificationUuids: [existing.uuid, firstToAdd.uuid, secondToAdd.uuid],
+        });
+        rows().should('have.length', 3);
+
+        collection().contains('tr', existing.name).within(() => {
+          cy.getByDataCy('delete-data-classification-button').click();
+        });
+        cy.getByDataCy('confirm-button').click();
+        cy.wait('@patchClassifications').its('request.body.general').should('deep.eq', {
+          dataClassificationUuids: [firstToAdd.uuid, secondToAdd.uuid],
+        });
+        rows().should('have.length', 2).and('not.contain.text', existing.name);
+      });
+    });
+  });
+
   it('can show IT system usage details', () => {
     cy.intercept('/api/v2/it-system-usages/*', { fixture: './it-system-usage/it-system-usage.json' });
     cy.contains('System 3').click();
@@ -134,8 +182,21 @@ describe('it-system-usage frontpage', () => {
     cy.contains('Systeminformation');
     cy.input('Systemnavn').should('have.value', 'kaldenavn');
     cy.dropdown('Antal brugere').should('have.text', '100-499');
-    cy.dropdown('Klassifikation af data').should('have.text', 'Almindelige oplysninger');
-    cy.contains('Informationer, hvor offentliggørelse er naturlig eller ikke ');
+    cy.contains('app-card', generalInformation).then(([$systemInformation]) => {
+      const { left, width, bottom } = $systemInformation.getBoundingClientRect();
+      const cardSpacing = parseFloat(getComputedStyle($systemInformation).marginBottom);
+
+      cy.contains('app-card', 'Klassifikation af data i systemet').should(([$classifications]) => {
+        const card = $classifications.getBoundingClientRect();
+        expect(card.left).to.eq(left);
+        expect(card.width).to.eq(width);
+        expect(card.top - bottom).to.be.closeTo(cardSpacing, 1);
+      });
+    });
+    cy.contains('app-card', 'Klassifikation af data i systemet')
+      .find('tbody tr')
+      .should('have.length', 1)
+      .and('contain.text', 'Almindelige oplysninger');
     cy.dropdown('Tekniske systemtyper').should('have.text', 'Fagsystem');
 
     cy.contains('Systemanvendelse');

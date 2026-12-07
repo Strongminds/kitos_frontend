@@ -79,7 +79,7 @@ describe('System usage tab recommendations', () => {
         [itSystemUsageFeature.name]: itSystemUsageInitialState,
       });
     };
-    const general = { validity: {}, technicalSystemTypes: null, licensingAndCodeModels: null };
+    const general = { validity: {}, technicalSystemTypes: null, licensingAndCodeModels: null, dataClassifications: [] };
     const generalSelector = store.overrideSelector(selectItSystemUsageGeneral, general);
     const frontPageBadge$ = badges().frontpage$;
 
@@ -125,7 +125,7 @@ describe('System usage tab recommendations', () => {
         store.refreshState();
         expect((await firstValueFrom(badge$)).filled, field).to.equal(false);
       }
-      gdprSelector.setResult({ ...complete, personalDataDeletionCapability: null });
+      gdprSelector.setResult({ ...complete, personalDataDeletionCapability: undefined });
       store.refreshState();
       expect(await firstValueFrom(badge$)).to.deep.equal({ visible: true, filled: false });
     });

@@ -11,6 +11,7 @@ import {
 import {
   selectItSystemUsage,
   selectItSystemUsageArchiving,
+  selectItSystemUsageDataClassifications,
   selectItSystemUsageGdpr,
   selectItSystemUsageGeneral,
   selectItSystemUsageHasAssociatedContracts,
@@ -113,7 +114,10 @@ export function getItSystemUsageRecommendedTabBadges(
     generalField(selectITSystemUsageEnableAndRecommendedTechnicalSystemType, (g) => hasItems(g?.technicalSystemTypes)),
     generalField(selectITSystemUsageEnableAndRecommendedGeneralHostedAt, (g) => hasValue(g?.hostedAt)),
     generalField(selectITSystemUsageEnableAndRecommendedAmountOfUsers, (g) => hasValue(g?.numberOfExpectedUsers)),
-    generalField(selectITSystemUsageEnableAndRecommendedDataClassification, (g) => hasValue(g?.dataClassification)),
+    recommendedField(store, store.select(selectItSystemUsageDataClassifications))(
+      selectITSystemUsageEnableAndRecommendedDataClassification,
+      hasItems,
+    ),
     generalField(selectITSystemUsageEnableAndRecommendedContainsAITechnology, (g) => hasValue(g?.containsAITechnology)),
     generalField(selectITSystemUsageEnableAndRecommendedLicensingAndCodeModels, (g) =>
       hasItems(g?.licensingAndCodeModels),

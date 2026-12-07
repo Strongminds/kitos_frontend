@@ -31,6 +31,10 @@ export interface APIGeneralDataResponseDTO {
     localCallName?: string | null;
     dataClassification?: APIIdentityNamePairResponseDTO;
     /**
+     * All classifications of the registered data.
+     */
+    dataClassifications: Array<APIIdentityNamePairResponseDTO> | null;
+    /**
      * Notes relevant to the system usage within the organization
      */
     notes?: string | null;

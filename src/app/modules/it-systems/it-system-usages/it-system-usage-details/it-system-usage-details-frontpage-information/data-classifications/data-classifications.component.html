@@ -1,0 +1,62 @@
+@if (enabled$ | async) {
+  @let classifications = (classifications$ | async) ?? [];
+  @let canModify = (hasModifyPermission$ | async) === true;
+  @let isPatching = (isPatching$ | async) === true;
+
+  <app-card>
+    <app-card-header
+      title="Klassifikation af data i systemet"
+      i18n-title
+      [recommended]="(recommended$ | async) === true"
+      [recommendedFilled]="classifications.length > 0"
+    ></app-card-header>
+    <app-standard-vertical-content-grid>
+      @if (classifications.length > 0) {
+        <app-native-table>
+          <thead>
+            <tr>
+              <th scope="col" i18n>Navn</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (classification of classifications; track classification.uuid) {
+              <tr>
+                <td>
+                  <app-content-space-between>
+                    <app-paragraph paragraphSize="medium">{{ classification.name }}</app-paragraph>
+                    @if (canModify) {
+                      <app-icon-button
+                        ariaLabel="Slet {{ classification.name }}"
+                        i18n-ariaLabel
+                        [disabled]="isPatching"
+                        (buttonClick)="deleteClassification(classification.uuid)"
+                        data-cy="delete-data-classification-button"
+                      >
+                        <app-trashcan-icon></app-trashcan-icon>
+                      </app-icon-button>
+                    }
+                  </app-content-space-between>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </app-native-table>
+      } @else {
+        <app-empty-state
+          text="Ingen klassifikationer tilføjet endnu"
+          context="emptyTable"
+          i18n-text
+        ></app-empty-state>
+      }
+      @if (canModify) {
+        <app-collection-extension-button
+          text="Tilføj klassifikationer"
+          i18n-text
+          [disabled]="isPatching"
+          (clicked)="addClassifications()"
+          data-cy="add-data-classifications-button"
+        ></app-collection-extension-button>
+      }
+    </app-standard-vertical-content-grid>
+  </app-card>
+}
