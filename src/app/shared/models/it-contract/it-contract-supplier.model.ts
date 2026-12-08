@@ -4,6 +4,13 @@ export interface SupplierContract {
   id: string;
   value: string;
 }
+
+export interface SupplierContractsDialogData {
+  supplierName: string;
+  organizationUuid: string;
+  contracts: SupplierContract[];
+}
+
 export interface ITContractSupplier {
   id: number;
   OrganizationId: number;
@@ -20,6 +27,10 @@ export interface ITContractSupplier {
   HighestCriticalityRank: number | null;
   ContractsAtHighestCriticalityCsv: string | null;
   ContractsAtHighestCriticality: SupplierContract[];
+  ItSystemUsagesCsv: string | null;
+  ItSystemUsages: { id: string; value: string }[];
+  HighestSystemCriticalityUuid: string | null;
+  HighestSystemCriticalityName: string | null;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -47,5 +58,14 @@ export const adaptITContractSupplier = (value: any): ITContractSupplier | undefi
         value: relation.ContractName,
       }),
     ),
+    ItSystemUsagesCsv: value.ItSystemUsagesCsv ?? null,
+    ItSystemUsages: (value.ItSystemUsages ?? []).map(
+      (usage: { ItSystemUsageUuid: string; ItSystemName: string }) => ({
+        id: usage.ItSystemUsageUuid,
+        value: usage.ItSystemName,
+      }),
+    ),
+    HighestSystemCriticalityUuid: value.HighestSystemCriticalityUuid ?? null,
+    HighestSystemCriticalityName: value.HighestSystemCriticalityName ?? null,
   };
 };

@@ -63,8 +63,12 @@
         optionType="it-system-usage_system-usage-criticality-level"
         title="Kritikalitet"
         i18n-title
-        >
-      </app-global-option-type-view>
+        [showOrderNumberColumn]="true"
+        orderNumberColumnHeader="Kritikalitetsprioritet"
+        i18n-orderNumberColumnHeader
+        orderNumberColumnHelpText="En lavere værdi angiver en lavere kritikalitet."
+        i18n-orderNumberColumnHelpText
+      ></app-global-option-type-view>
 
       <app-global-option-type-view
         optionType="it-system-usage_technical-system-type"

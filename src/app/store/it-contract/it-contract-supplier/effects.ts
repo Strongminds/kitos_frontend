@@ -7,6 +7,7 @@ import { compact } from 'lodash';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { CONTRACT_SUPPLIERS_COLUMNS_ID } from 'src/app/shared/constants/persistent-state-constants';
 import { addSecondaryContainsField } from 'src/app/shared/helpers/odata-query.helpers';
+import { GridState } from 'src/app/shared/models/grid-state.model';
 import { adaptITContractSupplier } from 'src/app/shared/models/it-contract/it-contract-supplier.model';
 import { OData } from 'src/app/shared/models/odata.model';
 import { GridColumnStorageService } from 'src/app/shared/services/grid-column-storage-service';
@@ -40,11 +41,12 @@ export class ITContractSupplierEffects {
           return of(ITContractSupplierActions.getSuppliersSuccess(cachedRange.data, cachedRange.total));
         }
 
-        const cacheableOdataString = this.gridDataCacheService.toChunkedODataString(gridState);
+        const queryState = sortBySystemCriticalityRank(gridState);
+        const cacheableOdataString = this.gridDataCacheService.toChunkedODataString(queryState);
         const fixedOdataString = applyQueryFixes(cacheableOdataString);
         return this.httpClient
           .get<OData>(
-            `/odata/ItContractSupplierOverviewReadModels?organizationUuid=${organizationUuid}&$expand=Organization($select=Name,Uuid),ContractsAtHighestCriticality($select=ContractUuid,ContractName)&${fixedOdataString}&$count=true`,
+            `/odata/ItContractSupplierOverviewReadModels?organizationUuid=${organizationUuid}&$expand=Organization($select=Name,Uuid),ContractsAtHighestCriticality($select=ContractUuid,ContractName),ItSystemUsages($select=ItSystemUsageUuid,ItSystemName)&${fixedOdataString}&$count=true`,
           )
           .pipe(
             map((data) => {
@@ -79,9 +81,18 @@ export class ITContractSupplierEffects {
   });
 }
 
+function sortBySystemCriticalityRank(gridState: GridState): GridState {
+  const sort = gridState.sort?.map((descriptor) =>
+    descriptor.field === 'HighestSystemCriticalityUuid'
+      ? { ...descriptor, field: 'HighestSystemCriticalityRank' }
+      : descriptor,
+  );
+  return { ...gridState, sort };
+}
+
 function applyQueryFixes(odataString: string) {
   let fixedString = odataString
-    .replace(/HighestCriticalityUuid eq '([\w-]+)'/, 'HighestCriticalityUuid eq $1')
+    .replace(/\b(HighestCriticalityUuid|HighestSystemCriticalityUuid) eq '([\w-]+)'/g, '$1 eq $2')
     .replace(
       /contains\(ContractsAtHighestCriticality,\s*([^)]*)\)/g,
       'ContractsAtHighestCriticality/any(c: contains(c/ContractName,$1))',

@@ -15,6 +15,7 @@ import { verifyClickAndOpenNewTab } from 'src/app/shared/helpers/navigation/ctrl
 import { GridColumn } from 'src/app/shared/models/grid-column.model';
 import { GridState } from 'src/app/shared/models/grid-state.model';
 import { itContractSupplierTypeOptions } from 'src/app/shared/models/it-contract/it-contract-supplier-type';
+import type { ITContractSupplier } from 'src/app/shared/models/it-contract/it-contract-supplier.model';
 import { DialogOpenerService } from 'src/app/shared/services/dialog-opener.service';
 import { GridColumnStorageService } from 'src/app/shared/services/grid-column-storage-service';
 import { ITContractSupplierActions } from 'src/app/store/it-contract/it-contract-supplier/actions';
@@ -55,7 +56,7 @@ export class ItContractSupplierComponent extends BaseOverviewComponent implement
 
   private readonly supplierSectionName = CONTRACT_SUPPLIERS_SECTION_NAME;
 
-  public readonly defaultGridColumns: GridColumn[] = [
+  private readonly existingGridColumns: GridColumn[] = [
     {
       field: 'SupplierType',
       title: $localize`Intern/Ekstern`,
@@ -105,6 +106,32 @@ export class ItContractSupplierComponent extends BaseOverviewComponent implement
     },
   ];
 
+  private readonly systemGridColumns: GridColumn[] = [
+    {
+      field: 'ItSystemUsagesCsv',
+      dataField: 'ItSystemUsages',
+      title: $localize`Relaterede systemer`,
+      style: 'page-link-array',
+      entityType: 'it-system-usage',
+      section: this.supplierSectionName,
+      hidden: false,
+      persistId: 'relatedSystemUsages',
+    },
+    {
+      field: 'HighestSystemCriticalityUuid',
+      dataField: 'HighestSystemCriticalityName',
+      title: $localize`Beregnet Systemkritikalitet`,
+      style: 'uuid-to-name',
+      section: this.supplierSectionName,
+      extraFilter: 'choice-type',
+      extraData: 'it-system-usage_system-usage-criticality-level',
+      hidden: false,
+      persistId: 'systemCriticality',
+    },
+  ];
+
+  public readonly defaultGridColumns = [...this.existingGridColumns, ...this.systemGridColumns];
+
   constructor(
     store: Store,
     private gridColumnStorageService: GridColumnStorageService,
@@ -116,12 +143,7 @@ export class ItContractSupplierComponent extends BaseOverviewComponent implement
   }
 
   ngOnInit(): void {
-    const existingColumns = this.gridColumnStorageService.getColumns(
-      CONTRACT_SUPPLIERS_COLUMNS_ID,
-      this.defaultGridColumns,
-    );
-    const columns = existingColumns ?? this.defaultGridColumns;
-    this.store.dispatch(ITContractSupplierActions.updateGridColumns(columns));
+    this.store.dispatch(ITContractSupplierActions.updateGridColumns(this.loadGridColumns()));
     this.subscriptions.add(this.gridColumns$.subscribe((columns) => this.updateUnclickableColumns(columns)));
     this.store.dispatch(RegularOptionTypeActions.getOptions('it-contract_criticality-type'));
 
@@ -138,14 +160,26 @@ export class ItContractSupplierComponent extends BaseOverviewComponent implement
     );
   }
 
+  private loadGridColumns(): GridColumn[] {
+    const savedColumns = this.gridColumnStorageService.getColumns(CONTRACT_SUPPLIERS_COLUMNS_ID, this.defaultGridColumns);
+    if (savedColumns) return savedColumns;
+
+    const legacyColumns = this.gridColumnStorageService.getColumns(CONTRACT_SUPPLIERS_COLUMNS_ID, this.existingGridColumns);
+    return legacyColumns ? [...legacyColumns, ...this.systemGridColumns] : this.defaultGridColumns;
+  }
+
   override rowIdSelect(event: CellClickEvent): void {
     if (!this.cellIsClickableStyleOrEmpty(event)) return;
-    const dataItem = event.dataItem;
+    const dataItem: ITContractSupplier = event.dataItem;
     const contracts = dataItem.ContractsAtHighestCriticality;
     
     if (!contracts || contracts.length === 0) return;
-    if (contracts.length > 1){
-      this.dialogOpenerService.openSupplierContractsDialog(dataItem.SupplierName, contracts);
+    if (contracts.length > 1) {
+      this.dialogOpenerService.openSupplierContractsDialog({
+        supplierName: dataItem.SupplierName,
+        organizationUuid: dataItem.OrganizationUuid,
+        contracts,
+      });
       return;
     }
 

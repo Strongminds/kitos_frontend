@@ -8685,6 +8685,26 @@
         <source>Slet <x id="INTERPOLATION" equiv-text="{{ classification.name }}"/></source>
         <target state="new">Slet <x id="INTERPOLATION" equiv-text="{{ classification.name }}"/></target>
       </trans-unit>
+      <trans-unit id="4351729958270585885" datatype="html">
+        <source>Beregnet Systemkritikalitet</source>
+        <target state="new">Beregnet Systemkritikalitet</target>
+      </trans-unit>
+      <trans-unit id="1885798658720417112" datatype="html">
+        <source>Relaterede systemer</source>
+        <target state="new">Relaterede systemer</target>
+      </trans-unit>
+      <trans-unit id="2618645594912333330" datatype="html">
+        <source>Ingen relaterede systemer</source>
+        <target state="new">Ingen relaterede systemer</target>
+      </trans-unit>
+      <trans-unit id="1991744933900821585" datatype="html">
+        <source>Kunne ikke hente relaterede systemer</source>
+        <target state="new">Kunne ikke hente relaterede systemer</target>
+      </trans-unit>
+      <trans-unit id="5566123892027343016" datatype="html">
+        <source>Henter relaterede systemer …</source>
+        <target state="new">Henter relaterede systemer …</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
