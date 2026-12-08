@@ -2858,6 +2858,12 @@
       <trans-unit id="1836735697143601900" datatype="html">
         <source>Løbende</source>
       </trans-unit>
+      <trans-unit id="2731276163949815525" datatype="html">
+        <source>Løbende (aftale)</source>
+      </trans-unit>
+      <trans-unit id="3647278567151586533" datatype="html">
+        <source>Løbende (opsigelse)</source>
+      </trans-unit>
       <trans-unit id="4778612906742352470" datatype="html">
         <source>Antal brugte optioner</source>
       </trans-unit>

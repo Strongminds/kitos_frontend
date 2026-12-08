@@ -1,122 +1,142 @@
-@if (agreementDeadlinesEnabled$ | async) {
+@if (agreementDeadlinesEnabled()) {
   <app-card>
     <app-card-header title="Aftalefrister" i18n-title helpTextKey="it-contract.edit.deadlines"></app-card-header>
     <app-form-grid [formGroup]="deadlinesFormGroup">
-      <app-numeric-input
-        text="Varighed år"
-        i18n-text
-        data-cy="deadlines-duration-years"
-        [formGroup]="deadlinesFormGroup"
-        formName="durationYears"
-        [maxLength]="deadlineDurationYearsUpperLimit"
-        [recommended]="(agreementDeadlinesRecommended$ | async) === true"
-        (valueChange)="patchDurationYears({ durationYears: $event })"
-        [placeholder]="durationYearsPlaceholder()"
-        #durationYearsInput
-      ></app-numeric-input>
-      <app-numeric-input
-        text="Varighed måneder"
-        i18n-text
-        data-cy="deadlines-duration-months"
-        [formGroup]="deadlinesFormGroup"
-        formName="durationMonths"
-        [maxLength]="11"
-        placeholder="Indtast et heltal mellem 0 og 11"
-        [recommended]="(agreementDeadlinesRecommended$ | async) === true"
-        (valueChange)="patchDeadlines({ durationMonths: $event })"
-        #durationMonthsInput
-      ></app-numeric-input>
-      <div class="is-continous-checkbox-center">
-        <app-checkbox
-          text="Løbende"
+      @if (agreementDeadlinesConfig.durationYears().enabled) {
+        <app-numeric-input
+          text="Varighed år"
           i18n-text
-          labelPosition="after"
-          data-cy="deadlines-is-continous"
+          data-cy="deadlines-duration-years"
           [formGroup]="deadlinesFormGroup"
-          formName="isContinous"
-          (valueChange)="patchIsContinous($event)"
-          >
-        </app-checkbox>
-      </div>
-      <app-dropdown
-        text="Option forlæng"
-        i18n-text
-        data-cy="deadlines-extension-ptions"
-        [formGroup]="deadlinesFormGroup"
-        formName="extensionOptions"
-        valueField="uuid"
-        [data]="extendTypes$ | async"
-        [recommended]="(agreementDeadlinesRecommended$ | async) === true"
-        (valueChange)="patchDeadlines({ extensionOptionsUuid: $event })"
-      ></app-dropdown>
-      <app-numeric-input
-        text="Antal brugte optioner"
-        i18n-text
-        data-cy="deadlines-extension-option-used"
-        [formGroup]="deadlinesFormGroup"
-        formName="extensionOptionUsed"
-        [maxLength]="2147483647"
-        [minLength]="0"
-        [recommended]="(agreementDeadlinesRecommended$ | async) === true"
-        (valueChange)="patchExtensionOptionUsed($event)"
-      ></app-numeric-input>
-      <app-datepicker
-        text="Uopsigelig til"
-        i18n-text
-        data-cy="deadlines-irrevocable-until"
-        [formGroup]="deadlinesFormGroup"
-        formName="irrevocableUntil"
-        [recommended]="(agreementDeadlinesRecommended$ | async) === true"
-        (valueChange)="patchDeadlines({ irrevocableUntil: $event?.toDateString() })"
-      ></app-datepicker>
+          formName="durationYears"
+          [maxLength]="deadlineDurationYearsUpperLimit"
+          [recommended]="agreementDeadlinesConfig.durationYears().recommended"
+          [recommendedFilled]="isDurationFilled(deadlinesFormGroup.controls.durationYears.value)"
+          (valueChange)="patchDurationYears({ durationYears: $event })"
+          [placeholder]="durationYearsPlaceholder()"
+        ></app-numeric-input>
+      }
+      @if (agreementDeadlinesConfig.durationMonths().enabled) {
+        <app-numeric-input
+          text="Varighed måneder"
+          i18n-text
+          data-cy="deadlines-duration-months"
+          [formGroup]="deadlinesFormGroup"
+          formName="durationMonths"
+          [maxLength]="11"
+          placeholder="Indtast et heltal mellem 0 og 11"
+          [recommended]="agreementDeadlinesConfig.durationMonths().recommended"
+          [recommendedFilled]="isDurationFilled(deadlinesFormGroup.controls.durationMonths.value)"
+          (valueChange)="patchDeadlines({ durationMonths: $event })"
+        ></app-numeric-input>
+      }
+      @if (agreementDeadlinesConfig.isContinuous().enabled) {
+        <div class="is-continous-checkbox-center">
+          <app-checkbox
+            text="Løbende"
+            i18n-text
+            labelPosition="after"
+            data-cy="deadlines-is-continous"
+            [formGroup]="deadlinesFormGroup"
+            formName="isContinous"
+            (valueChange)="patchIsContinous($event)"
+          ></app-checkbox>
+        </div>
+      }
+      @if (agreementDeadlinesConfig.extensionOptions().enabled) {
+        <app-dropdown
+          text="Option forlæng"
+          i18n-text
+          data-cy="deadlines-extension-ptions"
+          [formGroup]="deadlinesFormGroup"
+          formName="extensionOptions"
+          valueField="uuid"
+          [data]="extendTypes$ | async"
+          [recommended]="agreementDeadlinesConfig.extensionOptions().recommended"
+          (valueChange)="patchDeadlines({ extensionOptionsUuid: $event })"
+        ></app-dropdown>
+      }
+      @if (agreementDeadlinesConfig.extensionOptionsUsed().enabled) {
+        <app-numeric-input
+          text="Antal brugte optioner"
+          i18n-text
+          data-cy="deadlines-extension-option-used"
+          [formGroup]="deadlinesFormGroup"
+          formName="extensionOptionUsed"
+          [maxLength]="2147483647"
+          [minLength]="0"
+          [recommended]="agreementDeadlinesConfig.extensionOptionsUsed().recommended"
+          [recommendedFilled]="hasNumericValue(deadlinesFormGroup.controls.extensionOptionUsed.value)"
+          (valueChange)="patchExtensionOptionUsed($event)"
+        ></app-numeric-input>
+      }
+      @if (agreementDeadlinesConfig.irrevocableUntil().enabled) {
+        <app-datepicker
+          text="Uopsigelig til"
+          i18n-text
+          data-cy="deadlines-irrevocable-until"
+          [formGroup]="deadlinesFormGroup"
+          formName="irrevocableUntil"
+          [recommended]="agreementDeadlinesConfig.irrevocableUntil().recommended"
+          (valueChange)="patchDeadlines({ irrevocableUntil: $event?.toDateString() })"
+        ></app-datepicker>
+      }
     </app-form-grid>
   </app-card>
 }
 
-@if (terminationEnabled$ | async) {
+@if (terminationEnabled()) {
   <app-card>
     <app-card-header title="Opsigelse" i18n-title helpTextKey="it-contract.edit.termination"></app-card-header>
     <app-form-grid [formGroup]="terminationsFormGroup">
-      <app-datepicker
-        text="Kontrakten opsagt"
-        i18n-text
-        data-cy="termination-terminated-at"
-        [formGroup]="terminationsFormGroup"
-        formName="terminatedAt"
-        [recommended]="(terminationRecommended$ | async) === true"
-        (valueChange)="patchTermination({ terminatedAt: $event?.toDateString() })"
-      ></app-datepicker>
-      <app-dropdown
-        text="Opsigelsesfrist (måneder)"
-        i18n-text
-        data-cy="termination-notice-period"
-        [formGroup]="terminationsFormGroup"
-        formName="noticePeriodMonths"
-        [data]="terminationPeriodTypes$ | async"
-        valueField="uuid"
-        [recommended]="(terminationRecommended$ | async) === true"
-        (valueChange)="patchTermination({ terms: { noticePeriodMonthsUuid: $event } })"
-      ></app-dropdown>
-      <app-dropdown
-        text="Løbende"
-        i18n-text
-        data-cy="termination-notice-ongoing"
-        [formGroup]="terminationsFormGroup"
-        formName="noticePeriodExtendsCurrent"
-        [data]="yearSegmentChoices"
-        [recommended]="(terminationRecommended$ | async) === true"
-        (valueChange)="patchTermination({ terms: { noticePeriodExtendsCurrent: $event } })"
-      ></app-dropdown>
-      <app-dropdown
-        text="Inden udgangen af"
-        i18n-text
-        data-cy="termination-notice-end-of"
-        [formGroup]="terminationsFormGroup"
-        formName="noticeByEndOf"
-        [data]="yearSegmentChoices"
-        [recommended]="(terminationRecommended$ | async) === true"
-        (valueChange)="patchTermination({ terms: { noticeByEndOf: $event } })"
-      ></app-dropdown>
+      @if (terminationConfig.terminatedAt().enabled) {
+        <app-datepicker
+          text="Kontrakten opsagt"
+          i18n-text
+          data-cy="termination-terminated-at"
+          [formGroup]="terminationsFormGroup"
+          formName="terminatedAt"
+          [recommended]="terminationConfig.terminatedAt().recommended"
+          (valueChange)="patchTermination({ terminatedAt: $event?.toDateString() })"
+        ></app-datepicker>
+      }
+      @if (terminationConfig.noticePeriodMonths().enabled) {
+        <app-dropdown
+          text="Opsigelsesfrist (måneder)"
+          i18n-text
+          data-cy="termination-notice-period"
+          [formGroup]="terminationsFormGroup"
+          formName="noticePeriodMonths"
+          [data]="terminationPeriodTypes$ | async"
+          valueField="uuid"
+          [recommended]="terminationConfig.noticePeriodMonths().recommended"
+          (valueChange)="patchTermination({ terms: { noticePeriodMonthsUuid: $event } })"
+        ></app-dropdown>
+      }
+      @if (terminationConfig.noticePeriodExtendsCurrent().enabled) {
+        <app-dropdown
+          text="Løbende"
+          i18n-text
+          data-cy="termination-notice-ongoing"
+          [formGroup]="terminationsFormGroup"
+          formName="noticePeriodExtendsCurrent"
+          [data]="yearSegmentChoices"
+          [recommended]="terminationConfig.noticePeriodExtendsCurrent().recommended"
+          (valueChange)="patchTermination({ terms: { noticePeriodExtendsCurrent: $event } })"
+        ></app-dropdown>
+      }
+      @if (terminationConfig.noticeByEndOf().enabled) {
+        <app-dropdown
+          text="Inden udgangen af"
+          i18n-text
+          data-cy="termination-notice-end-of"
+          [formGroup]="terminationsFormGroup"
+          formName="noticeByEndOf"
+          [data]="yearSegmentChoices"
+          [recommended]="terminationConfig.noticeByEndOf().recommended"
+          (valueChange)="patchTermination({ terms: { noticeByEndOf: $event } })"
+        ></app-dropdown>
+      }
     </app-form-grid>
   </app-card>
 }

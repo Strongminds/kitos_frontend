@@ -22,7 +22,7 @@ import {
   selectItContractEnableAndRecommendExternalContactPerson,
   selectItContractEnableAndRecommendExternalContactPersonEmail,
   selectItContractEnableAndRecommendExternalContactPersonPhone,
-  selectItContractsEnableAndRecommendedAgreementDeadlines,
+  itContractDeadlineFieldSelectors,
   selectItContractsEnableAndRecommendedValidFrom,
   selectItContractsEnableAndRecommendedValidTo,
   selectItContractsEnableAndRecommendedContractType,
@@ -38,7 +38,6 @@ import {
   selectItContractsEnableAndRecommendedResponsibleUnit,
   selectItContractsEnableAndRecommendedSupplier,
   selectItContractsEnableAndRecommendedTemplate,
-  selectItContractsEnableAndRecommendedTermination,
 } from 'src/app/store/organization/ui-module-customization/selectors';
 
 
@@ -88,15 +87,24 @@ export function getItContractRecommendedTabBadges(
   ]);
 
   const deadlines$ = combineRecommendedBadgeState([
-    field(selectItContractsEnableAndRecommendedAgreementDeadlines, (c) => hasValue(c?.agreementPeriod.durationYears)),
-    field(selectItContractsEnableAndRecommendedAgreementDeadlines, (c) => hasValue(c?.agreementPeriod.durationMonths)),
-    field(selectItContractsEnableAndRecommendedAgreementDeadlines, (c) => hasValue(c?.agreementPeriod.extensionOptions)),
-    field(selectItContractsEnableAndRecommendedAgreementDeadlines, (c) => hasValue(c?.agreementPeriod.extensionOptionsUsed)),
-    field(selectItContractsEnableAndRecommendedAgreementDeadlines, (c) => hasValue(c?.agreementPeriod.irrevocableUntil)),
-    field(selectItContractsEnableAndRecommendedTermination, (c) => hasValue(c?.termination.terminatedAt)),
-    field(selectItContractsEnableAndRecommendedTermination, (c) => hasValue(c?.termination.terms.noticePeriodMonths)),
-    field(selectItContractsEnableAndRecommendedTermination, (c) => hasValue(c?.termination.terms.noticePeriodExtendsCurrent)),
-    field(selectItContractsEnableAndRecommendedTermination, (c) => hasValue(c?.termination.terms.noticeByEndOf)),
+    field(
+      itContractDeadlineFieldSelectors.durationYears,
+      (c) => c?.agreementPeriod?.isContinuous === true || hasValue(c?.agreementPeriod?.durationYears),
+    ),
+    field(
+      itContractDeadlineFieldSelectors.durationMonths,
+      (c) => c?.agreementPeriod?.isContinuous === true || hasValue(c?.agreementPeriod?.durationMonths),
+    ),
+    field(itContractDeadlineFieldSelectors.extensionOptions, (c) => hasValue(c?.agreementPeriod?.extensionOptions)),
+    field(itContractDeadlineFieldSelectors.extensionOptionsUsed, (c) => hasValue(c?.agreementPeriod?.extensionOptionsUsed)),
+    field(itContractDeadlineFieldSelectors.irrevocableUntil, (c) => hasValue(c?.agreementPeriod?.irrevocableUntil)),
+    field(itContractDeadlineFieldSelectors.terminatedAt, (c) => hasValue(c?.termination?.terminatedAt)),
+    field(itContractDeadlineFieldSelectors.noticePeriodMonths, (c) => hasValue(c?.termination?.terms?.noticePeriodMonths)),
+    field(
+      itContractDeadlineFieldSelectors.noticePeriodExtendsCurrent,
+      (c) => hasValue(c?.termination?.terms?.noticePeriodExtendsCurrent),
+    ),
+    field(itContractDeadlineFieldSelectors.noticeByEndOf, (c) => hasValue(c?.termination?.terms?.noticeByEndOf)),
   ]);
 
   const economy$ = combineRecommendedBadgeState([

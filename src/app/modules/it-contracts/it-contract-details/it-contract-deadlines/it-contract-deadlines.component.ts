@@ -1,5 +1,5 @@
 ﻿import { AsyncPipe } from '@angular/common';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, computed, OnInit } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { isNumber } from 'lodash';
@@ -23,11 +23,7 @@ import { filterNullish } from 'src/app/shared/pipes/filter-nullish';
 import { NotificationService } from 'src/app/shared/services/notification.service';
 import { ITContractActions } from 'src/app/store/it-contract/actions';
 import { selectContract, selectItContractHasModifyPermissions } from 'src/app/store/it-contract/selectors';
-import {
-  selectItContractsEnableAndRecommendedAgreementDeadlines,
-  selectItContractsEnableAndRecommendedTermination,
-} from 'src/app/store/organization/ui-module-customization/selectors';
-import { mapUIConfigStatusToEnabled, mapUIConfigStatusToRecommended } from 'src/app/shared/helpers/observable-helpers';
+import { itContractDeadlineFieldSelectors } from 'src/app/store/organization/ui-module-customization/selectors';
 import { RegularOptionTypeActions } from 'src/app/store/regular-option-type-store/actions';
 import { selectRegularOptionTypes } from 'src/app/store/regular-option-type-store/selectors';
 import { CardHeaderComponent } from '../../../../shared/components/card-header/card-header.component';
@@ -36,7 +32,6 @@ import { CheckboxComponent } from '../../../../shared/components/checkbox/checkb
 import { DatePickerComponent } from '../../../../shared/components/datepicker/datepicker.component';
 import { DropdownComponent } from '../../../../shared/components/dropdowns/dropdown/dropdown.component';
 import { FormGridComponent } from '../../../../shared/components/form-grid/form-grid.component';
-import { NumericInputComponent as NumericInputComponent_1 } from '../../../../shared/components/numeric-input/numeric-input.component';
 
 @Component({
   selector: 'app-it-contract-deadlines',
@@ -48,7 +43,7 @@ import { NumericInputComponent as NumericInputComponent_1 } from '../../../../sh
     FormGridComponent,
     FormsModule,
     ReactiveFormsModule,
-    NumericInputComponent_1,
+    NumericInputComponent,
     CheckboxComponent,
     DropdownComponent,
     DatePickerComponent,
@@ -89,13 +84,27 @@ export class ItContractDeadlinesComponent extends BaseComponent implements OnIni
     noticeByEndOf: new FormControl<YearSegmentChoice | undefined>({ value: undefined, disabled: true }),
   });
 
-  public readonly agreementDeadlinesEnabled$ = this.store.select(selectItContractsEnableAndRecommendedAgreementDeadlines).pipe(mapUIConfigStatusToEnabled());
-  public readonly agreementDeadlinesRecommended$ = this.store.select(selectItContractsEnableAndRecommendedAgreementDeadlines).pipe(mapUIConfigStatusToRecommended());
-  public readonly terminationEnabled$ = this.store.select(selectItContractsEnableAndRecommendedTermination).pipe(mapUIConfigStatusToEnabled());
-  public readonly terminationRecommended$ = this.store.select(selectItContractsEnableAndRecommendedTermination).pipe(mapUIConfigStatusToRecommended());
+  public readonly agreementDeadlinesConfig = {
+    durationYears: this.store.selectSignal(itContractDeadlineFieldSelectors.durationYears),
+    durationMonths: this.store.selectSignal(itContractDeadlineFieldSelectors.durationMonths),
+    isContinuous: this.store.selectSignal(itContractDeadlineFieldSelectors.isContinuous),
+    extensionOptions: this.store.selectSignal(itContractDeadlineFieldSelectors.extensionOptions),
+    extensionOptionsUsed: this.store.selectSignal(itContractDeadlineFieldSelectors.extensionOptionsUsed),
+    irrevocableUntil: this.store.selectSignal(itContractDeadlineFieldSelectors.irrevocableUntil),
+  };
+  public readonly terminationConfig = {
+    terminatedAt: this.store.selectSignal(itContractDeadlineFieldSelectors.terminatedAt),
+    noticePeriodMonths: this.store.selectSignal(itContractDeadlineFieldSelectors.noticePeriodMonths),
+    noticePeriodExtendsCurrent: this.store.selectSignal(itContractDeadlineFieldSelectors.noticePeriodExtendsCurrent),
+    noticeByEndOf: this.store.selectSignal(itContractDeadlineFieldSelectors.noticeByEndOf),
+  };
 
-  @ViewChild('durationMonthsInput') durationYearsInput!: NumericInputComponent;
-  @ViewChild('durationMonthsInput') durationMonthsInput!: NumericInputComponent;
+  public readonly agreementDeadlinesEnabled = computed(() =>
+    Object.values(this.agreementDeadlinesConfig).some((status) => status().enabled),
+  );
+  public readonly terminationEnabled = computed(() =>
+    Object.values(this.terminationConfig).some((status) => status().enabled),
+  );
 
   constructor(
     private readonly store: Store,
@@ -177,7 +186,7 @@ export class ItContractDeadlinesComponent extends BaseComponent implements OnIni
     };
     if (isContinous) {
       request = { ...request, durationYears: '', durationMonths: '' };
-      this.clearDurationInputs();
+      this.deadlinesFormGroup.patchValue({ durationYears: undefined, durationMonths: undefined });
     }
 
     this.patchDeadlines(request, valueChange);
@@ -195,8 +204,11 @@ export class ItContractDeadlinesComponent extends BaseComponent implements OnIni
     return $localize`Indtast et heltal mellem 0 og ${this.deadlineDurationYearsUpperLimit}`;
   }
 
-  private clearDurationInputs() {
-    this.durationYearsInput.clear();
-    this.durationMonthsInput.clear();
+  public isDurationFilled(value: number | null | undefined): boolean {
+    return this.deadlinesFormGroup.controls.isContinous.value === true || this.hasNumericValue(value);
+  }
+
+  public hasNumericValue(value: number | string | null | undefined): boolean {
+    return value != null && value !== '';
   }
 }
