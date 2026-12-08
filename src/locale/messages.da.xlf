@@ -2143,9 +2143,9 @@
         <source>Kommende planlagt tilsyn</source>
         <target state="new">Kommende planlagt tilsyn</target>
       </trans-unit>
-      <trans-unit id="5974869931002322778" datatype="html">
-        <source>Bemærkninger til valgte tilsynsmuligheder</source>
-        <target state="new">Bemærkninger til valgte tilsynsmuligheder</target>
+      <trans-unit id="6426909349149664487" datatype="html">
+        <source>Bemærkning til valgte tilsynsmulighed</source>
+        <target state="new">Bemærkning til valgte tilsynsmulighed</target>
       </trans-unit>
       <trans-unit id="4693801034746508168" datatype="html">
         <source>Tilsynsmuligheder</source>

@@ -34,6 +34,7 @@ import {
 import {
   selectDprEnableAndRecommendedOversightInterval,
   selectDprEnableAndRecommendedOversightOptions,
+  selectDprEnableAndRecommendedOversightOptionsRemark,
   selectDprEnableAndRecommendedOversights,
   selectDprEnableAndRecommendedScheduledInspectionDate,
 } from 'src/app/store/organization/ui-module-customization/selectors';
@@ -126,6 +127,12 @@ export class DataProcessingOversightComponent extends BaseComponent implements O
   public readonly oversightOptionsRecommended$ = this.store
     .select(selectDprEnableAndRecommendedOversightOptions)
     .pipe(mapUIConfigStatusToRecommended());
+  public readonly oversightOptionsRemarkEnabled$ = this.store
+    .select(selectDprEnableAndRecommendedOversightOptionsRemark)
+    .pipe(mapUIConfigStatusToEnabled());
+  public readonly oversightOptionsRemarkRecommended$ = this.store
+    .select(selectDprEnableAndRecommendedOversightOptionsRemark)
+    .pipe(mapUIConfigStatusToRecommended());
   public readonly collectionOversights$ = this.store.select(selectDataProcessingOversightDates);
   public readonly oversightsEnabled$ = this.store.select(selectDprEnableAndRecommendedOversights).pipe(mapUIConfigStatusToEnabled());
   public readonly oversightsRecommended$ = this.store
@@ -135,7 +142,7 @@ export class DataProcessingOversightComponent extends BaseComponent implements O
   public readonly intervalCardEnabled$ = combineOR([
     this.oversightIntervalEnabled$,
     this.nextOversightEnabled$,
-    this.oversightOptionsEnabled$,
+    this.oversightOptionsRemarkEnabled$,
   ]);
 
   constructor(

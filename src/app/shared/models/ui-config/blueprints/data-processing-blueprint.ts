@@ -1,6 +1,12 @@
 import { UIModuleConfigKey } from 'src/app/shared/enums/ui-module-config-key';
 import { uiConfigHelpTexts } from '../ui-config-helptexts';
 
+export const dataProcessingRemarkFields = {
+  dataResponsibleRemark: 'dataResponsibleRemark',
+  agreementConcludedRemark: 'agreementConcludedRemark',
+  oversightOptionsRemark: 'oversightOptionsRemark',
+} as const;
+
 export const DataProcessingUiBluePrint = {
   module: UIModuleConfigKey.DataProcessingRegistrations,
   isObligatory: false,
@@ -19,6 +25,9 @@ export const DataProcessingUiBluePrint = {
         dataResponsible: {
           text: $localize`Dataansvarlig`,
         },
+        [dataProcessingRemarkFields.dataResponsibleRemark]: {
+          text: $localize`Dataansvarlig bemærkning`,
+        },
         status: {
           text: $localize`Status`,
           cannotBeRecommended: true,
@@ -33,6 +42,9 @@ export const DataProcessingUiBluePrint = {
         },
         agreementConcluded: {
           text: $localize`Databehandler aftale indgået`,
+        },
+        [dataProcessingRemarkFields.agreementConcludedRemark]: {
+          text: $localize`Databehandleraftale bemærkning`,
         },
         transferBasis: {
           text: $localize`Overførselsgrundlag`,
@@ -88,6 +100,9 @@ export const DataProcessingUiBluePrint = {
         },
         oversightOptions: {
           text: $localize`Tilsynsmuligheder`,
+        },
+        [dataProcessingRemarkFields.oversightOptionsRemark]: {
+          text: $localize`Bemærkning til valgte tilsynsmulighed`,
         },
         oversights: {
           text: $localize`Gennemførte og kommende tilsyn`,

@@ -36,6 +36,8 @@
         (valueChange)="patchFrontPage({ general: { dataResponsibleUuid: $event } })"
       >
       </app-dropdown>
+    }
+    @if (dataResponsibleRemarkEnabled$ | async) {
       <app-textarea
         text="Dataansvarlig bemærkning"
         class="field-all-grid-length"
@@ -43,7 +45,7 @@
         data-cy="dpr-notes"
         [formGroup]="frontpageFormGroup"
         formName="dataResponsibleRemarks"
-        [recommended]="(dataResponsibleRecommended$ | async) === true"
+        [recommended]="(dataResponsibleRemarkRecommended$ | async) === true"
         (valueChange)="patchFrontPage({ general: { dataResponsibleRemark: $event } })"
       ></app-textarea>
     }
@@ -126,6 +128,8 @@
         [recommended]="(agreementConclusionDateRecommended$ | async) === true"
         (valueChange)="patchFrontPage({ general: { agreementConcludedAt: $event?.toDateString() } })"
       ></app-datepicker>
+    }
+    @if (agreementConcludedRemarkEnabled$ | async) {
       <app-textarea
         text="Databehandleraftale bemærkning"
         class="field-all-grid-length"
@@ -133,7 +137,7 @@
         data-cy="dpr-agreement-concluded-notes"
         [formGroup]="frontpageFormGroup"
         formName="agreementRemarks"
-        [recommended]="(agreementConcludedRecommended$ | async) === true"
+        [recommended]="(agreementConcludedRemarkRecommended$ | async) === true"
         (valueChange)="patchFrontPage({ general: { isAgreementConcludedRemark: $event } })"
       ></app-textarea>
     }
