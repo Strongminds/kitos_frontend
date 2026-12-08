@@ -1,6 +1,11 @@
 import { UIModuleConfigKey } from 'src/app/shared/enums/ui-module-config-key';
 import { uiConfigHelpTexts } from '../ui-config-helptexts';
 
+export const contractValidityDateFields = {
+  validFrom: 'validFrom',
+  validTo: 'validTo',
+} as const;
+
 export const ItContractsUiBluePrint = {
   module: UIModuleConfigKey.ItContract,
   isObligatory: false,
@@ -35,8 +40,11 @@ export const ItContractsUiBluePrint = {
           text: $localize`Status`,
           cannotBeRecommended: true,
         },
-        agreementPeriod: {
-          text: $localize`Gyldig fra/til`,
+        [contractValidityDateFields.validFrom]: {
+          text: $localize`Gyldig fra`,
+        },
+        [contractValidityDateFields.validTo]: {
+          text: $localize`Gyldig til`,
         },
         notes: {
           text: $localize`Bemærkning`,

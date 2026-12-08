@@ -12,7 +12,10 @@ import {
 } from 'src/app/api/v2';
 import { UIModuleConfigKey } from 'src/app/shared/enums/ui-module-config-key';
 import { UIModuleConfig } from 'src/app/shared/models/ui-config/ui-module-config.model';
-import { adaptUIModuleCustomization } from 'src/app/shared/models/ui-config/ui-module-customization.model';
+import {
+  adaptUIModuleCustomization,
+  splitContractValidityDateCustomization,
+} from 'src/app/shared/models/ui-config/ui-module-customization.model';
 import { filterNullish } from 'src/app/shared/pipes/filter-nullish';
 import { UIConfigService } from 'src/app/shared/services/ui-config-services/ui-config.service';
 import { UserActions } from '../../user-store/actions';
@@ -253,12 +256,13 @@ export class UIModuleCustomizationEffects {
     module: UIModuleConfigKey,
   ): APICustomizedUINodeResponseDTO[] {
     const allNodes = this.uiConfigService.getAllNodesOfBlueprint(module);
-    const existingKeys = new Set(response.map((node) => node.key));
+    const existingNodes = splitContractValidityDateCustomization(response);
+    const existingKeys = new Set(existingNodes.map((node) => node.key));
     const missingNodes = allNodes.filter((node) => node.fullKey !== undefined && !existingKeys.has(node.fullKey));
     const nodesToAdd = missingNodes.map((node) => ({
       key: node.fullKey!,
       enabled: !node.disableByDefault,
     }));
-    return [...response, ...nodesToAdd];
+    return [...existingNodes, ...nodesToAdd];
   }
 }
