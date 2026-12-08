@@ -31,7 +31,9 @@ import {
 } from 'src/app/store/data-processing/selectors';
 import {
   selectDprEnableAndRecommendedAgreementConcluded,
+  selectDprEnableAndRecommendedAgreementConcludedRemark,
   selectDprEnableAndRecommendedDataResponsible,
+  selectDprEnableAndRecommendedDataResponsibleRemark,
   selectDprEnableAndRecommendedEnforceInvalidity,
   selectDprEnableAndRecommendedLastChangedAt,
   selectDprEnableAndRecommendedLastChangedBy,
@@ -145,6 +147,12 @@ export class DataProcessingFrontpageComponent extends BaseComponent implements O
   public readonly dataResponsibleRecommended$ = this.store
     .select(selectDprEnableAndRecommendedDataResponsible)
     .pipe(mapUIConfigStatusToRecommended());
+  public readonly dataResponsibleRemarkEnabled$ = this.store
+    .select(selectDprEnableAndRecommendedDataResponsibleRemark)
+    .pipe(mapUIConfigStatusToEnabled());
+  public readonly dataResponsibleRemarkRecommended$ = this.store
+    .select(selectDprEnableAndRecommendedDataResponsibleRemark)
+    .pipe(mapUIConfigStatusToRecommended());
   public readonly statusEnabled$ = this.store
     .select(selectDprEnableAndRecommendedStatus)
     .pipe(mapUIConfigStatusToEnabled());
@@ -168,6 +176,12 @@ export class DataProcessingFrontpageComponent extends BaseComponent implements O
     .pipe(mapUIConfigStatusToEnabled());
   public readonly agreementConcludedRecommended$ = this.store
     .select(selectDprEnableAndRecommendedAgreementConcluded)
+    .pipe(mapUIConfigStatusToRecommended());
+  public readonly agreementConcludedRemarkEnabled$ = this.store
+    .select(selectDprEnableAndRecommendedAgreementConcludedRemark)
+    .pipe(mapUIConfigStatusToEnabled());
+  public readonly agreementConcludedRemarkRecommended$ = this.store
+    .select(selectDprEnableAndRecommendedAgreementConcludedRemark)
     .pipe(mapUIConfigStatusToRecommended());
   public readonly agreementConclusionDateRecommended$ = combineLatest([
     this.agreementConcludedRecommended$,

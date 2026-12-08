@@ -11,7 +11,9 @@ import {
 import { selectDataProcessing } from 'src/app/store/data-processing/selectors';
 import {
   selectDprEnableAndRecommendedAgreementConcluded,
+  selectDprEnableAndRecommendedAgreementConcludedRemark,
   selectDprEnableAndRecommendedDataResponsible,
+  selectDprEnableAndRecommendedDataResponsibleRemark,
   selectDprEnableAndRecommendedLastChangedAt,
   selectDprEnableAndRecommendedLastChangedBy,
   selectDprEnableAndRecommendedMainContract,
@@ -21,6 +23,7 @@ import {
   selectDprEnableAndRecommendedOversights,
   selectDprEnableAndRecommendedOversightInterval,
   selectDprEnableAndRecommendedOversightOptions,
+  selectDprEnableAndRecommendedOversightOptionsRemark,
   selectDprEnableAndRecommendedResponsibleOrgUnit,
   selectDprEnableAndRecommendedScheduledInspectionDate,
   selectDprEnableAndRecommendedStatus,
@@ -65,7 +68,7 @@ export function getDataProcessingRecommendedTabBadges(
     field(selectDprEnableAndRecommendedSubProcessors, (dpr) => !!dpr?.general.subDataProcessors?.length),
     field(selectDprEnableAndRecommendedName, (dpr) => hasText(dpr?.name)),
     field(selectDprEnableAndRecommendedDataResponsible, (dpr) => hasValue(dpr?.general.dataResponsible)),
-    field(selectDprEnableAndRecommendedDataResponsible, (dpr) => hasText(dpr?.general.dataResponsibleRemark)),
+    field(selectDprEnableAndRecommendedDataResponsibleRemark, (dpr) => hasText(dpr?.general.dataResponsibleRemark)),
     field(selectDprEnableAndRecommendedStatus, (dpr) => hasValue(dpr?.general.validity.valid)),
     field(selectDprEnableAndRecommendedLastChangedBy, (dpr) => hasText(dpr?.lastModifiedBy?.name)),
     field(selectDprEnableAndRecommendedLastChangedAt, (dpr) => hasValue(dpr?.lastModified)),
@@ -79,10 +82,10 @@ export function getDataProcessingRecommendedTabBadges(
       recommended$: agreementConclusionDateRecommended$,
       filled$: dpr$.pipe(map((dpr) => hasValue(dpr?.general.agreementConcludedAt))),
     },
-    {
-      recommended$: agreementConcludedRecommended$,
-      filled$: dpr$.pipe(map((dpr) => hasText(dpr?.general.isAgreementConcludedRemark))),
-    },
+    field(
+      selectDprEnableAndRecommendedAgreementConcludedRemark,
+      (dpr) => hasText(dpr?.general.isAgreementConcludedRemark),
+    ),
   ]);
 
   const oversight$ = combineRecommendedBadgeState([
@@ -94,7 +97,7 @@ export function getDataProcessingRecommendedTabBadges(
       selectDprEnableAndRecommendedScheduledInspectionDate,
       (dpr) => hasValue(dpr?.oversight.oversightScheduledInspectionDate),
     ),
-    field(selectDprEnableAndRecommendedOversightOptions, (dpr) => hasText(dpr?.oversight.oversightOptionsRemark)),
+    field(selectDprEnableAndRecommendedOversightOptionsRemark, (dpr) => hasText(dpr?.oversight.oversightOptionsRemark)),
   ]);
 
   const itContracts$ = combineRecommendedBadgeState([

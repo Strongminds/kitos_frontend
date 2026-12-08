@@ -3,6 +3,7 @@ import { createSelector, MemoizedSelector } from '@ngrx/store';
 import { memoize } from 'lodash';
 import { UIModuleConfigKey } from 'src/app/shared/enums/ui-module-config-key';
 import { hasValidCache } from 'src/app/shared/helpers/date.helpers';
+import { dataProcessingRemarkFields } from 'src/app/shared/models/ui-config/blueprints/data-processing-blueprint';
 import { contractValidityDateFields } from 'src/app/shared/models/ui-config/blueprints/it-contracts-blueprint';
 import { UIConfigNodeViewModel } from 'src/app/shared/models/ui-config/ui-config-node-view-model.model';
 import { uiModuleConfigFeature } from './reducer';
@@ -98,6 +99,8 @@ export const selectDprEnableAndRecommendedName = createDprFrontPageFieldEnableAn
 export const selectDprEnableDataResponsible = createDprFrontPageFieldSelector('dataResponsible');
 export const selectDprEnableAndRecommendedDataResponsible =
   createDprFrontPageFieldEnableAndRecommendedSelector('dataResponsible');
+export const selectDprEnableAndRecommendedDataResponsibleRemark =
+  createDprFrontPageFieldEnableAndRecommendedSelector(dataProcessingRemarkFields.dataResponsibleRemark);
 export const selectDprEnableStatus = createDprFrontPageFieldSelector('status');
 export const selectDprEnableAndRecommendedStatus = createDprFrontPageFieldEnableAndRecommendedSelector('status');
 export const selectDprEnableLastChangedBy = createDprFrontPageFieldSelector('lastChangedBy');
@@ -109,6 +112,8 @@ export const selectDprEnableAndRecommendedLastChangedAt =
 export const selectDprEnableAgreementConcluded = createDprFrontPageFieldSelector('agreementConcluded');
 export const selectDprEnableAndRecommendedAgreementConcluded =
   createDprFrontPageFieldEnableAndRecommendedSelector('agreementConcluded');
+export const selectDprEnableAndRecommendedAgreementConcludedRemark =
+  createDprFrontPageFieldEnableAndRecommendedSelector(dataProcessingRemarkFields.agreementConcludedRemark);
 export const selectDprEnableTransferBasis = createDprFrontPageFieldSelector('transferBasis');
 export const selectDprEnableAndRecommendedTransferBasis =
   createDprFrontPageFieldEnableAndRecommendedSelector('transferBasis');
@@ -161,6 +166,8 @@ export const selectDprEnableAndRecommendedScheduledInspectionDate =
 export const selectDprEnableOversightOptions = createDprOversightFieldSelector('oversightOptions');
 export const selectDprEnableAndRecommendedOversightOptions =
   createDprOversightFieldEnableAndRecommendedSelector('oversightOptions');
+export const selectDprEnableAndRecommendedOversightOptionsRemark =
+  createDprOversightFieldEnableAndRecommendedSelector(dataProcessingRemarkFields.oversightOptionsRemark);
 export const selectDprEnableOversights = createDprOversightFieldSelector('oversights');
 export const selectDprEnableAndRecommendedOversights =
   createDprOversightFieldEnableAndRecommendedSelector('oversights');

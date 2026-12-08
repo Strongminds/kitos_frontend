@@ -37,13 +37,13 @@
         [recommended]="(nextOversightRecommended$ | async) === true"
         i18n-text
       ></app-datepicker>
-      } @if (oversightOptionsEnabled$ | async) {
+      } @if (oversightOptionsRemarkEnabled$ | async) {
       <app-textarea
-        text="Bemærkninger til valgte tilsynsmuligheder"
+        text="Bemærkning til valgte tilsynsmulighed"
         [formGroup]="generalInformationForm"
         formName="remarks"
         data-cy="data-processing-oversight-remarks"
-        [recommended]="(oversightOptionsRecommended$ | async) === true"
+        [recommended]="(oversightOptionsRemarkRecommended$ | async) === true"
         (valueChange)="patchOversight({ oversightOptionsRemark: $event })"
         i18n-text
       ></app-textarea>

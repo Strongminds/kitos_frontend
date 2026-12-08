@@ -14,7 +14,7 @@ import { UIModuleConfigKey } from 'src/app/shared/enums/ui-module-config-key';
 import { UIModuleConfig } from 'src/app/shared/models/ui-config/ui-module-config.model';
 import {
   adaptUIModuleCustomization,
-  splitContractValidityDateCustomization,
+  applySplitFieldCustomizations,
 } from 'src/app/shared/models/ui-config/ui-module-customization.model';
 import { filterNullish } from 'src/app/shared/pipes/filter-nullish';
 import { UIConfigService } from 'src/app/shared/services/ui-config-services/ui-config.service';
@@ -256,7 +256,7 @@ export class UIModuleCustomizationEffects {
     module: UIModuleConfigKey,
   ): APICustomizedUINodeResponseDTO[] {
     const allNodes = this.uiConfigService.getAllNodesOfBlueprint(module);
-    const existingNodes = splitContractValidityDateCustomization(response);
+    const existingNodes = applySplitFieldCustomizations(response, module);
     const existingKeys = new Set(existingNodes.map((node) => node.key));
     const missingNodes = allNodes.filter((node) => node.fullKey !== undefined && !existingKeys.has(node.fullKey));
     const nodesToAdd = missingNodes.map((node) => ({
