@@ -34,7 +34,8 @@ import {
   selectItContractEnableAndRecommendedContractId,
   selectItContractEnableAndRecommendExternalContactPersonEmail,
   selectItContractEnableAndRecommendExternalContactPersonPhone,
-  selectItContractsEnableAndRecommendedAgreementPeriod,
+  selectItContractsEnableAndRecommendedValidFrom,
+  selectItContractsEnableAndRecommendedValidTo,
   selectItContractsEnableAndRecommendedContractType,
   selectItContractsEnableAndRecommendedCreatedBy,
   selectItContractsEnableAndRecommendedCriticality,
@@ -272,11 +273,17 @@ export class ItContractFrontpageComponent extends BaseComponent implements OnIni
   public readonly contractIsActiveEnabled$ = this.store
     .select(selectItContractsEnableAndRecommendedIsActive)
     .pipe(mapUIConfigStatusToEnabled());
-  public readonly contractAgreementPeriodEnabled$ = this.store
-    .select(selectItContractsEnableAndRecommendedAgreementPeriod)
+  public readonly contractValidFromEnabled$ = this.store
+    .select(selectItContractsEnableAndRecommendedValidFrom)
     .pipe(mapUIConfigStatusToEnabled());
-  public readonly contractAgreementPeriodRecommended$ = this.store
-    .select(selectItContractsEnableAndRecommendedAgreementPeriod)
+  public readonly contractValidFromRecommended$ = this.store
+    .select(selectItContractsEnableAndRecommendedValidFrom)
+    .pipe(mapUIConfigStatusToRecommended());
+  public readonly contractValidToEnabled$ = this.store
+    .select(selectItContractsEnableAndRecommendedValidTo)
+    .pipe(mapUIConfigStatusToEnabled());
+  public readonly contractValidToRecommended$ = this.store
+    .select(selectItContractsEnableAndRecommendedValidTo)
     .pipe(mapUIConfigStatusToRecommended());
   public readonly contractNotesEnabled$ = this.store
     .select(selectItContractsEnableAndRecommendedNotes)

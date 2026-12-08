@@ -38,7 +38,8 @@ import {
   selectItContractEnableAndRecommendedRelations,
   selectItContractEnableAndRecommendedSystemUsages,
   selectItContractsEnableAndRecommendedAgreementDeadlines,
-  selectItContractsEnableAndRecommendedAgreementPeriod,
+  selectItContractsEnableAndRecommendedValidFrom,
+  selectItContractsEnableAndRecommendedValidTo,
   selectItContractsEnableAndRecommendedContractType,
   selectItContractsEnableAndRecommendedCriticality,
   selectItContractsEnableAndRecommendedCreatedBy,
@@ -180,8 +181,11 @@ export class GridUIConfigService {
       this.store.select(selectItContractsEnableAndRecommendedPurchaseForm).pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.PurchaseFormUuid])),
       this.store.select(selectItContractsEnableAndRecommendedIsActive).pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.IsActive])),
       this.store
-        .select(selectItContractsEnableAndRecommendedAgreementPeriod)
-        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.Concluded, ContractFields.ExpirationDate])),
+        .select(selectItContractsEnableAndRecommendedValidFrom)
+        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.Concluded])),
+      this.store
+        .select(selectItContractsEnableAndRecommendedValidTo)
+        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.ExpirationDate])),
       this.store.select(selectItContractsEnableAndRecommendedNotes).pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.Note])),
 
       this.store.select(selectItContractsEnableAndRecommendedParentContract).pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.ParentContractName])),

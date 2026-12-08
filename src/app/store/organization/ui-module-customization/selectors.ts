@@ -3,6 +3,7 @@ import { createSelector, MemoizedSelector } from '@ngrx/store';
 import { memoize } from 'lodash';
 import { UIModuleConfigKey } from 'src/app/shared/enums/ui-module-config-key';
 import { hasValidCache } from 'src/app/shared/helpers/date.helpers';
+import { contractValidityDateFields } from 'src/app/shared/models/ui-config/blueprints/it-contracts-blueprint';
 import { UIConfigNodeViewModel } from 'src/app/shared/models/ui-config/ui-config-node-view-model.model';
 import { uiModuleConfigFeature } from './reducer';
 import { UIModuleConfigState } from './state';
@@ -526,9 +527,10 @@ export const selectItContractsEnableAndRecommendedPurchaseForm =
 export const selectItContractsEnableIsActive = createItContractFrontpageFieldSelector('isActive');
 export const selectItContractsEnableAndRecommendedIsActive =
   createItContractFrontpageFieldEnableAndRecommendedSelector('isActive');
-export const selectItContractsEnableAgreementPeriod = createItContractFrontpageFieldSelector('agreementPeriod');
-export const selectItContractsEnableAndRecommendedAgreementPeriod =
-  createItContractFrontpageFieldEnableAndRecommendedSelector('agreementPeriod');
+export const selectItContractsEnableAndRecommendedValidFrom =
+  createItContractFrontpageFieldEnableAndRecommendedSelector(contractValidityDateFields.validFrom);
+export const selectItContractsEnableAndRecommendedValidTo =
+  createItContractFrontpageFieldEnableAndRecommendedSelector(contractValidityDateFields.validTo);
 export const selectItContractsEnableNotes = createItContractFrontpageFieldSelector('notes');
 export const selectItContractsEnableAndRecommendedNotes =
   createItContractFrontpageFieldEnableAndRecommendedSelector('notes');

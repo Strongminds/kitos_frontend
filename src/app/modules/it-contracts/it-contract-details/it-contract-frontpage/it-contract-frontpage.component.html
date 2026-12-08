@@ -106,26 +106,27 @@
         ></app-checkbox>
       }
     </app-standard-vertical-content-grid>
-    @if (contractAgreementPeriodEnabled$ | async) {
+    @if (contractValidFromEnabled$ | async) {
       <app-datepicker
         text="Gyldig fra"
         i18n-text
         data-cy="contract-valid-from"
         [formGroup]="frontpageFormGroup"
         formName="validFrom"
-        [recommended]="(contractAgreementPeriodRecommended$ | async) === true"
+        [recommended]="(contractValidFromRecommended$ | async) === true"
         (valueChange)="patchFrontPage({ general: { validity: { validFrom: $event?.toDateString() } } })"
       ></app-datepicker>
+    }
+    @if (contractValidToEnabled$ | async) {
       <app-datepicker
         text="Gyldig til"
         i18n-text
         data-cy="contract-valid-to"
         [formGroup]="frontpageFormGroup"
         formName="validTo"
-        [recommended]="(contractAgreementPeriodRecommended$ | async) === true"
+        [recommended]="(contractValidToRecommended$ | async) === true"
         (valueChange)="patchFrontPage({ general: { validity: { validTo: $event?.toDateString() } } })"
-        >
-      </app-datepicker>
+      ></app-datepicker>
     }
     @if (contractNotesEnabled$ | async) {
       <app-textarea
