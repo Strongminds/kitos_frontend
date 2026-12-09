@@ -1,7 +1,11 @@
 import { APICustomizedUINodeResponseDTO, APIUIModuleCustomizationResponseDTO } from 'src/app/api/v2';
 import { UIModuleConfigKey } from '../../enums/ui-module-config-key';
 import { dataProcessingRemarkFields } from './blueprints/data-processing-blueprint';
-import { contractValidityDateFields } from './blueprints/it-contracts-blueprint';
+import {
+  contractAgreementDeadlineFields,
+  contractTerminationFields,
+  contractValidityDateFields,
+} from './blueprints/it-contracts-blueprint';
 import { UINodeCustomization } from './ui-node-customization';
 
 export interface UIModuleCustomization {
@@ -23,7 +27,7 @@ export function adaptUIModuleCustomization(
 export function applySplitFieldCustomizations(nodes: APICustomizedUINodeResponseDTO[], module: string) {
   switch (module) {
     case UIModuleConfigKey.ItContract:
-      return splitContractValidityDateCustomization(nodes);
+      return splitContractFieldCustomizations(nodes);
     case UIModuleConfigKey.DataProcessingRegistrations:
       return splitDataProcessingRemarkCustomizations(nodes);
     default:
@@ -46,18 +50,34 @@ function splitDataProcessingRemarkCustomizations(nodes: APICustomizedUINodeRespo
   return [...nodes, ...remarkNodes];
 }
 
-function splitContractValidityDateCustomization(nodes: APICustomizedUINodeResponseDTO[]) {
-  const frontPageKey = `${UIModuleConfigKey.ItContract}.frontPage`;
-  const legacyKey = `${frontPageKey}.agreementPeriod`;
+function splitContractFieldCustomizations(nodes: APICustomizedUINodeResponseDTO[]) {
+  const module = UIModuleConfigKey.ItContract;
+  const validityNodes = replaceContractGroup(nodes, `${module}.frontPage`, 'agreementPeriod', contractValidityDateFields);
+  const deadlineNodes = replaceContractGroup(
+    validityNodes,
+    `${module}.deadlines`,
+    'agreementDeadlines',
+    contractAgreementDeadlineFields,
+  );
+  return replaceContractGroup(deadlineNodes, `${module}.deadlines`, 'termination', contractTerminationFields);
+}
+
+function replaceContractGroup(
+  nodes: APICustomizedUINodeResponseDTO[],
+  tabKey: string,
+  groupKey: string,
+  fields: Record<string, unknown>,
+) {
+  const legacyKey = `${tabKey}.${groupKey}`;
   const legacyNode = nodes.find((node) => node.key === legacyKey);
   if (!legacyNode) return nodes;
 
-  const dateNodes = Object.values(contractValidityDateFields)
-    .map((field) => `${frontPageKey}.${field}`)
+  const fieldNodes = Object.keys(fields)
+    .map((field) => `${tabKey}.${field}`)
     .filter((key) => !nodes.some((node) => node.key === key))
     .map((key) => ({ ...legacyNode, key }));
 
-  return [...nodes.filter((node) => node.key !== legacyKey), ...dateNodes];
+  return [...nodes.filter((node) => node.key !== legacyKey), ...fieldNodes];
 }
 
 function adaptCustomizedUINodes(sourceNodes: APICustomizedUINodeResponseDTO[]) {

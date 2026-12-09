@@ -33,6 +33,14 @@
         <source>Løbende</source>
         <target state="new">Løbende</target>
       </trans-unit>
+      <trans-unit id="2731276163949815525" datatype="html">
+        <source>Løbende (aftale)</source>
+        <target state="new">Løbende (aftale)</target>
+      </trans-unit>
+      <trans-unit id="3647278567151586533" datatype="html">
+        <source>Løbende (opsigelse)</source>
+        <target state="new">Løbende (opsigelse)</target>
+      </trans-unit>
       <trans-unit id="6192716446828674600" datatype="html">
         <source>Option forlæng</source>
         <target state="new">Option forlæng</target>

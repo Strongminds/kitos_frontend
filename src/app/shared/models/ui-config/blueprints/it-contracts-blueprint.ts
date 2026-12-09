@@ -6,6 +6,22 @@ export const contractValidityDateFields = {
   validTo: 'validTo',
 } as const;
 
+export const contractAgreementDeadlineFields = {
+  durationYears: { text: $localize`Varighed år` },
+  durationMonths: { text: $localize`Varighed måneder` },
+  isContinuous: { text: $localize`Løbende (aftale)`, cannotBeRecommended: true },
+  extensionOptions: { text: $localize`Option forlæng` },
+  extensionOptionsUsed: { text: $localize`Antal brugte optioner` },
+  irrevocableUntil: { text: $localize`Uopsigelig til` },
+};
+
+export const contractTerminationFields = {
+  terminatedAt: { text: $localize`Kontrakten opsagt` },
+  noticePeriodMonths: { text: $localize`Opsigelsesfrist (måneder)` },
+  noticePeriodExtendsCurrent: { text: $localize`Løbende (opsigelse)` },
+  noticeByEndOf: { text: $localize`Inden udgangen af` },
+};
+
 export const ItContractsUiBluePrint = {
   module: UIModuleConfigKey.ItContract,
   isObligatory: false,
@@ -129,14 +145,8 @@ export const ItContractsUiBluePrint = {
     deadlines: {
       text: $localize`Aftalefrister`,
       children: {
-        agreementDeadlines: {
-          text: $localize`Aftalefrister`,
-          helpText: "Herunder: 'Varighed', 'Løbende', 'Option' forlæng', 'Antal brugte optioner' og 'Uopsigelig til' ",
-        },
-        termination: {
-          text: $localize`Opsigelse`,
-          helpText: "Herunder: 'Kontrakten opsagt', 'Opsigelsesfrist', 'Løbende' og 'Inden udgangen af' ",
-        },
+        ...contractAgreementDeadlineFields,
+        ...contractTerminationFields,
       },
     },
     economy: {
