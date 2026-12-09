@@ -37,7 +37,7 @@ import {
   selectItContractEnableAndRecommendedReferences,
   selectItContractEnableAndRecommendedRelations,
   selectItContractEnableAndRecommendedSystemUsages,
-  selectItContractsEnableAndRecommendedAgreementDeadlines,
+  itContractDeadlineFieldSelectors,
   selectItContractsEnableAndRecommendedValidFrom,
   selectItContractsEnableAndRecommendedValidTo,
   selectItContractsEnableAndRecommendedContractType,
@@ -60,7 +60,6 @@ import {
   selectItContractsEnableAndRecommendedPurchaseForm,
   selectItContractsEnableAndRecommendedResponsibleUnit,
   selectItContractsEnableAndRecommendedTemplate,
-  selectItContractsEnableAndRecommendedTermination,
   selectITSystemUsageEnableAndRecommendedAmountOfUsers,
   selectITSystemUsageEnableAndRecommendedAssociatedContracts,
   selectITSystemUsageEnableAndRecommendedCatalogArchiveDuty,
@@ -232,13 +231,28 @@ export class GridUIConfigService {
       ]).pipe(shouldEnable([ContractFields.DataProcessingAgreements])),
 
       //Agreement periods
+      // The overview's duration text includes years, months, or the ongoing status.
+      combineAND([
+        this.store.select(itContractDeadlineFieldSelectors.durationYears).pipe(mapUIConfigStatusToEnabled()),
+        this.store.select(itContractDeadlineFieldSelectors.durationMonths).pipe(mapUIConfigStatusToEnabled()),
+        this.store.select(itContractDeadlineFieldSelectors.isContinuous).pipe(mapUIConfigStatusToEnabled()),
+      ]).pipe(shouldEnable([ContractFields.Duration])),
       this.store
-        .select(selectItContractsEnableAndRecommendedAgreementDeadlines)
-        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.Duration, ContractFields.OptionExtendUuid, ContractFields.IrrevocableTo])),
+        .select(itContractDeadlineFieldSelectors.extensionOptions)
+        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.OptionExtendUuid])),
+      this.store
+        .select(itContractDeadlineFieldSelectors.irrevocableUntil)
+        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.IrrevocableTo])),
 
       this.store
-        .select(selectItContractsEnableAndRecommendedTermination)
-        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.TerminationDeadlineUuid, ContractFields.TerminatedAt, ContractFields.ByEnding])),
+        .select(itContractDeadlineFieldSelectors.noticePeriodMonths)
+        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.TerminationDeadlineUuid])),
+      this.store
+        .select(itContractDeadlineFieldSelectors.terminatedAt)
+        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.TerminatedAt])),
+      this.store
+        .select(itContractDeadlineFieldSelectors.noticeByEndOf)
+        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([ContractFields.ByEnding])),
 
       //Economy
       this.store

@@ -4,7 +4,11 @@ import { memoize } from 'lodash';
 import { UIModuleConfigKey } from 'src/app/shared/enums/ui-module-config-key';
 import { hasValidCache } from 'src/app/shared/helpers/date.helpers';
 import { dataProcessingRemarkFields } from 'src/app/shared/models/ui-config/blueprints/data-processing-blueprint';
-import { contractValidityDateFields } from 'src/app/shared/models/ui-config/blueprints/it-contracts-blueprint';
+import {
+  contractAgreementDeadlineFields,
+  contractTerminationFields,
+  contractValidityDateFields,
+} from 'src/app/shared/models/ui-config/blueprints/it-contracts-blueprint';
 import { UIConfigNodeViewModel } from 'src/app/shared/models/ui-config/ui-config-node-view-model.model';
 import { uiModuleConfigFeature } from './reducer';
 import { UIModuleConfigState } from './state';
@@ -605,16 +609,27 @@ export const selectItContractEnableAndRecommendedDataProcessingRegistrations =
   createItContractsDataProcessingFieldEnableAndRecommendedSelector('dataProcessingRegistrations');
 
 //Contracts > Deadlines
-const createItContractsDeadlinesFieldSelector = (fieldKey: string) =>
-  createFieldOrGroupEnabledSelector(UIModuleConfigKey.ItContract, 'deadlines', fieldKey);
-const createItContractsDeadlinesFieldEnableAndRecommendedSelector = (fieldKey: string) =>
-  createFieldOrGroupEnabledAndRecommendedSelector(UIModuleConfigKey.ItContract, 'deadlines', fieldKey);
-export const selectItContractsEnableAgreementDeadlines = createItContractsDeadlinesFieldSelector('agreementDeadlines');
-export const selectItContractsEnableAndRecommendedAgreementDeadlines =
-  createItContractsDeadlinesFieldEnableAndRecommendedSelector('agreementDeadlines');
-export const selectItContractsEnableTermination = createItContractsDeadlinesFieldSelector('termination');
-export const selectItContractsEnableAndRecommendedTermination =
-  createItContractsDeadlinesFieldEnableAndRecommendedSelector('termination');
+const selectItContractDeadlineField = (
+  fieldKey: keyof typeof contractAgreementDeadlineFields | keyof typeof contractTerminationFields,
+) =>
+  createSelector(
+    selectItContractEnableDeadlines,
+    createFieldOrGroupEnabledAndRecommendedSelector(UIModuleConfigKey.ItContract, 'deadlines', fieldKey),
+    (tabEnabled, field) => ({ enabled: tabEnabled && field.enabled, recommended: field.recommended }),
+  );
+
+export const itContractDeadlineFieldSelectors = {
+  durationYears: selectItContractDeadlineField('durationYears'),
+  durationMonths: selectItContractDeadlineField('durationMonths'),
+  isContinuous: selectItContractDeadlineField('isContinuous'),
+  extensionOptions: selectItContractDeadlineField('extensionOptions'),
+  extensionOptionsUsed: selectItContractDeadlineField('extensionOptionsUsed'),
+  irrevocableUntil: selectItContractDeadlineField('irrevocableUntil'),
+  terminatedAt: selectItContractDeadlineField('terminatedAt'),
+  noticePeriodMonths: selectItContractDeadlineField('noticePeriodMonths'),
+  noticePeriodExtendsCurrent: selectItContractDeadlineField('noticePeriodExtendsCurrent'),
+  noticeByEndOf: selectItContractDeadlineField('noticeByEndOf'),
+};
 
 //Contracts > Economy
 const createItContractsEconomyFieldSelector = (fieldKey: string) =>
