@@ -6656,6 +6656,12 @@
       <trans-unit id="5566123892027343016" datatype="html">
         <source>Henter relaterede systemer …</source>
       </trans-unit>
+      <trans-unit id="2174888102522552453" datatype="html">
+        <source>ID&apos;er på anvendte snitflader</source>
+      </trans-unit>
+      <trans-unit id="6373502522025273579" datatype="html">
+        <source>Versioner af anvendte snitflader</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
