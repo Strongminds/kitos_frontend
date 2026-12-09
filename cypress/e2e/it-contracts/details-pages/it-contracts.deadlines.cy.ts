@@ -40,9 +40,14 @@ describe('it-contracts.deadlines', () => {
     cy.getByDataCy('termination-notice-end-of').should('not.exist');
     cy.getByDataCy('termination-notice-period').should('be.visible');
 
-    cy.intercept('PATCH', '/api/v2/it-contracts/*', {
-      fixture: './it-contracts/deadlines/it-contract-with-continous-true.json',
-    }).as('setContinuous');
+    cy.fixture('./it-contracts/deadlines/it-contract-with-continous-true.json').then((contract) => {
+      cy.intercept('PATCH', '/api/v2/it-contracts/*', {
+        body: {
+          ...contract,
+          agreementPeriod: { ...contract.agreementPeriod, durationYears: null, durationMonths: null },
+        },
+      }).as('setContinuous');
+    });
     cy.getByDataCy('deadlines-is-continous').find('input').check();
 
     cy.wait('@setContinuous').its('request.body.agreementPeriod').should('deep.equal', {
@@ -51,6 +56,7 @@ describe('it-contracts.deadlines', () => {
       durationMonths: '',
     });
     cy.getByDataCy('deadlines-duration-months').find('mat-form-field').should('have.class', 'mat-form-field-disabled');
+    cy.inputByCy('deadlines-duration-months').should('have.value', '');
   });
 });
 
