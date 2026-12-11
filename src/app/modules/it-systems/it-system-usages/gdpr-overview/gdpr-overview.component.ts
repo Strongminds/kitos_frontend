@@ -167,6 +167,12 @@ export class GdprOverviewComponent {
       extraFilter: 'enum',
     },
     {
+      field: GdprFields.USER_SUPERVISION_DATE,
+      title: $localize`Dato for seneste brugerkontrol`,
+      hidden: false,
+      style: 'date',
+    },
+    {
       field: GdprFields.USER_SUPERVISION_DOCUMENTATION_NAME,
       title: $localize`Dokumentation til brugerkontrol`,
       hidden: false,
