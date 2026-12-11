@@ -21,6 +21,7 @@ export const HOSTED_AT_NAME = 'hostedAt.name';
 export const TECHNICAL_SUPERVISION_DOCUMENTATION = 'technicalSupervisionDocumentationUrl';
 export const TECHNICAL_SUPERVISION_DOCUMENTATION_NAME = 'technicalSupervisionDocumentationUrlName';
 export const USER_SUPERVISION = 'userSupervision.name';
+export const USER_SUPERVISION_DATE = 'userSupervisionDate';
 export const USER_SUPERVISION_DOCUMENTATION = 'userSupervisionDocumentationUrl';
 export const USER_SUPERVISION_DOCUMENTATION_NAME = 'userSupervisionDocumentationUrlName';
 export const NEXT_DATA_RETENTION_EVALUATION_DATE = 'nextDataRetentionEvaluationDate';

@@ -629,7 +629,14 @@ export class GridUIConfigService {
 
       this.store
         .select(selectITSystemUsageEnableAndRecommendedGdprUserSupervision)
-        .pipe(mapUIConfigStatusToEnabled(), shouldEnable([GdprFields.USER_SUPERVISION, GdprFields.USER_SUPERVISION_DOCUMENTATION_NAME])),
+        .pipe(
+          mapUIConfigStatusToEnabled(),
+          shouldEnable([
+            GdprFields.USER_SUPERVISION,
+            GdprFields.USER_SUPERVISION_DATE,
+            GdprFields.USER_SUPERVISION_DOCUMENTATION_NAME,
+          ]),
+        ),
 
       this.store
         .select(selectITSystemUsageEnableAndRecommendedGdprRetentionPeriod)
