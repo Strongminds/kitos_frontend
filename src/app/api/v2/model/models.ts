@@ -276,6 +276,8 @@ export * from './supplierAssociatedFieldConfigurationResponseDTO';
 export * from './systemDeletionConflict';
 export * from './systemRelationDirectionChoice';
 export * from './systemRelationWriteRequestDTO';
+export * from './systemUsageDeletionRestrictionRequestDTO';
+export * from './systemUsageDeletionRestrictionResponseDTO';
 export * from './systemWithUsageOutsideOrganizationConflictResponseDTO';
 export * from './technicalPrecautionChoice';
 export * from './tokenIntrospectionRequest';

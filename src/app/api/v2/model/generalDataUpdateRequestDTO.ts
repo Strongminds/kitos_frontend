@@ -29,11 +29,7 @@ export interface APIGeneralDataUpdateRequestDTO {
      */
     localCallName?: string | null;
     /**
-     * Legacy single-selection field. Use DataClassificationUuids to assign multiple classifications.
-     */
-    dataClassificationUuid?: string | null;
-    /**
-     * Replaces the classifications of the registered data. A list takes precedence over DataClassificationUuid.  An empty list clears the selections. Null also clears them when no legacy UUID is supplied.  New selections must be available in the organization.
+     * Replaces the classifications of the registered data.  An empty list or an explicit null clears the selections.  New selections must be available in the organization.
      */
     dataClassificationUuids?: Array<string> | null;
     /**
