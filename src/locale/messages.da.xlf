@@ -8713,6 +8713,14 @@
         <source>Henter relaterede systemer …</source>
         <target state="new">Henter relaterede systemer …</target>
       </trans-unit>
+      <trans-unit id="2174888102522552453" datatype="html">
+        <source>ID&apos;er på anvendte snitflader</source>
+        <target state="new">ID&apos;er på anvendte snitflader</target>
+      </trans-unit>
+      <trans-unit id="6373502522025273579" datatype="html">
+        <source>Versioner af anvendte snitflader</source>
+        <target state="new">Versioner af anvendte snitflader</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

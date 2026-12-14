@@ -463,6 +463,8 @@ export class GridUIConfigService {
           shouldEnable([
             UsageFields.OutgoingRelatedItSystemUsagesNamesAsCsv,
             UsageFields.DependsOnInterfacesNamesAsCsv,
+            UsageFields.DependsOnInterfacesIdsAsCsv,
+            UsageFields.DependsOnInterfacesVersionsAsCsv,
           ]),
         ),
       this.store
