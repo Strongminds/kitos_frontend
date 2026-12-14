@@ -13,6 +13,7 @@ import { TreeNodeModel } from 'src/app/shared/models/tree-node.model';
 import { filterNullish } from 'src/app/shared/pipes/filter-nullish';
 import { invertBooleanValue } from 'src/app/shared/pipes/invert-boolean-value';
 import { matchEmptyArray } from 'src/app/shared/pipes/match-empty-array';
+import { RegistrationRecommendedBadgesService } from 'src/app/shared/services/registration-recommended-badges.service';
 import { ITSystemUsageActions } from 'src/app/store/it-system-usage/actions';
 import {
   selectITSystemUsageHasModifyPermission,
@@ -22,6 +23,7 @@ import {
 } from 'src/app/store/it-system-usage/selectors';
 import { OrganizationUnitActions } from 'src/app/store/organization/organization-unit/actions';
 import { selectOrganizationUnits } from 'src/app/store/organization/organization-unit/selectors';
+import { selectITSystemUsageEnableTabOrganization } from 'src/app/store/organization/ui-module-customization/selectors';
 import { CheckboxButtonComponent } from '../../../../../shared/components/buttons/checkbox-button/checkbox-button.component';
 import { CardHeaderComponent } from '../../../../../shared/components/card-header/card-header.component';
 import { CardComponent } from '../../../../../shared/components/card/card.component';
@@ -56,6 +58,8 @@ import { StandardVerticalContentGridComponent } from '../../../../../shared/comp
 })
 export class ItSystemUsageDetailsOrganizationComponent extends BaseComponent implements OnInit {
   public readonly responsibleUnit$ = this.store.select(selectItSystemUsageResponsibleUnit);
+  public readonly enableOrganizationTab$ = this.store.select(selectITSystemUsageEnableTabOrganization);
+  public readonly responsibleUnitBadge$ = this.recommendedBadgesService.usage.organization$;
   public readonly usedByUnits$ = this.store.select(selectItSystemUsageUsingOrganizationUnits).pipe(filterNullish());
   public readonly anyUsedByUnits$ = this.usedByUnits$.pipe(matchEmptyArray(), invertBooleanValue());
 
@@ -93,7 +97,10 @@ export class ItSystemUsageDetailsOrganizationComponent extends BaseComponent imp
   });
   public includeParents = false;
 
-  constructor(private readonly store: Store) {
+  constructor(
+    private readonly store: Store,
+    private readonly recommendedBadgesService: RegistrationRecommendedBadgesService,
+  ) {
     super();
   }
 

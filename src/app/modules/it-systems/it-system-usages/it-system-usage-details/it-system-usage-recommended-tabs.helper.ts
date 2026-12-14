@@ -15,6 +15,7 @@ import {
   selectItSystemUsageGdpr,
   selectItSystemUsageGeneral,
   selectItSystemUsageHasAssociatedContracts,
+  selectItSystemUsageResponsibleUnit,
 } from 'src/app/store/it-system-usage/selectors';
 import { selectItSystem } from 'src/app/store/it-system/selectors';
 import {
@@ -60,6 +61,7 @@ import {
   selectITSystemUsageEnableAndRecommendedName,
   selectITSystemUsageEnableAndRecommendedNotes,
   selectITSystemUsageEnableAndRecommendedRegisteredCategories,
+  selectITSystemUsageEnableAndRecommendedResponsibleOrganization,
   selectITSystemUsageEnableAndRecommendedSystemId,
   selectITSystemUsageEnableAndRecommendedSystemUsageCriticalityLevel,
   selectITSystemUsageEnableAndRecommendedTechnicalSystemType,
@@ -85,6 +87,7 @@ export interface ItSystemUsageRecommendedTabBadges extends RegistrationRecommend
   associatedContracts$: Observable<RecommendedBadgeState>;
   relations$: Observable<RecommendedBadgeState>;
   localKle$: Observable<RecommendedBadgeState>;
+  organization$: Observable<RecommendedBadgeState>;
 }
 
 /**
@@ -244,5 +247,22 @@ export function getItSystemUsageRecommendedTabBadges(
     },
   ]);
 
-  return { ...registrationBadges, frontpage$, gdpr$: gdprTab$, archiving$: archivingTab$, contracts$, associatedContracts$, relations$, localKle$ };
+  const organization$ = combineRecommendedBadgeState([
+    recommendedField(store, store.select(selectItSystemUsageResponsibleUnit))(
+      selectITSystemUsageEnableAndRecommendedResponsibleOrganization,
+      hasValue,
+    ),
+  ]);
+
+  return {
+    ...registrationBadges,
+    frontpage$,
+    gdpr$: gdprTab$,
+    archiving$: archivingTab$,
+    contracts$,
+    associatedContracts$,
+    relations$,
+    localKle$,
+    organization$,
+  };
 }

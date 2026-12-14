@@ -120,6 +120,24 @@ for (const module of modules) {
     });
 
     if (module === UIModuleConfigKey.ItSystemUsage) {
+      it('locks responsible organisation visibility and saves its recommendation', () => {
+        cy.intercept('PUT', endpoint, (request) => {
+          request.reply({ body: { module, nodes: request.body.nodes } });
+        }).as('saveResponsibleOrganization');
+
+        const responsibleOrganization = () => cy.contains('.field-config-option', 'Ansvarlig organisationsenhed');
+        responsibleOrganization().find('[data-cy="field-checkbox"] button').should('be.disabled');
+        responsibleOrganization().find('[data-cy="field-checkbox"] input').should('be.checked');
+        responsibleOrganization().find('.recommended-checkbox input').should('be.enabled').click();
+
+        cy.wait('@saveResponsibleOrganization').its('request.body.nodes').should('deep.include', {
+          key: `${module}.organization.responsibleOrganization`,
+          enabled: true,
+          recommended: true,
+        });
+        responsibleOrganization().find('.recommended-checkbox input').should('be.checked');
+      });
+
       it('shows deletion field settings only while the deletion section is enabled', () => {
         const dependentLabels = [
           'Ansvarlig for sletning i systemet',

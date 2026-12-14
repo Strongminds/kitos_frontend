@@ -53,7 +53,8 @@ export class UIConfigService {
     };
 
     const nodeCustomization = this.findCustomizedUINode(uiNodeCustomizations, nodeFullKey);
-    if (nodeCustomization && nodeCustomization.enabled !== undefined) {
+    const isObligatoryField = node.isObligatory === true && this.isField(nodeFullKey);
+    if (!isObligatoryField && nodeCustomization?.enabled !== undefined) {
       nodeViewModel.isEnabled = nodeCustomization.enabled;
     }
     if (nodeCustomization && nodeCustomization.recommended !== undefined) {

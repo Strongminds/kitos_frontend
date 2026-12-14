@@ -187,6 +187,12 @@ export const ItSystemUsageUiBluePrint = {
     },
     organization: {
       text: $localize`Organisation`,
+      children: {
+        responsibleOrganization: {
+          text: $localize`Ansvarlig organisationsenhed`,
+          isObligatory: true,
+        },
+      },
     },
     systemRelations: {
       text: $localize`Relationer`,

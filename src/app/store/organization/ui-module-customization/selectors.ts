@@ -224,6 +224,14 @@ export const selectITSystemUsageEnableUsageArchive = createItSystemUsageTabEnabl
 export const selectITSystemUsageEnableAndRecommendedUsageArchive =
   createItSystemUsageTabEnableAndRecommendedSelector('usageArchive');
 
+//IT System Usage > organization
+export const selectITSystemUsageEnableAndRecommendedResponsibleOrganization =
+  createFieldOrGroupEnabledAndRecommendedSelector(
+    UIModuleConfigKey.ItSystemUsage,
+    'organization',
+    'responsibleOrganization',
+  );
+
 //IT System Usage > frontpage
 const createItSystemUsageFrontPageFieldSelector = (fieldKey: string) =>
   createFieldOrGroupEnabledSelector(UIModuleConfigKey.ItSystemUsage, 'frontPage', fieldKey);
