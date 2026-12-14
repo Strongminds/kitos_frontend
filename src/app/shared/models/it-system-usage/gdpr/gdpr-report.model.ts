@@ -27,6 +27,7 @@ export interface GdprReport {
   technicalSupervisionDocumentationUrl?: string;
   technicalSupervisionDocumentationUrlName?: string;
   userSupervision?: YesNoDontKnowOption;
+  userSupervisionDate?: string;
   userSupervisionDocumentationUrl?: string;
   userSupervisionDocumentationUrlName?: string;
   nextDataRetentionEvaluationDate?: string;
@@ -58,6 +59,7 @@ export function adaptGdprReport(dto: APIGdprReportResponseDTO): GdprReport {
     technicalSupervisionDocumentationUrl: dto.technicalSupervisionDocumentationUrl ?? undefined,
     technicalSupervisionDocumentationUrlName: dto.technicalSupervisionDocumentationUrlName ?? undefined,
     userSupervision: mapToYesNoDontKnowEnum(dto.userSupervision),
+    userSupervisionDate: dto.userSupervisionDate ?? undefined,
     userSupervisionDocumentationUrl: dto.userSupervisionDocumentationUrl ?? undefined,
     userSupervisionDocumentationUrlName: dto.userSupervisionDocumentationUrlName ?? undefined,
     nextDataRetentionEvaluationDate: dto.nextDataRetentionEvaluationDate ?? undefined,

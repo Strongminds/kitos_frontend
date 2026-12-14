@@ -38,6 +38,7 @@ export interface APIGdprReportResponseDTO {
     technicalSupervisionDocumentationUrlName: string | null;
     technicalSupervisionDocumentationUrl?: string | null;
     userSupervision?: APIYesNoDontKnowChoice;
+    userSupervisionDate?: string | null;
     userSupervisionDocumentationUrl?: string | null;
     userSupervisionDocumentationUrlName?: string | null;
     nextDataRetentionEvaluationDate?: string | null;
