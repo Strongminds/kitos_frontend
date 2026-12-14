@@ -523,6 +523,20 @@ export class ITSystemUsagesComponent extends BaseOverviewComponent implements On
       persistId: 'dependsOnInterfaces',
     },
     {
+      field: GridFields.DependsOnInterfacesIdsAsCsv,
+      title: $localize`ID'er på anvendte snitflader`,
+      section: RELATIONS_SECTION_NAME,
+      hidden: true,
+      persistId: 'dependsOnInterfacesIds',
+    },
+    {
+      field: GridFields.DependsOnInterfacesVersionsAsCsv,
+      title: $localize`Versioner af anvendte snitflader`,
+      section: RELATIONS_SECTION_NAME,
+      hidden: true,
+      persistId: 'dependsOnInterfacesVersions',
+    },
+    {
       field: GridFields.IncomingRelatedItSystemUsagesNamesAsCsv,
       title: $localize`Systemer der anvender systemet`,
       section: RELATIONS_SECTION_NAME,

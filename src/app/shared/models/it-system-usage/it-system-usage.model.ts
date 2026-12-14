@@ -95,6 +95,8 @@ export interface ITSystemUsage {
   DataProcessingRegistrationsConcluded: { id: string; value: string }[];
   OutgoingRelatedItSystemUsages: { id: string; value: string }[];
   DependsOnInterfaces: { id: string; value: string }[];
+  DependsOnInterfacesIdsAsCsv: string;
+  DependsOnInterfacesVersionsAsCsv: string;
   IncomingRelatedItSystemUsages: { id: string; value: string }[];
   RelevantOrganizationUnitNamesAsCsv: string;
   AssociatedContracts: { id: string; value: string }[];
@@ -225,6 +227,8 @@ export const adaptITSystemUsage = (value: any): ITSystemUsage | undefined => {
         value: interfaceItem.InterfaceName,
       }),
     ),
+    DependsOnInterfacesIdsAsCsv: value.DependsOnInterfacesIdsAsCsv ?? '',
+    DependsOnInterfacesVersionsAsCsv: value.DependsOnInterfacesVersionsAsCsv ?? '',
     IncomingRelatedItSystemUsages: value.IncomingRelatedItSystemUsages?.map(
       (relatedItSystem: { ItSystemUsageUuid: string; ItSystemUsageName: string }) => ({
         id: relatedItSystem.ItSystemUsageUuid,
