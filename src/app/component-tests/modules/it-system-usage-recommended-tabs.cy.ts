@@ -4,7 +4,12 @@ import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { firstValueFrom, of } from 'rxjs';
 import { APIDataSensitivityLevelChoice, APIGDPRRegistrationsResponseDTO, APIItSystemUsageResponseDTO, ItContractV2Service } from '../../api/v2';
 import { getItSystemUsageRecommendedTabBadges } from '../../modules/it-systems/it-system-usages/it-system-usage-details/it-system-usage-recommended-tabs.helper';
-import { selectItSystemUsageGdpr, selectItSystemUsageGeneral, selectItSystemUsageHasAssociatedContracts } from '../../store/it-system-usage/selectors';
+import {
+  selectItSystemUsageGdpr,
+  selectItSystemUsageGeneral,
+  selectItSystemUsageHasAssociatedContracts,
+  selectItSystemUsageResponsibleUnit,
+} from '../../store/it-system-usage/selectors';
 import { UIModuleConfigKey } from '../../shared/enums/ui-module-config-key';
 import { UIConfigService } from '../../shared/services/ui-config-services/ui-config.service';
 import { itSystemUsageFeature, itSystemUsageInitialState } from '../../store/it-system-usage/reducer';
@@ -99,6 +104,46 @@ describe('System usage tab recommendations', () => {
 
     configureNote(true, false);
     expect((await firstValueFrom(frontPageBadge$)).visible).to.equal(false);
+  });
+
+  it('updates the Organisation badge for a recommended responsible organisation unit', async () => {
+    const configService = new UIConfigService();
+    const module = UIModuleConfigKey.ItSystemUsage;
+    const organizationKey = `${module}.organization`;
+    const configureResponsibleUnit = (tabEnabled: boolean, enabled: boolean, recommended: boolean) => {
+      const config = configService.buildUIModuleConfig([
+        { fullKey: organizationKey, enabled: tabEnabled },
+        { fullKey: `${organizationKey}.responsibleOrganization`, enabled, recommended },
+      ], module);
+      store.setState({
+        [uiModuleConfigFeature.name]: { ...UIModuleConfigInitialState, uiModuleConfigs: [config] },
+        [itSystemUsageFeature.name]: itSystemUsageInitialState,
+      });
+    };
+    const responsibleUnit = store.overrideSelector(selectItSystemUsageResponsibleUnit, undefined);
+    const organizationBadge$ = badges().organization$;
+
+    expect((await firstValueFrom(organizationBadge$)).visible).to.equal(false);
+
+    configureResponsibleUnit(true, true, true);
+    expect(await firstValueFrom(organizationBadge$)).to.deep.equal({ visible: true, filled: false });
+
+    responsibleUnit.setResult({ uuid: 'unit', name: 'Responsible unit' });
+    store.refreshState();
+    expect(await firstValueFrom(organizationBadge$)).to.deep.equal({ visible: true, filled: true });
+
+    responsibleUnit.setResult(undefined);
+    store.refreshState();
+    expect(await firstValueFrom(organizationBadge$)).to.deep.equal({ visible: true, filled: false });
+
+    configureResponsibleUnit(false, true, true);
+    expect((await firstValueFrom(organizationBadge$)).visible).to.equal(false);
+
+    configureResponsibleUnit(true, false, true);
+    expect(await firstValueFrom(organizationBadge$)).to.deep.equal({ visible: true, filled: false });
+
+    configureResponsibleUnit(true, true, false);
+    expect((await firstValueFrom(organizationBadge$)).visible).to.equal(false);
   });
 
   const deletionDetails: Partial<APIGDPRRegistrationsResponseDTO> = {

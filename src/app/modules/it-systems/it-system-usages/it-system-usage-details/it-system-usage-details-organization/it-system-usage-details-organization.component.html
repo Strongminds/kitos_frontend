@@ -1,23 +1,34 @@
-<app-card>
-  <app-card-header title="Ansvarlig organisationsenhed" helpTextKey="it-system.usage.org" i18n-title></app-card-header>
+@if (enableOrganizationTab$ | async) {
+  @let responsibleUnitBadge = responsibleUnitBadge$ | async;
+  @let anyUsedByUnits = anyUsedByUnits$ | async;
+  <app-card>
+    <app-card-header
+      title="Ansvarlig organisationsenhed"
+      helpTextKey="it-system.usage.org"
+      [recommended]="anyUsedByUnits === false && responsibleUnitBadge?.visible === true"
+      [recommendedFilled]="responsibleUnitBadge?.filled === true"
+      i18n-title
+    ></app-card-header>
 
-  @if((anyUsedByUnits$ | async) === false){
-  <app-paragraph paragraphSize="medium" i18n>Systemet udstiller ingen ansvarlig organisationsenhed</app-paragraph>
-  } @if(anyUsedByUnits$ | async){
-  <form [formGroup]="responsibleUnitForm">
-    <app-dropdown
-      text="Vælg ansvarlig organisationsenhed"
-      i18n-text
-      valueField="uuid"
-      formName="responsibleUnit"
-      [formGroup]="responsibleUnitForm"
-      [data]="usedByUnits$ | async"
-      (valueChange)="patchResponsibleUnit($event)"
-    >
-    </app-dropdown>
-  </form>
-  }
-</app-card>
+    @if (anyUsedByUnits) {
+      <form [formGroup]="responsibleUnitForm">
+        <app-dropdown
+          text="Vælg ansvarlig organisationsenhed"
+          i18n-text
+          valueField="uuid"
+          formName="responsibleUnit"
+          [formGroup]="responsibleUnitForm"
+          [data]="usedByUnits$ | async"
+          [recommended]="responsibleUnitBadge?.visible === true"
+          [recommendedFilled]="responsibleUnitBadge?.filled === true"
+          (valueChange)="patchResponsibleUnit($event)"
+        ></app-dropdown>
+      </form>
+    } @else if (anyUsedByUnits === false) {
+      <app-paragraph paragraphSize="medium" i18n>Systemet udstiller ingen ansvarlig organisationsenhed</app-paragraph>
+    }
+  </app-card>
+}
 <app-card>
   <app-card-header
     title="Relevante organisationsenheder"
