@@ -1,7 +1,12 @@
+const organizationUuid = '3dc52c64-3706-40f4-bf58-45035bb376da';
+
 describe('it-system-catalog', () => {
   beforeEach(() => {
     cy.requireIntercept();
-    cy.intercept('/odata/ItSystems*', { fixture: './it-system-catalog/it-systems.json' });
+    cy.fixture('it-system-catalog/it-systems.json').then((systems) => {
+      systems.value[0].Usages[0].Organization.Uuid = organizationUuid;
+      cy.intercept({ method: 'GET', pathname: '/odata/ItSystems' }, { body: systems });
+    });
     cy.intercept('/api/v2/it-systems/permissions*', { fixture: 'shared/create-permissions.json' });
     cy.intercept('/api/v2/internal/organizations/*/grid/permissions', { statusCode: 404, body: {} });
     cy.intercept('/api/v2/internal/organizations/*/grid/*/*', { statusCode: 404, body: {} });
@@ -45,6 +50,44 @@ describe('it-system-catalog', () => {
 
     cy.contains('System 1');
     cy.contains('System 2');
+  });
+
+  it('enables taking a system into or out of use according to its collection permissions', () => {
+    const usageUuid = '040c3098-45c7-4e25-9d10-1232918bfaa4';
+    const systemUuid = '8d843a6f-2424-43d6-90b8-916a72e615ce';
+    const usageSwitch = (systemName: string) => cy.contains('td', systemName).closest('tr').find('[role="switch"]');
+    let permissions = { create: true, delete: false };
+
+    cy.intercept('GET', '/api/v2/it-system-usages/permissions?organizationUuid=*', (request) => {
+      request.reply({ body: permissions });
+    }).as('collectionPermissions');
+    cy.intercept(
+      { method: 'GET', pathname: '/api/v2/it-system-usages', query: { organizationUuid, systemUuid } },
+      { body: [{ uuid: usageUuid }] },
+    );
+    cy.intercept('DELETE', `/api/v2/internal/it-system-usages/system/${systemUuid}/organization/${organizationUuid}`, {
+      statusCode: 204,
+    }).as('deleteUsage');
+
+    cy.reload();
+    cy.wait('@collectionPermissions');
+    usageSwitch('System 1').should('have.attr', 'aria-checked', 'true');
+    usageSwitch('System 1').should('have.attr', 'aria-disabled', 'true');
+    usageSwitch('System 2').should('not.have.attr', 'aria-disabled');
+    usageSwitch('System 1').click({ force: true });
+    cy.get('app-icon-confirmation-dialog').should('not.exist');
+    cy.get('@deleteUsage.all').should('have.length', 0);
+
+    cy.then(() => {
+      permissions = { create: false, delete: true };
+    });
+    cy.reload();
+    cy.wait('@collectionPermissions');
+    usageSwitch('System 2').should('have.attr', 'aria-disabled', 'true');
+    usageSwitch('System 1').should('not.have.attr', 'aria-disabled');
+    usageSwitch('System 1').click();
+    cy.get('app-icon-confirmation-dialog').contains('button', 'Bekræft').click();
+    cy.wait('@deleteUsage');
   });
 
   it('cant create if name already exists', () => {

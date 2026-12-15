@@ -6,11 +6,11 @@ import {
   APIItContractResponseDTO,
   APICreateItSystemUsageArchiveRequestDTO,
   APIItSystemUsageArchiveResponseDTO,
+  APIItSystemUsageCollectionPermissionsResponseDTO,
   APIItSystemUsageResponseDTO,
   APIJournalPeriodDTO,
   APIOrganizationGridConfigurationResponseDTO,
   APIOutgoingSystemRelationResponseDTO,
-  APIResourceCollectionPermissionsResponseDTO,
   APISystemRelationWriteRequestDTO,
   APIUpdateItSystemUsageRequestDTO,
 } from 'src/app/api/v2';
@@ -94,7 +94,7 @@ export const ITSystemUsageActions = createActionGroup({
 
     'Get IT System Usage Collection Permissions': emptyProps(),
     'Get IT System Usage Collection Permissions Success ': (
-      permissions?: APIResourceCollectionPermissionsResponseDTO,
+      permissions?: APIItSystemUsageCollectionPermissionsResponseDTO,
     ) => ({ permissions }),
     'Get IT System Usage Collection Permissions Error': emptyProps(),
 

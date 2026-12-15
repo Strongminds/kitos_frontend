@@ -282,6 +282,7 @@ model/itSystemPermissionsResponseDTO.ts
 model/itSystemResponseDTO.ts
 model/itSystemSearchResponseDTO.ts
 model/itSystemUsageArchiveResponseDTO.ts
+model/itSystemUsageCollectionPermissionsResponseDTO.ts
 model/itSystemUsageMigrationPermissionsResponseDTO.ts
 model/itSystemUsageMigrationV2ResponseDTO.ts
 model/itSystemUsageRelationMigrationV2ResponseDTO.ts
@@ -419,6 +420,8 @@ model/supplierAssociatedFieldConfigurationResponseDTO.ts
 model/systemDeletionConflict.ts
 model/systemRelationDirectionChoice.ts
 model/systemRelationWriteRequestDTO.ts
+model/systemUsageDeletionRestrictionRequestDTO.ts
+model/systemUsageDeletionRestrictionResponseDTO.ts
 model/systemWithUsageOutsideOrganizationConflictResponseDTO.ts
 model/technicalPrecautionChoice.ts
 model/tokenIntrospectionRequest.ts

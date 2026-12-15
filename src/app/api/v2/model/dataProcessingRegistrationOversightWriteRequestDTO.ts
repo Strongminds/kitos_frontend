@@ -10,7 +10,6 @@
  * Do not edit the class manually.
  */
 import { APIOversightIntervalChoice } from './oversightIntervalChoice';
-import { APIYesNoUndecidedChoice } from './yesNoUndecidedChoice';
 import { APIModifyOversightDateDTO } from './modifyOversightDateDTO';
 
 
@@ -28,7 +27,6 @@ export interface APIDataProcessingRegistrationOversightWriteRequestDTO {
      * Remark regarding the oversight interval
      */
     oversightIntervalRemark?: string | null;
-    isOversightCompleted?: APIYesNoUndecidedChoice;
     /**
      * Remark related to the oversight completion
      */
@@ -38,7 +36,7 @@ export interface APIDataProcessingRegistrationOversightWriteRequestDTO {
      */
     oversightScheduledInspectionDate?: string | null;
     /**
-     * Specific dates where the oversight activity took place  Constraints:      - IsOversightCompleted equals yes
+     * Specific dates where the oversight activity took place
      */
     oversightDates?: Array<APIModifyOversightDateDTO> | null;
 }

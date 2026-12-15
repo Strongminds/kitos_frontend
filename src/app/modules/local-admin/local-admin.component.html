@@ -12,6 +12,9 @@
           Inkluder modulet {{ getModuleText(moduleKey) }}
         </app-paragraph>
       </app-checkbox-button>
+      @if (moduleKey === systemUsageModuleKey) {
+        <app-system-usage-deletion-restriction></app-system-usage-deletion-restriction>
+      }
     }
     <app-help-button [helpTextKey]="'local-config.' + helpText"></app-help-button>
   </div>

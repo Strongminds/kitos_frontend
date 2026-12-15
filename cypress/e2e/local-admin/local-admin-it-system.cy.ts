@@ -1,4 +1,8 @@
 const regularOptionTypesSegment = 'Lokal tilpasning af udfaldsrum';
+const deletionRestrictionUrl = '/api/v2/internal/organizations/*/system-usage-deletion-restriction';
+
+const deletionRestrictionButton = () => cy.getByDataCy('restrict-system-usage-deletion').find('button');
+const deletionRestrictionCheckbox = () => cy.getByDataCy('restrict-system-usage-deletion').find('input[type="checkbox"]');
 
 describe('local-admin it system usage', () => {
   beforeEach(() => {
@@ -8,7 +12,10 @@ describe('local-admin it system usage', () => {
       fixture: './local-admin/it-system/business-types.json',
     });
     cy.intercept('api/v2/internal/it-systems/*/local-option-types/archive-types', { body: [] });
-    cy.intercept('GET', '/api/v2/internal/it-systems/*/local-option-types/personal-data-deletion-deadline-types', { body: [] });
+    cy.intercept('GET', '/api/v2/internal/it-systems/*/local-option-types/personal-data-deletion-deadline-types', {
+      body: [],
+    });
+    cy.intercept('GET', deletionRestrictionUrl, { body: { restrictSystemUsageDeletion: true } });
     cy.intercept('api/v2/internal/it-systems/*/local-option-types/archive-location-types', { body: [] });
     cy.intercept('api/v2/internal/it-systems/*/local-option-types/archive-test-location-types', { body: [] });
     cy.intercept('api/v2/internal/it-systems/*/local-option-types/data-types', { body: [] });
@@ -23,6 +30,26 @@ describe('local-admin it system usage', () => {
     cy.intercept('/api/v2/internal/it-systems/*/local-option-types/system-usage-criticality-level-types*', {});
     cy.intercept('/api/v2/internal/it-systems/*/local-option-types/technical-system-types', { body: [] });
     cy.setup(true, 'local-admin/system');
+  });
+
+  it('Can enable and disable the system usage deletion restriction', () => {
+    cy.intercept('PATCH', deletionRestrictionUrl, (request) => request.reply({ body: request.body })).as(
+      'saveRestriction',
+    );
+    cy.getByDataCy('toggle-module-button')
+      .parent()
+      .find('[data-cy="restrict-system-usage-deletion"]')
+      .should('contain.text', 'Kun lokale administratorer må slette systemanvendelser');
+    deletionRestrictionCheckbox().should('be.checked');
+
+    deletionRestrictionButton().click();
+    cy.wait('@saveRestriction').its('request.body').should('deep.equal', { restrictSystemUsageDeletion: false });
+    deletionRestrictionCheckbox().should('not.be.checked');
+    deletionRestrictionButton().should('be.enabled');
+
+    deletionRestrictionButton().click();
+    cy.wait('@saveRestriction').its('request.body').should('deep.equal', { restrictSystemUsageDeletion: true });
+    deletionRestrictionCheckbox().should('be.checked');
   });
 
   it('Can hide it system module', () => {

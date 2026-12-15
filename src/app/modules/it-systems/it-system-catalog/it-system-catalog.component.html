@@ -27,6 +27,7 @@
   [loading]="isLoading$ | async"
   [state]="gridState$ | async"
   [createPermission]="hasCreateUsagePermission$ | async"
+  [deletePermission]="hasDeleteUsagePermission$ | async"
   [entityType]="'it-system'"
   (stateChange)="stateChange($event)"
   (rowIdSelect)="rowIdSelect($event)"

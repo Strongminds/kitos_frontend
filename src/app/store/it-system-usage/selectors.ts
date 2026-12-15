@@ -1,6 +1,6 @@
 import { createSelector } from '@ngrx/store';
 import { memoize } from 'lodash';
-import { APIIdentityNamePairResponseDTO } from 'src/app/api/v2';
+import { APIGeneralDataResponseDTO, APIIdentityNamePairResponseDTO } from 'src/app/api/v2';
 import { mapToRoleAssignmentsRequests } from 'src/app/shared/helpers/role-helpers';
 import { GridData } from 'src/app/shared/models/grid-data.model';
 import { mapIdentityNamePair } from 'src/app/shared/models/identity-name-pair.model';
@@ -10,6 +10,10 @@ import { FieldPermissionsService } from 'src/app/shared/services/field-permissio
 import { itSystemUsageAdapter, itSystemUsageFeature } from './reducer';
 
 const { selectITSystemUsageState } = itSystemUsageFeature;
+
+type SystemUsageGeneralDataWithLegacyClassification = APIGeneralDataResponseDTO & {
+  dataClassification?: APIIdentityNamePairResponseDTO;
+};
 
 export const selectAll = createSelector(selectITSystemUsageState, itSystemUsageAdapter.getSelectors().selectAll);
 export const selectTotal = createSelector(selectITSystemUsageState, (state) => state.total);
@@ -40,8 +44,10 @@ export const selectItSystemUsageGeneral = createSelector(
   selectItSystemUsage,
   (itSystemUsage) => itSystemUsage?.general,
 );
-export const selectItSystemUsageDataClassifications = createSelector(selectItSystemUsageGeneral, (general) =>
-  general?.dataClassifications ?? (general?.dataClassification ? [general.dataClassification] : []),
+export const selectItSystemUsageDataClassifications = createSelector(
+  selectItSystemUsageGeneral,
+  (general: SystemUsageGeneralDataWithLegacyClassification | undefined) =>
+    general?.dataClassifications ?? (general?.dataClassification ? [general.dataClassification] : []),
 );
 export const selectItSystemUsageMainContract = createSelector(
   selectItSystemUsageGeneral,
@@ -108,6 +114,10 @@ export const selectITSystemUsageFieldPermissions = memoize((field: string) =>
 export const selectITSystemUsageHasCreateCollectionPermission = createSelector(
   selectITSystemUsageState,
   (state) => state.collectionPermissions?.create,
+);
+export const selectITSystemUsageHasDeleteCollectionPermission = createSelector(
+  selectITSystemUsageState,
+  (state) => state.collectionPermissions?.delete === true,
 );
 export const selectITSystemUsageIsRemoving = createSelector(selectITSystemUsageState, (state) => state.isRemoving);
 export const selectItSystemUsageContextSystemUuid = createSelector(

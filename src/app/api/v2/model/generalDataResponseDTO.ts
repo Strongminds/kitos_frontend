@@ -29,7 +29,6 @@ export interface APIGeneralDataResponseDTO {
      * Call name used locally within the organization
      */
     localCallName?: string | null;
-    dataClassification?: APIIdentityNamePairResponseDTO;
     /**
      * All classifications of the registered data.
      */

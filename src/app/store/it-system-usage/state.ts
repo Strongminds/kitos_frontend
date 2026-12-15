@@ -3,9 +3,9 @@ import { APIBusinessRoleDTO } from 'src/app/api/v1';
 import {
   APICombinedPermissionsResponseDTO,
   APIItContractResponseDTO,
+  APIItSystemUsageCollectionPermissionsResponseDTO,
   APIItSystemUsageResponseDTO,
   APIOrganizationGridConfigurationResponseDTO,
-  APIResourceCollectionPermissionsResponseDTO,
 } from 'src/app/api/v2';
 import { Cached } from 'src/app/shared/models/cache-item.model';
 import { GridColumn } from 'src/app/shared/models/grid-column.model';
@@ -28,7 +28,7 @@ export interface ITSystemUsageState extends EntityState<ITSystemUsage> {
   associatedContractsByUsage: Record<string, APIItContractResponseDTO[] | undefined>;
   associatedContractsLoadingByUsage: Record<string, boolean | undefined>;
   permissions: APICombinedPermissionsResponseDTO | undefined;
-  collectionPermissions: APIResourceCollectionPermissionsResponseDTO | undefined;
+  collectionPermissions: APIItSystemUsageCollectionPermissionsResponseDTO | undefined;
 
   isRemoving: boolean;
   lastSeenGridConfig: APIOrganizationGridConfigurationResponseDTO | undefined;

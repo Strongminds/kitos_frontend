@@ -8721,6 +8721,18 @@
         <source>Versioner af anvendte snitflader</source>
         <target state="new">Versioner af anvendte snitflader</target>
       </trans-unit>
+      <trans-unit id="7035504925405619661" datatype="html">
+        <source>Kun lokale administratorer må slette systemanvendelser</source>
+        <target state="new">Kun lokale administratorer må slette systemanvendelser</target>
+      </trans-unit>
+      <trans-unit id="6603358312683970795" datatype="html">
+        <source>Kunne ikke hente indstillingen for sletning af systemanvendelser</source>
+        <target state="new">Kunne ikke hente indstillingen for sletning af systemanvendelser</target>
+      </trans-unit>
+      <trans-unit id="7975288086110000439" datatype="html">
+        <source>Kunne ikke gemme indstillingen for sletning af systemanvendelser</source>
+        <target state="new">Kunne ikke gemme indstillingen for sletning af systemanvendelser</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
