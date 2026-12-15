@@ -1,7 +1,12 @@
+const organizationUuid = '3dc52c64-3706-40f4-bf58-45035bb376da';
+
 describe('it-system-catalog', () => {
   beforeEach(() => {
     cy.requireIntercept();
-    cy.intercept('/odata/ItSystems*', { fixture: './it-system-catalog/it-systems.json' });
+    cy.fixture('it-system-catalog/it-systems.json').then((systems) => {
+      systems.value[0].Usages[0].Organization.Uuid = organizationUuid;
+      cy.intercept({ method: 'GET', pathname: '/odata/ItSystems' }, { body: systems });
+    });
     cy.intercept('/api/v2/it-systems/permissions*', { fixture: 'shared/create-permissions.json' });
     cy.intercept('/api/v2/internal/organizations/*/grid/permissions', { statusCode: 404, body: {} });
     cy.intercept('/api/v2/internal/organizations/*/grid/*/*', { statusCode: 404, body: {} });
@@ -45,6 +50,40 @@ describe('it-system-catalog', () => {
 
     cy.contains('System 1');
     cy.contains('System 2');
+  });
+
+  it('only lets the user remove a usage when its delete permission is granted', () => {
+    const usageUuid = '040c3098-45c7-4e25-9d10-1232918bfaa4';
+    const systemUuid = '8d843a6f-2424-43d6-90b8-916a72e615ce';
+    const usageSwitch = () => cy.contains('td', 'System 1').closest('tr').find('[role="switch"]');
+    let canDelete = false;
+
+    cy.intercept(
+      { method: 'GET', pathname: '/api/v2/it-system-usages', query: { organizationUuid, systemUuid } },
+      { body: [{ uuid: usageUuid }] },
+    );
+    cy.intercept('GET', `/api/v2/it-system-usages/${usageUuid}/permissions`, (request) => {
+      request.reply({ body: { delete: canDelete } });
+    }).as('usagePermissions');
+    cy.intercept('DELETE', `/api/v2/internal/it-system-usages/system/${systemUuid}/organization/${organizationUuid}`, {
+      statusCode: 204,
+    }).as('deleteUsage');
+
+    usageSwitch().should('have.class', 'k-switch-on');
+    usageSwitch().click();
+    cy.wait('@usagePermissions');
+    cy.contains('Anvendelsen kunne ikke slettes').should('be.visible');
+    cy.get('app-icon-confirmation-dialog').should('not.exist');
+    cy.get('@deleteUsage.all').should('have.length', 0);
+    usageSwitch().should('have.class', 'k-switch-on');
+
+    cy.then(() => {
+      canDelete = true;
+    });
+    usageSwitch().click();
+    cy.wait('@usagePermissions');
+    cy.get('app-icon-confirmation-dialog').contains('button', 'Bekræft').click();
+    cy.wait('@deleteUsage');
   });
 
   it('cant create if name already exists', () => {

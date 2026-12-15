@@ -5,7 +5,7 @@ import { Actions, ofType } from '@ngrx/effects';
 import { concatLatestFrom } from '@ngrx/operators';
 import { Store } from '@ngrx/store';
 import { CellClickEvent } from '@progress/kendo-angular-grid';
-import { combineLatestWith, debounceTime, filter, first } from 'rxjs';
+import { combineLatestWith, debounceTime, filter, first, take, takeUntil } from 'rxjs';
 import { BaseOverviewComponent } from 'src/app/shared/base/base-overview.component';
 import { BooleanValueDisplayType } from 'src/app/shared/components/status-chip/status-chip.component';
 import { DEFAULT_INPUT_DEBOUNCE_TIME } from 'src/app/shared/constants/constants';
@@ -23,9 +23,9 @@ import { GridState } from 'src/app/shared/models/grid-state.model';
 import { BooleanChange } from 'src/app/shared/models/grid/grid-events.model';
 import { archiveDutyRecommendationChoiceOptions } from 'src/app/shared/models/it-system/archive-duty-recommendation-choice.model';
 import { ITSystem } from 'src/app/shared/models/it-system/it-system.model';
-import { filterNullish } from 'src/app/shared/pipes/filter-nullish';
 import { DialogOpenerService } from 'src/app/shared/services/dialog-opener.service';
 import { GridColumnStorageService } from 'src/app/shared/services/grid-column-storage-service';
+import { NotificationService } from 'src/app/shared/services/notification.service';
 import { ITSystemUsageActions } from 'src/app/store/it-system-usage/actions';
 import {
   selectITSystemUsageHasCreateCollectionPermission,
@@ -74,7 +74,6 @@ export class ItSystemCatalogComponent extends BaseOverviewComponent implements O
   public readonly hasCreateUsagePermission$ = this.store.select(selectITSystemUsageHasCreateCollectionPermission);
   public readonly isCreatingUsage$ = this.store.select(selectItSystemUsageIsCreating);
   public readonly organizationUuid$ = this.store.select(selectOrganizationUuid);
-  public readonly systemUsageUuid$ = this.componentStore.systemUsageUuid$;
   public readonly enableUsageArchive$ = this.store.select(selectITSystemUsageEnableAndRecommendedUsageArchive).pipe(mapUIConfigStatusToEnabled());
 
   private readonly systemSectionName = CATALOG_SECTION_NAME;
@@ -276,6 +275,7 @@ export class ItSystemCatalogComponent extends BaseOverviewComponent implements O
     private readonly gridColumnStorageService: GridColumnStorageService,
     private readonly dialogOpenerService: DialogOpenerService,
     private readonly componentStore: ITSystemCatalogComponentStore,
+    private readonly notifications: NotificationService,
   ) {
     super(store, 'it-system');
   }
@@ -339,49 +339,60 @@ export class ItSystemCatalogComponent extends BaseOverviewComponent implements O
     );
   }
 
-  public handleArchiveClick() {
+  private handleTakeSystemOutOfUse(systemUuid: string) {
     this.subscriptions.add(
-      this.systemUsageUuid$.pipe(filterNullish(), first()).subscribe((usageUuid) => {
-        this.dialogOpenerService.openArchiveSystemUsageDialog(usageUuid);
-      }),
+      this.componentStore
+        .getDeletableUsageUuid(systemUuid)
+        .pipe(concatLatestFrom(() => this.enableUsageArchive$))
+        .subscribe({
+          next: ([usageUuid, enableUsageArchive]) => {
+            if (usageUuid) {
+              this.openTakeSystemOutOfUseDialog(systemUuid, usageUuid, enableUsageArchive);
+            } else {
+              this.showUsageDeletionError();
+            }
+          },
+          error: () => this.showUsageDeletionError(),
+        }),
     );
   }
 
-  private handleTakeSystemOutOfUse(systemUuid: string) {
-    this.componentStore.getSystemUsageUuidByItSystemAndOrganization(systemUuid);
+  private showUsageDeletionError(): void {
+    this.notifications.showError($localize`Anvendelsen kunne ikke slettes`);
+  }
+
+  private openTakeSystemOutOfUseDialog(systemUuid: string, usageUuid: string, enableUsageArchive: boolean): void {
+    const dialogRef = this.dialogOpenerService.openTakeSystemOutOfUseDialog({
+      extraAction: enableUsageArchive
+        ? () => this.dialogOpenerService.openArchiveSystemUsageDialog(usageUuid)
+        : undefined,
+    });
+
     this.subscriptions.add(
-      this.enableUsageArchive$
-        .pipe(first())
-        .subscribe((enableUsageArchive) => {
-          const dialogRef = this.dialogOpenerService.openTakeSystemOutOfUseDialog({
-            extraAction: enableUsageArchive ? this.handleArchiveClick.bind(this) : undefined,
-          });
-          this.subscriptions.add(
-            dialogRef.afterClosed().subscribe((result: boolean) => {
-              if (result && systemUuid !== undefined) {
-                this.store.dispatch(ITSystemUsageActions.deleteItSystemUsageByItSystemAndOrganization(systemUuid));
-              }
-            }),
-          );
-
-          this.subscriptions.add(
-            this.actions$.pipe(ofType(ITSystemUsageActions.archiveItSystemUsageSuccess), first()).subscribe(() => {
-              dialogRef.close();
-            }),
-          );
-
-          this.subscriptions.add(
-            this.actions$
-              .pipe(
-                ofType(ITSystemUsageActions.deleteItSystemUsageByItSystemAndOrganizationSuccess),
-                first(),
-                debounceTime(DEFAULT_INPUT_DEBOUNCE_TIME),
-                concatLatestFrom(() => this.gridState$),
-              )
-              .subscribe(([_, gridState]) => this.dispatchGetSystemsOnDataUpdate(gridState)),
-          );
-        }),
+      dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+        if (confirmed) this.deleteSystemUsage(systemUuid);
+      }),
     );
+    this.subscriptions.add(
+      this.actions$
+        .pipe(ofType(ITSystemUsageActions.archiveItSystemUsageSuccess), take(1), takeUntil(dialogRef.afterClosed()))
+        .subscribe(() => dialogRef.close()),
+    );
+  }
+
+  private deleteSystemUsage(systemUuid: string): void {
+    this.subscriptions.add(
+      this.actions$
+        .pipe(
+          ofType(ITSystemUsageActions.deleteItSystemUsageByItSystemAndOrganizationSuccess),
+          filter(({ itSystemUuid }) => itSystemUuid === systemUuid),
+          first(),
+          debounceTime(DEFAULT_INPUT_DEBOUNCE_TIME),
+          concatLatestFrom(() => this.gridState$),
+        )
+        .subscribe(([_, gridState]) => this.dispatchGetSystemsOnDataUpdate(gridState)),
+    );
+    this.store.dispatch(ITSystemUsageActions.deleteItSystemUsageByItSystemAndOrganization(systemUuid));
   }
 
   private dispatchGetSystemsOnDataUpdate(gridState: GridState | undefined) {

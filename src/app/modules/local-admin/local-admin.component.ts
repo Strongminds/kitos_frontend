@@ -18,6 +18,7 @@ import { CheckboxButtonComponent } from '../../shared/components/buttons/checkbo
 import { HelpButtonComponent } from '../../shared/components/help-button/help-button.component';
 import { NavigationDrawerComponent } from '../../shared/components/navigation-drawer/navigation-drawer.component';
 import { ParagraphComponent } from '../../shared/components/paragraph/paragraph.component';
+import { SystemUsageDeletionRestrictionComponent } from './system-usage-deletion-restriction/system-usage-deletion-restriction.component';
 
 interface ModuleTabInfo {
   text: string;
@@ -36,10 +37,12 @@ interface ModuleTabInfo {
     NavigationDrawerComponent,
     RouterOutlet,
     AsyncPipe,
+    SystemUsageDeletionRestrictionComponent,
   ],
 })
 export class LocalAdminComponent extends BaseComponent implements OnInit {
   public readonly AppPath = AppPath;
+  public readonly systemUsageModuleKey = UIModuleConfigKey.ItSystemUsage;
 
   public readonly showItSystemModule$ = this.store.select(selectShowItSystemModule);
   public readonly showItContractModule$ = this.store.select(selectShowItContractModule);

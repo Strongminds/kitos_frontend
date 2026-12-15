@@ -41,9 +41,9 @@ import { APIOrganizationUpdateRequestDTO } from '../model/aPIOrganizationUpdateR
 // @ts-ignore
 import { APIShallowOrganizationResponseDTO } from '../model/aPIShallowOrganizationResponseDTO';
 // @ts-ignore
-import { APISystemUsageDeletionRestrictionRequestDTO } from '../model/aPISystemUsageDeletionRestrictionRequestDTO';
+import { APISystemUsageDeletionRestrictionRequestDTO } from '../model/systemUsageDeletionRestrictionRequestDTO';
 // @ts-ignore
-import { APISystemUsageDeletionRestrictionResponseDTO } from '../model/aPISystemUsageDeletionRestrictionResponseDTO';
+import { APISystemUsageDeletionRestrictionResponseDTO } from '../model/systemUsageDeletionRestrictionResponseDTO';
 // @ts-ignore
 import { APIUIModuleCustomizationRequestDTO } from '../model/aPIUIModuleCustomizationRequestDTO';
 // @ts-ignore
