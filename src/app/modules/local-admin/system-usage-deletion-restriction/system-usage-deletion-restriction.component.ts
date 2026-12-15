@@ -20,9 +20,7 @@ import { selectOrganizationUuid } from 'src/app/store/user-store/selectors';
       [backgroundWhite]="true"
       (valueChange)="changeRestriction($event)"
     >
-      <app-paragraph [bold]="true" paragraphSize="medium" i18n>
-        Kun lokale administratorer må slette systemanvendelser
-      </app-paragraph>
+      <app-paragraph [bold]="true" paragraphSize="medium" i18n>Kun lokale administratorer må slette systemanvendelser</app-paragraph>
     </app-checkbox-button>
   `,
 })

@@ -5,7 +5,7 @@ import { Actions, ofType } from '@ngrx/effects';
 import { concatLatestFrom } from '@ngrx/operators';
 import { Store } from '@ngrx/store';
 import { CellClickEvent } from '@progress/kendo-angular-grid';
-import { combineLatestWith, debounceTime, filter, first, take, takeUntil } from 'rxjs';
+import { catchError, combineLatestWith, debounceTime, filter, first, of, switchMap, take, takeUntil } from 'rxjs';
 import { BaseOverviewComponent } from 'src/app/shared/base/base-overview.component';
 import { BooleanValueDisplayType } from 'src/app/shared/components/status-chip/status-chip.component';
 import { DEFAULT_INPUT_DEBOUNCE_TIME } from 'src/app/shared/constants/constants';
@@ -25,10 +25,10 @@ import { archiveDutyRecommendationChoiceOptions } from 'src/app/shared/models/it
 import { ITSystem } from 'src/app/shared/models/it-system/it-system.model';
 import { DialogOpenerService } from 'src/app/shared/services/dialog-opener.service';
 import { GridColumnStorageService } from 'src/app/shared/services/grid-column-storage-service';
-import { NotificationService } from 'src/app/shared/services/notification.service';
 import { ITSystemUsageActions } from 'src/app/store/it-system-usage/actions';
 import {
   selectITSystemUsageHasCreateCollectionPermission,
+  selectITSystemUsageHasDeleteCollectionPermission,
   selectItSystemUsageIsCreating,
 } from 'src/app/store/it-system-usage/selectors';
 import { ITSystemActions } from 'src/app/store/it-system/actions';
@@ -72,6 +72,7 @@ export class ItSystemCatalogComponent extends BaseOverviewComponent implements O
 
   public readonly hasCreatePermission$ = this.store.select(selectITSystemHasCreateCollectionPermission);
   public readonly hasCreateUsagePermission$ = this.store.select(selectITSystemUsageHasCreateCollectionPermission);
+  public readonly hasDeleteUsagePermission$ = this.store.select(selectITSystemUsageHasDeleteCollectionPermission);
   public readonly isCreatingUsage$ = this.store.select(selectItSystemUsageIsCreating);
   public readonly organizationUuid$ = this.store.select(selectOrganizationUuid);
   public readonly enableUsageArchive$ = this.store.select(selectITSystemUsageEnableAndRecommendedUsageArchive).pipe(mapUIConfigStatusToEnabled());
@@ -89,7 +90,6 @@ export class ItSystemCatalogComponent extends BaseOverviewComponent implements O
       style: 'checkbox',
       entityType: 'it-system',
       permissionsField: 'CanChangeUsageStatus',
-      extraPermissionsField: 'IsInUse',
       sortable: false,
     },
     {
@@ -275,7 +275,6 @@ export class ItSystemCatalogComponent extends BaseOverviewComponent implements O
     private readonly gridColumnStorageService: GridColumnStorageService,
     private readonly dialogOpenerService: DialogOpenerService,
     private readonly componentStore: ITSystemCatalogComponentStore,
-    private readonly notifications: NotificationService,
   ) {
     super(store, 'it-system');
   }
@@ -341,29 +340,19 @@ export class ItSystemCatalogComponent extends BaseOverviewComponent implements O
 
   private handleTakeSystemOutOfUse(systemUuid: string) {
     this.subscriptions.add(
-      this.componentStore
-        .getDeletableUsageUuid(systemUuid)
-        .pipe(concatLatestFrom(() => this.enableUsageArchive$))
-        .subscribe({
-          next: ([usageUuid, enableUsageArchive]) => {
-            if (usageUuid) {
-              this.openTakeSystemOutOfUseDialog(systemUuid, usageUuid, enableUsageArchive);
-            } else {
-              this.showUsageDeletionError();
-            }
-          },
-          error: () => this.showUsageDeletionError(),
-        }),
+      this.enableUsageArchive$
+        .pipe(
+          take(1),
+          switchMap((archiveEnabled) => (archiveEnabled ? this.componentStore.findUsageUuid(systemUuid) : of(undefined))),
+          catchError(() => of(undefined)),
+        )
+        .subscribe((usageUuid) => this.openTakeSystemOutOfUseDialog(systemUuid, usageUuid)),
     );
   }
 
-  private showUsageDeletionError(): void {
-    this.notifications.showError($localize`Anvendelsen kunne ikke slettes`);
-  }
-
-  private openTakeSystemOutOfUseDialog(systemUuid: string, usageUuid: string, enableUsageArchive: boolean): void {
+  private openTakeSystemOutOfUseDialog(systemUuid: string, usageUuid: string | undefined): void {
     const dialogRef = this.dialogOpenerService.openTakeSystemOutOfUseDialog({
-      extraAction: enableUsageArchive
+      extraAction: usageUuid
         ? () => this.dialogOpenerService.openArchiveSystemUsageDialog(usageUuid)
         : undefined,
     });

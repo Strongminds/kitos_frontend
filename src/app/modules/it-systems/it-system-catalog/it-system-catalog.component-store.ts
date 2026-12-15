@@ -49,18 +49,7 @@ export class ITSystemCatalogComponentStore extends ComponentStore<State> {
     ),
   );
 
-  public getDeletableUsageUuid(systemUuid: string): Observable<string | undefined> {
-    return this.findUsageUuid(systemUuid).pipe(
-      switchMap((systemUsageUuid) => {
-        if (!systemUsageUuid) return of(undefined);
-        return this.apiItSystemUsageService
-          .getSingleItSystemUsageV2GetItSystemUsagePermissions({ systemUsageUuid })
-          .pipe(map((permissions) => (permissions.delete === true ? systemUsageUuid : undefined)));
-      }),
-    );
-  }
-
-  private findUsageUuid(systemUuid: string): Observable<string | undefined> {
+  public findUsageUuid(systemUuid: string): Observable<string | undefined> {
     return of(systemUuid).pipe(
       concatLatestFrom(() => this.store.select(selectOrganizationUuid).pipe(filterNullish())),
       switchMap(([itSystemUuid, organizationUuid]) =>

@@ -52,36 +52,40 @@ describe('it-system-catalog', () => {
     cy.contains('System 2');
   });
 
-  it('only lets the user remove a usage when its delete permission is granted', () => {
+  it('enables taking a system into or out of use according to its collection permissions', () => {
     const usageUuid = '040c3098-45c7-4e25-9d10-1232918bfaa4';
     const systemUuid = '8d843a6f-2424-43d6-90b8-916a72e615ce';
-    const usageSwitch = () => cy.contains('td', 'System 1').closest('tr').find('[role="switch"]');
-    let canDelete = false;
+    const usageSwitch = (systemName: string) => cy.contains('td', systemName).closest('tr').find('[role="switch"]');
+    let permissions = { create: true, delete: false };
 
+    cy.intercept('GET', '/api/v2/it-system-usages/permissions?organizationUuid=*', (request) => {
+      request.reply({ body: permissions });
+    }).as('collectionPermissions');
     cy.intercept(
       { method: 'GET', pathname: '/api/v2/it-system-usages', query: { organizationUuid, systemUuid } },
       { body: [{ uuid: usageUuid }] },
     );
-    cy.intercept('GET', `/api/v2/it-system-usages/${usageUuid}/permissions`, (request) => {
-      request.reply({ body: { delete: canDelete } });
-    }).as('usagePermissions');
     cy.intercept('DELETE', `/api/v2/internal/it-system-usages/system/${systemUuid}/organization/${organizationUuid}`, {
       statusCode: 204,
     }).as('deleteUsage');
 
-    usageSwitch().should('have.class', 'k-switch-on');
-    usageSwitch().click();
-    cy.wait('@usagePermissions');
-    cy.contains('Anvendelsen kunne ikke slettes').should('be.visible');
+    cy.reload();
+    cy.wait('@collectionPermissions');
+    usageSwitch('System 1').should('have.attr', 'aria-checked', 'true');
+    usageSwitch('System 1').should('have.attr', 'aria-disabled', 'true');
+    usageSwitch('System 2').should('not.have.attr', 'aria-disabled');
+    usageSwitch('System 1').click({ force: true });
     cy.get('app-icon-confirmation-dialog').should('not.exist');
     cy.get('@deleteUsage.all').should('have.length', 0);
-    usageSwitch().should('have.class', 'k-switch-on');
 
     cy.then(() => {
-      canDelete = true;
+      permissions = { create: false, delete: true };
     });
-    usageSwitch().click();
-    cy.wait('@usagePermissions');
+    cy.reload();
+    cy.wait('@collectionPermissions');
+    usageSwitch('System 2').should('have.attr', 'aria-disabled', 'true');
+    usageSwitch('System 1').should('not.have.attr', 'aria-disabled');
+    usageSwitch('System 1').click();
     cy.get('app-icon-confirmation-dialog').contains('button', 'Bekræft').click();
     cy.wait('@deleteUsage');
   });

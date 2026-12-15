@@ -25,15 +25,9 @@ export class CheckboxCellComponent extends BaseCellComponent {
   }
 
   public getUsageDisabledState(): boolean {
-    if (this.createPermission === false) return true;
+    if (this.getProperty(this.column.field)) return !this.deletePermission;
 
-    const permissionsField = this.column.permissionsField ? this.getProperty(this.column.permissionsField) : false;
-    const extraPermissionsField = this.column.extraPermissionsField
-      ? this.getProperty(this.column.extraPermissionsField)
-      : false;
-
-    if (!permissionsField) return extraPermissionsField !== true;
-
-    return false;
+    const canTakeIntoUse = this.column.permissionsField && this.getProperty(this.column.permissionsField);
+    return !this.createPermission || !canTakeIntoUse;
   }
 }

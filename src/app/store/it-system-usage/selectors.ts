@@ -115,6 +115,10 @@ export const selectITSystemUsageHasCreateCollectionPermission = createSelector(
   selectITSystemUsageState,
   (state) => state.collectionPermissions?.create,
 );
+export const selectITSystemUsageHasDeleteCollectionPermission = createSelector(
+  selectITSystemUsageState,
+  (state) => state.collectionPermissions?.delete === true,
+);
 export const selectITSystemUsageIsRemoving = createSelector(selectITSystemUsageState, (state) => state.isRemoving);
 export const selectItSystemUsageContextSystemUuid = createSelector(
   selectItSystemUsage,
