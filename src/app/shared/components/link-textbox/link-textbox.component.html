@@ -2,21 +2,21 @@
   @if ((hasNoLink() | async) === false) {
     @if (validateSimpleLinkUrl(simpleLink.url) === true) {
       @if (!isUrlEmpty(simpleLink.url)) {
-        <mat-form-field class="{{ size }}">
+        <mat-form-field class="{{ size }}" [class.app-form-field-readonly]="isDisabled">
           <mat-label>
             {{ title }}
            <app-recommended-badge [visible]="recommended" [filled]="recommendedFilled ?? (true)"></app-recommended-badge>
           </mat-label>
-          <div (click)="openLink(simpleLink.url)">
-            <input
-              matInput
-              type="text"
-              class="link-input-style"
-              [disabled]="isDisabled"
-              data-cy="link-textbox-input"
-              [value]="getLinkText() | async"
-              />
-          </div>
+          <input
+            matInput
+            type="text"
+            class="link-input-style"
+            readonly
+            data-cy="link-textbox-input"
+            [value]="getLinkText() | async"
+            (click)="openLink(simpleLink.url)"
+            (keydown.enter)="$event.preventDefault(); openLink(simpleLink.url)"
+          />
           @if (!isDisabled) {
             <div matSuffix class="suffix-icons">
               @if (enableClearX() | async) {
