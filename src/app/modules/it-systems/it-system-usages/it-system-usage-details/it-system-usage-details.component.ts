@@ -171,6 +171,7 @@ export class ITSystemUsageDetailsComponent extends BaseComponent implements OnIn
       iconType: 'organization',
       route: AppPath.organization,
       enabled$: this.enableOrganizationTab$,
+      recommendedBadge$: this.recommendedTabBadges.organization$,
     },
     {
       label: $localize`Relationer`,
