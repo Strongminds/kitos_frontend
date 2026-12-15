@@ -282,6 +282,7 @@ model/itSystemPermissionsResponseDTO.ts
 model/itSystemResponseDTO.ts
 model/itSystemSearchResponseDTO.ts
 model/itSystemUsageArchiveResponseDTO.ts
+model/itSystemUsageCollectionPermissionsResponseDTO.ts
 model/itSystemUsageMigrationPermissionsResponseDTO.ts
 model/itSystemUsageMigrationV2ResponseDTO.ts
 model/itSystemUsageRelationMigrationV2ResponseDTO.ts

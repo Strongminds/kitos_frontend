@@ -140,6 +140,7 @@ export * from './itSystemPermissionsResponseDTO';
 export * from './itSystemResponseDTO';
 export * from './itSystemSearchResponseDTO';
 export * from './itSystemUsageArchiveResponseDTO';
+export * from './itSystemUsageCollectionPermissionsResponseDTO';
 export * from './itSystemUsageMigrationPermissionsResponseDTO';
 export * from './itSystemUsageMigrationV2ResponseDTO';
 export * from './itSystemUsageRelationMigrationV2ResponseDTO';

@@ -33,6 +33,8 @@ import { APIIncomingSystemRelationResponseDTO } from '../model/aPIIncomingSystem
 // @ts-ignore
 import { APIItSystemUsageArchiveResponseDTO } from '../model/aPIItSystemUsageArchiveResponseDTO';
 // @ts-ignore
+import { APIItSystemUsageCollectionPermissionsResponseDTO } from '../model/aPIItSystemUsageCollectionPermissionsResponseDTO';
+// @ts-ignore
 import { APIItSystemUsageResponseDTO } from '../model/aPIItSystemUsageResponseDTO';
 // @ts-ignore
 import { APIJournalPeriodDTO } from '../model/aPIJournalPeriodDTO';
@@ -40,8 +42,6 @@ import { APIJournalPeriodDTO } from '../model/aPIJournalPeriodDTO';
 import { APIJournalPeriodResponseDTO } from '../model/aPIJournalPeriodResponseDTO';
 // @ts-ignore
 import { APIOutgoingSystemRelationResponseDTO } from '../model/aPIOutgoingSystemRelationResponseDTO';
-// @ts-ignore
-import { APIResourceCollectionPermissionsResponseDTO } from '../model/aPIResourceCollectionPermissionsResponseDTO';
 // @ts-ignore
 import { APIResourcePermissionsResponseDTO } from '../model/aPIResourcePermissionsResponseDTO';
 // @ts-ignore
@@ -817,9 +817,9 @@ export class ItSystemUsageV2Service {
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public getSingleItSystemUsageV2GetItSystemUsageCollectionPermissions(requestParameters: GetSingleItSystemUsageV2GetItSystemUsageCollectionPermissionsRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<APIResourceCollectionPermissionsResponseDTO>;
-    public getSingleItSystemUsageV2GetItSystemUsageCollectionPermissions(requestParameters: GetSingleItSystemUsageV2GetItSystemUsageCollectionPermissionsRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<APIResourceCollectionPermissionsResponseDTO>>;
-    public getSingleItSystemUsageV2GetItSystemUsageCollectionPermissions(requestParameters: GetSingleItSystemUsageV2GetItSystemUsageCollectionPermissionsRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<APIResourceCollectionPermissionsResponseDTO>>;
+    public getSingleItSystemUsageV2GetItSystemUsageCollectionPermissions(requestParameters: GetSingleItSystemUsageV2GetItSystemUsageCollectionPermissionsRequestParams, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<APIItSystemUsageCollectionPermissionsResponseDTO>;
+    public getSingleItSystemUsageV2GetItSystemUsageCollectionPermissions(requestParameters: GetSingleItSystemUsageV2GetItSystemUsageCollectionPermissionsRequestParams, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpResponse<APIItSystemUsageCollectionPermissionsResponseDTO>>;
+    public getSingleItSystemUsageV2GetItSystemUsageCollectionPermissions(requestParameters: GetSingleItSystemUsageV2GetItSystemUsageCollectionPermissionsRequestParams, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<HttpEvent<APIItSystemUsageCollectionPermissionsResponseDTO>>;
     public getSingleItSystemUsageV2GetItSystemUsageCollectionPermissions(requestParameters: GetSingleItSystemUsageV2GetItSystemUsageCollectionPermissionsRequestParams, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/json', context?: HttpContext}): Observable<any> {
         const organizationUuid = requestParameters.organizationUuid;
         if (organizationUuid === null || organizationUuid === undefined) {
@@ -871,7 +871,7 @@ export class ItSystemUsageV2Service {
         }
 
         let localVarPath = `/api/v2/it-system-usages/permissions`;
-        return this.httpClient.request<APIResourceCollectionPermissionsResponseDTO>('get', `${this.configuration.basePath}${localVarPath}`,
+        return this.httpClient.request<APIItSystemUsageCollectionPermissionsResponseDTO>('get', `${this.configuration.basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 params: localVarQueryParameters,
