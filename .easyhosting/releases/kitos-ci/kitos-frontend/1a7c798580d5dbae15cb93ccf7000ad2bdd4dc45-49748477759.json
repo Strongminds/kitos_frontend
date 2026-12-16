@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "sha256:49b168b4542fc53d6844ddb77aebef177a55502ae27681b089b3677dae84cdda",
+  "applicationId": "kitos-dev",
+  "serviceName": "kitos-frontend",
+  "repositoryUrl": "https://github.com/Strongminds/kitos_frontend",
+  "releaseStream": "kitos-ci/kitos-frontend",
+  "sourceRevision": {
+    "requestedKind": "DefaultBranch",
+    "requestedValue": "",
+    "resolvedCommitSha": "1a7c798580d5dbae15cb93ccf7000ad2bdd4dc45"
+  },
+  "image": {
+    "repository": "ghcr.io/strongminds/kitos_frontend-kitos-frontend",
+    "digest": "sha256:49b168b4542fc53d6844ddb77aebef177a55502ae27681b089b3677dae84cdda"
+  },
+  "build": {
+    "createdAt": "2026-12-16T08:00:58Z",
+    "runUrl": "https://github.com/Strongminds/kitos_frontend/actions/runs/49748477759"
+  }
+}
