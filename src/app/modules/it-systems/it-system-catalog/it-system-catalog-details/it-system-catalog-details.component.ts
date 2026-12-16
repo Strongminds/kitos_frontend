@@ -5,7 +5,7 @@ import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { Actions, ofType } from '@ngrx/effects';
 import { concatLatestFrom } from '@ngrx/operators';
 import { Store } from '@ngrx/store';
-import { combineLatest, distinctUntilChanged, filter, first, map } from 'rxjs';
+import { combineLatest, distinctUntilChanged, filter, first, map, switchMap } from 'rxjs';
 import { APISystemDeletionConflict } from 'src/app/api/v2';
 import { BaseComponent } from 'src/app/shared/base/base.component';
 import { ConfirmationDialogComponent } from 'src/app/shared/components/dialogs/confirmation-dialog/confirmation-dialog.component';
@@ -29,13 +29,14 @@ import {
   selectItSystemName,
   selectItSystemUuid,
 } from 'src/app/store/it-system/selectors';
-import { selectOrganizationName } from 'src/app/store/user-store/selectors';
+import { selectOrganizationName, selectUserIsGlobalAdmin } from 'src/app/store/user-store/selectors';
 import { selectITSystemUsageEnableAndRecommendedUsageArchive } from 'src/app/store/organization/ui-module-customization/selectors';
 import { BreadcrumbsComponent } from '../../../../shared/components/breadcrumbs/breadcrumbs.component';
 import { ButtonComponent } from '../../../../shared/components/buttons/button/button.component';
 import { DetailsHeaderComponent } from '../../../../shared/components/details-header/details-header.component';
 import { LoadingComponent } from '../../../../shared/components/loading/loading.component';
 import { NavigationDrawerComponent } from '../../../../shared/components/navigation-drawer/navigation-drawer.component';
+import { DeleteSystemDialogComponent, DeleteSystemDialogData } from './delete-system-dialog/delete-system-dialog.component';
 import { ITSystemCatalogDetailsComponentStore } from './it-system-catalog-details.component-store';
 import { mapUIConfigStatusToEnabled } from 'src/app/shared/helpers/observable-helpers';
 
@@ -66,6 +67,7 @@ export class ItSystemCatalogDetailsComponent extends BaseComponent implements On
   public readonly systemDeletionConflicts$ = this.store.select(selectItSystemDeletetionConflicts);
   public readonly hasEditPermission$ = this.store.select(selectITSystemHasModifyPermission);
   public readonly hasDeletePermission$ = this.store.select(selectITSystemHasDeletePermission);
+  public readonly isGlobalAdmin$ = this.store.select(selectUserIsGlobalAdmin);
   public readonly hasUsageCreatePermission$ = this.store.select(selectITSystemUsageHasCreateCollectionPermission);
 
   public readonly hasUsageDeletePermission$ = this.componentStore.usageModifyPermission$;
@@ -131,8 +133,29 @@ export class ItSystemCatalogDetailsComponent extends BaseComponent implements On
     this.componentStore.getSystemUsageUuidByItSystemAndOrganization(undefined);
   }
 
-  public showRemoveDialog(): void {
-    this.showRemoveConfirmationDialog();
+  public showRemoveDialog(isGlobalAdmin: boolean): void {
+    if (!isGlobalAdmin) {
+      this.showRemoveConfirmationDialog();
+      return;
+    }
+
+    this.subscriptions.add(
+      combineLatest([this.itSystemUuid$, this.itSystemName$])
+        .pipe(
+          first(),
+          switchMap(([systemUuid, systemName]) =>
+            this.dialog
+              .open<DeleteSystemDialogComponent, DeleteSystemDialogData, boolean>(DeleteSystemDialogComponent, {
+                data: { systemUuid, systemName },
+                width: '700px',
+              })
+              .afterClosed(),
+          ),
+        )
+        .subscribe((deleted) => {
+          if (deleted) this.store.dispatch(ITSystemActions.deleteITSystemSuccess());
+        }),
+    );
   }
 
   public showDisableEnableDialog(shouldBeDisabled: boolean): void {
@@ -296,6 +319,16 @@ export class ItSystemCatalogDetailsComponent extends BaseComponent implements On
         .subscribe(({ itSystemUuid }) => {
           this.store.dispatch(ITSystemActions.getITSystem(itSystemUuid));
           this.store.dispatch(ITSystemActions.getITSystemPermissions(itSystemUuid));
+        }),
+    );
+
+    this.subscriptions.add(
+      this.actions$
+        .pipe(ofType(ITSystemActions.executeUsageMigrationSuccess), concatLatestFrom(() => this.itSystemUuid$))
+        .subscribe(([, systemUuid]) => {
+          this.store.dispatch(ITSystemActions.getITSystem(systemUuid));
+          this.store.dispatch(ITSystemActions.getITSystemPermissions(systemUuid));
+          this.componentStore.getSystemUsageUuidByItSystemAndOrganization(undefined);
         }),
     );
 
