@@ -65,10 +65,10 @@
     }
   }
 
-  // Disabled state
-  &.mat-form-field-disabled {
+  // Disabled appearance, with a focus border for interactive read-only fields.
+  &.mat-form-field-disabled,
+  &.app-form-field-readonly {
     .mat-mdc-text-field-wrapper {
-      border: 1px solid theme.$color-neutral-40 !important;
       background-color: theme.$color-neutral-10;
 
       .mat-mdc-form-field-infix input {
@@ -78,6 +78,13 @@
     .mat-mdc-form-field-icon-prefix,
     .mat-mdc-form-field-icon-suffix {
       color: theme.$color-neutral-80;
+    }
+  }
+
+  &.mat-form-field-disabled,
+  &.app-form-field-readonly:not(.mat-focused) {
+    .mat-mdc-text-field-wrapper {
+      border: 1px solid theme.$color-neutral-40 !important;
     }
   }
 
