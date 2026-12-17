@@ -3,6 +3,12 @@
     @if (loading() || deleting()) {
       <app-loading></app-loading>
     }
+    @if (previewFailed()) {
+      <app-paragraph role="alert" i18n>Kunne ikke hente konsekvenserne ved sletning.</app-paragraph>
+    }
+    @if (deleteFailed()) {
+      <app-paragraph role="alert" i18n>Kunne ikke slette IT-systemet.</app-paragraph>
+    }
     @if (!deleting()) {
       @if (conflicts(); as consequences) {
         <app-paragraph [bold]="true" paragraphSize="small" i18n>Vil du slette {{ systemName }}?</app-paragraph>
@@ -22,7 +28,9 @@
                 <tbody>
                   <tr>
                     <th scope="rowgroup">
-                      <app-paragraph [bold]="true" paragraphSize="small" i18n>Anvendelser, der bliver slettet</app-paragraph>
+                      <app-paragraph [bold]="true" paragraphSize="small" i18n
+                        >Anvendelser, der bliver slettet</app-paragraph
+                      >
                     </th>
                   </tr>
                   @for (organization of consequences.usingOrganizations; track organization.uuid) {
@@ -111,6 +119,7 @@
       [disabled]="!conflicts() || deleting() || (hasConflicts() && !acceptedConsequences)"
       (buttonClick)="deleteSystem()"
       i18n
-    >Slet</app-button>
+      >Slet</app-button
+    >
   </app-dialog-actions>
 </app-scrollbar-dialog>

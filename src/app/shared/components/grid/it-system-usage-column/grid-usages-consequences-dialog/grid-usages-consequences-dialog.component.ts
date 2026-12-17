@@ -56,7 +56,7 @@ export class GridUsagesConsequencesDialogComponent extends BaseComponent impleme
   public isCopyingToClipboard = false;
 
   constructor(
-    private readonly dialogRef: MatDialogRef<GridUsagesConsequencesDialogComponent>,
+    protected readonly dialogRef: MatDialogRef<GridUsagesConsequencesDialogComponent>,
     @Inject(GridUsagesDialogComponentStore) private readonly componentStore: GridUsagesDialogComponentStore,
     private readonly notificationService: NotificationService,
     private readonly cdr: ChangeDetectorRef,
@@ -81,6 +81,7 @@ export class GridUsagesConsequencesDialogComponent extends BaseComponent impleme
 
     this.subscriptions.add(
       this.actions$.pipe(ofType(ITSystemActions.executeUsageMigrationError)).subscribe(() => {
+        this.dialogRef.disableClose = false;
         this.componentStore.finishLoading();
       }),
     );
@@ -91,6 +92,7 @@ export class GridUsagesConsequencesDialogComponent extends BaseComponent impleme
   }
 
   public onConfirm() {
+    this.dialogRef.disableClose = true;
     this.componentStore.executeMigration(this.targetItSystemUuid);
   }
 

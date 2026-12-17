@@ -181,6 +181,32 @@ describe('it-system-catalog', () => {
     cy.wait('@deleteSystem');
   });
 
+  it('retries a failed preview and requires acknowledgement when deletion finds a new dependency', () => {
+    const previewUrl = '/api/v2/internal/it-systems/*/conflicts';
+    const emptyPreview = { usingOrganizations: [], childSystems: [], exhibitedInterfaces: [] };
+    cy.intercept('GET', previewUrl, { body: emptyPreview });
+    cy.intercept({ method: 'GET', url: previewUrl, times: 1 }, { statusCode: 503 });
+    cy.intercept('DELETE', '/api/v2/internal/it-systems/*?enforceDeletion=false', { statusCode: 409 });
+    cy.intercept('DELETE', '/api/v2/internal/it-systems/*?enforceDeletion=true', { statusCode: 204 }).as('deleteSystem');
+
+    openDeleteSystemDialog();
+    cy.get('app-delete-system-dialog').within(() => {
+      cy.contains('[role="alert"]', 'Kunne ikke hente konsekvenserne ved sletning.');
+      cy.contains('button', /^Slet$/).should('be.disabled');
+      cy.contains('button', 'Prøv igen').click();
+      cy.contains('button', /^Slet$/).should('be.enabled');
+      cy.intercept('GET', previewUrl, {
+        body: { ...emptyPreview, childSystems: [{ uuid: 'a89c83f5-85ca-41b1-9c95-d5c83ce640b1', name: 'New child' }] },
+      });
+      cy.contains('button', /^Slet$/).click();
+      cy.contains('td', 'New child');
+      cy.contains('button', /^Slet$/).should('be.disabled');
+      cy.get('input[type="checkbox"]').check();
+      cy.contains('button', /^Slet$/).click();
+    });
+    cy.wait('@deleteSystem');
+  });
+
   it('Can see, but not edit, DBS name and DBS data processor name', () => {
     goToDetails();
     cy.getByDataCy('legal-name').find('input').should('be.disabled');

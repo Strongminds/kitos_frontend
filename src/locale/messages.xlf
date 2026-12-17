@@ -6692,6 +6692,12 @@
       <trans-unit id="8606373614603674173" datatype="html">
         <source>Flyt anvendelse for <x id="INTERPOLATION" equiv-text="{{ organization.name }}"/></source>
       </trans-unit>
+      <trans-unit id="5391839213647998539" datatype="html">
+        <source>Kunne ikke hente konsekvenserne ved sletning.</source>
+      </trans-unit>
+      <trans-unit id="8143700671972034097" datatype="html">
+        <source>Kunne ikke slette IT-systemet.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

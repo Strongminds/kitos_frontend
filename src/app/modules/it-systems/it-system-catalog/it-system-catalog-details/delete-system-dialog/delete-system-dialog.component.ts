@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, computed, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -59,6 +59,8 @@ export class DeleteSystemDialogComponent implements OnInit {
   public readonly conflicts = signal<SystemRemovalConflicts | undefined>(undefined);
   public readonly loading = signal(false);
   public readonly deleting = signal(false);
+  public readonly previewFailed = signal(false);
+  public readonly deleteFailed = signal(false);
   public acceptedConsequences = false;
 
   public readonly hasConflicts = computed(() => {
@@ -72,7 +74,9 @@ export class DeleteSystemDialogComponent implements OnInit {
     this.loadConflicts();
   }
 
-  private loadConflicts(): void {
+  public loadConflicts(): void {
+    this.previewFailed.set(false);
+    this.deleteFailed.set(false);
     this.acceptedConsequences = false;
     this.conflicts.set(undefined);
     this.loading.set(true);
@@ -82,7 +86,10 @@ export class DeleteSystemDialogComponent implements OnInit {
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.loading.set(false)),
       )
-      .subscribe((conflicts) => this.conflicts.set(conflicts));
+      .subscribe({
+        next: (conflicts) => this.conflicts.set(conflicts),
+        error: () => this.previewFailed.set(true),
+      });
   }
 
   public moveUsage(organization: IdentityNamePair): void {
@@ -98,6 +105,7 @@ export class DeleteSystemDialogComponent implements OnInit {
     const hasConflicts = this.hasConflicts();
     if (!this.conflicts() || this.deleting() || (hasConflicts && !this.acceptedConsequences)) return;
 
+    this.deleteFailed.set(false);
     this.deleting.set(true);
     this.dialogRef.disableClose = true;
     this.http
@@ -109,7 +117,13 @@ export class DeleteSystemDialogComponent implements OnInit {
           this.dialogRef.disableClose = false;
         }),
       )
-      .subscribe(() => this.dialogRef.close(true));
+      .subscribe({
+        next: () => this.dialogRef.close(true),
+        error: (error: HttpErrorResponse) => {
+          if (error.status === 409) this.loadConflicts();
+          else this.deleteFailed.set(true);
+        },
+      });
   }
 
   public cancel(): void {

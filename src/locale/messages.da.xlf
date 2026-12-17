@@ -8761,6 +8761,14 @@
         <source>Flyt anvendelse for <x id="INTERPOLATION" equiv-text="{{ organization.name }}"/></source>
         <target state="new">Flyt anvendelse for <x id="INTERPOLATION" equiv-text="{{ organization.name }}"/></target>
       </trans-unit>
+      <trans-unit id="5391839213647998539" datatype="html">
+        <source>Kunne ikke hente konsekvenserne ved sletning.</source>
+        <target state="new">Kunne ikke hente konsekvenserne ved sletning.</target>
+      </trans-unit>
+      <trans-unit id="8143700671972034097" datatype="html">
+        <source>Kunne ikke slette IT-systemet.</source>
+        <target state="new">Kunne ikke slette IT-systemet.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
