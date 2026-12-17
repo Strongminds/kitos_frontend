@@ -52,14 +52,14 @@
     }
     @if ((hasDeletePermission$ | async) === true) {
       @if (systemDeletionConflicts$ | async; as systemDeletionConflicts) {
-        @let isGlobalAdmin = (isGlobalAdmin$ | async) === true;
+        @let canDeleteWithConflicts = (canDeleteWithConflicts$ | async) === true;
         <app-button
           color="warn"
-          (buttonClick)="showRemoveDialog(isGlobalAdmin)"
-          [disabled]="!isGlobalAdmin && systemDeletionConflicts.length > 0"
+          (buttonClick)="showRemoveDialog(canDeleteWithConflicts)"
+          [disabled]="!canDeleteWithConflicts && systemDeletionConflicts.length > 0"
           i18n
           data-cy="delete-it-system-button"
-          [tooltip]="isGlobalAdmin ? null : (conflictsText$ | async)"
+          [tooltip]="canDeleteWithConflicts ? null : (conflictsText$ | async)"
           >Slet IT System</app-button
           >
         }

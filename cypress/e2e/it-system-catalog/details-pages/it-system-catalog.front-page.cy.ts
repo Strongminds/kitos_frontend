@@ -95,6 +95,31 @@ describe('it-system-catalog', () => {
     cy.getByDataCy('enable-it-system-button').should('exist');
   });
 
+  it('hides deletion when the system permissions deny it', () => {
+    cy.intercept('GET', '/api/v2/it-systems/*/permissions', {
+      body: { read: true, delete: false, deletionConflicts: [] },
+    });
+    goToDetails();
+    cy.getByDataCy('delete-it-system-button').should('not.exist');
+  });
+
+  it('disables deletion with conflicts when only ordinary deletion is permitted', () => {
+    cy.intercept('GET', '/api/v2/it-systems/*/permissions', {
+      body: { read: true, delete: true, canDeleteWithConflicts: false, deletionConflicts: ['HasChildSystems'] },
+    });
+    goToDetails();
+    cy.getByDataCy('delete-it-system-button').find('button').should('be.disabled');
+  });
+
+  it('uses ordinary confirmation when the permissions response omits canDeleteWithConflicts', () => {
+    cy.intercept('GET', '/api/v2/it-systems/*/permissions', {
+      body: { read: true, delete: true, deletionConflicts: [] },
+    });
+    openDeleteSystemDialog();
+    cy.contains('Er du sikker på, at du vil slette systemet?').should('be.visible');
+    cy.get('app-delete-system-dialog').should('not.exist');
+  });
+
   it('lists deletion conflicts, requires acknowledgement and refreshes after moving a usage', () => {
     const organization = { uuid: '3dc52c64-3706-40f4-bf58-45035bb376da', name: 'Using organization' };
     const child = { uuid: 'a89c83f5-85ca-41b1-9c95-d5c83ce640b1', name: 'Child system' };
@@ -104,6 +129,9 @@ describe('it-system-catalog', () => {
       childSystems: [child],
       exhibitedInterfaces: [exhibitedInterface],
     };
+    cy.intercept('GET', '/api/v2/it-systems/*/permissions', {
+      body: { read: true, delete: true, canDeleteWithConflicts: true, deletionConflicts: ['HasChildSystems'] },
+    });
     let usageMoved = false;
     cy.intercept('GET', '/api/v2/internal/it-systems/*/conflicts', (request) => {
       request.reply({
@@ -181,7 +209,7 @@ describe('it-system-catalog', () => {
     cy.wait('@deleteSystem');
   });
 
-  it('retries a failed preview and requires acknowledgement when deletion finds a new dependency', () => {
+  it('reloads a failed preview on reopen and requires acknowledgement when deletion finds a new dependency', () => {
     const previewUrl = '/api/v2/internal/it-systems/*/conflicts';
     const emptyPreview = { usingOrganizations: [], childSystems: [], exhibitedInterfaces: [] };
     cy.intercept('GET', previewUrl, { body: emptyPreview });
@@ -193,7 +221,11 @@ describe('it-system-catalog', () => {
     cy.get('app-delete-system-dialog').within(() => {
       cy.contains('[role="alert"]', 'Kunne ikke hente konsekvenserne ved sletning.');
       cy.contains('button', /^Slet$/).should('be.disabled');
-      cy.contains('button', 'Prøv igen').click();
+      cy.contains('button', 'Fortryd').click();
+    });
+    cy.get('app-delete-system-dialog').should('not.exist');
+    cy.getByDataCy('delete-it-system-button').find('button').click();
+    cy.get('app-delete-system-dialog').within(() => {
       cy.contains('button', /^Slet$/).should('be.enabled');
       cy.intercept('GET', previewUrl, {
         body: { ...emptyPreview, childSystems: [{ uuid: 'a89c83f5-85ca-41b1-9c95-d5c83ce640b1', name: 'New child' }] },

@@ -1,4 +1,4 @@
-﻿import { AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
@@ -19,6 +19,7 @@ import { ITSystemUsageActions } from 'src/app/store/it-system-usage/actions';
 import { selectITSystemUsageHasCreateCollectionPermission } from 'src/app/store/it-system-usage/selectors';
 import { ITSystemActions } from 'src/app/store/it-system/actions';
 import {
+  selectITSystemCanDeleteWithConflicts,
   selectITSystemHasDeletePermission,
   selectITSystemHasModifyPermission,
   selectITSystemHasReadPermission,
@@ -29,7 +30,7 @@ import {
   selectItSystemName,
   selectItSystemUuid,
 } from 'src/app/store/it-system/selectors';
-import { selectOrganizationName, selectUserIsGlobalAdmin } from 'src/app/store/user-store/selectors';
+import { selectOrganizationName } from 'src/app/store/user-store/selectors';
 import { selectITSystemUsageEnableAndRecommendedUsageArchive } from 'src/app/store/organization/ui-module-customization/selectors';
 import { BreadcrumbsComponent } from '../../../../shared/components/breadcrumbs/breadcrumbs.component';
 import { ButtonComponent } from '../../../../shared/components/buttons/button/button.component';
@@ -67,7 +68,7 @@ export class ItSystemCatalogDetailsComponent extends BaseComponent implements On
   public readonly systemDeletionConflicts$ = this.store.select(selectItSystemDeletetionConflicts);
   public readonly hasEditPermission$ = this.store.select(selectITSystemHasModifyPermission);
   public readonly hasDeletePermission$ = this.store.select(selectITSystemHasDeletePermission);
-  public readonly isGlobalAdmin$ = this.store.select(selectUserIsGlobalAdmin);
+  public readonly canDeleteWithConflicts$ = this.store.select(selectITSystemCanDeleteWithConflicts);
   public readonly hasUsageCreatePermission$ = this.store.select(selectITSystemUsageHasCreateCollectionPermission);
 
   public readonly hasUsageDeletePermission$ = this.componentStore.usageModifyPermission$;
@@ -133,8 +134,8 @@ export class ItSystemCatalogDetailsComponent extends BaseComponent implements On
     this.componentStore.getSystemUsageUuidByItSystemAndOrganization(undefined);
   }
 
-  public showRemoveDialog(isGlobalAdmin: boolean): void {
-    if (!isGlobalAdmin) {
+  public showRemoveDialog(canDeleteWithConflicts: boolean): void {
+    if (!canDeleteWithConflicts) {
       this.showRemoveConfirmationDialog();
       return;
     }

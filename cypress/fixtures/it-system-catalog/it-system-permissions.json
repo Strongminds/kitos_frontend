@@ -1,1 +1,1 @@
-{ "deletionConflicts": [], "read": true, "modify": true, "delete": true, "modifyVisibility": true }
+{ "deletionConflicts": [], "read": true, "modify": true, "delete": true, "canDeleteWithConflicts": true, "modifyVisibility": true }
