@@ -5365,10 +5365,6 @@
         <source>Leverandørs underskrift</source>
         <target state="new">Leverandørs underskrift</target>
       </trans-unit>
-      <trans-unit id="5311870289458484364" datatype="html">
-        <source>Gyldig fra/til</source>
-        <target state="new">Gyldig fra/til</target>
-      </trans-unit>
       <trans-unit id="749658656182538362" datatype="html">
         <source>Lokal tilpasning af moduler blev opdateret.</source>
         <target state="new">Lokal tilpasning af moduler blev opdateret.</target>
@@ -8737,21 +8733,13 @@
         <source>Anvendelser, der bliver slettet</source>
         <target state="new">Anvendelser, der bliver slettet</target>
       </trans-unit>
-      <trans-unit id="2155800361479783195" datatype="html">
-        <source>IT systemet kunne ikke slettes. Prøv igen.</source>
-        <target state="new">IT systemet kunne ikke slettes. Prøv igen.</target>
+      <trans-unit id="7237851405523458598" datatype="html">
+        <source>Flyt anvendelse</source>
+        <target state="new">Flyt anvendelse</target>
       </trans-unit>
-      <trans-unit id="2369336487830368484" datatype="html">
-        <source> Flyt anvendelse </source>
-        <target state="new"> Flyt anvendelse </target>
-      </trans-unit>
-      <trans-unit id="3604236952334052826" datatype="html">
-        <source>Snitflader, der ikke længere udstilles af systemet</source>
-        <target state="new">Snitflader, der ikke længere udstilles af systemet</target>
-      </trans-unit>
-      <trans-unit id="4258455408556281169" datatype="html">
-        <source>Konsekvenserne kunne ikke hentes. Prøv igen.</source>
-        <target state="new">Konsekvenserne kunne ikke hentes. Prøv igen.</target>
+      <trans-unit id="5073517225682454353" datatype="html">
+        <source> Snitflader, der ikke længere udstilles af systemet </source>
+        <target state="new"> Snitflader, der ikke længere udstilles af systemet </target>
       </trans-unit>
       <trans-unit id="5067676573711058437" datatype="html">
         <source> Når en anvendelse slettes, fjernes også dens tilknytninger til blandt andet kontrakter, databehandlerregistreringer og systemrelationer. </source>
@@ -8765,9 +8753,13 @@
         <source>Slet IT system</source>
         <target state="new">Slet IT system</target>
       </trans-unit>
-      <trans-unit id="7411876451379637602" datatype="html">
-        <source>Systemer, der mister deres overordnede system</source>
-        <target state="new">Systemer, der mister deres overordnede system</target>
+      <trans-unit id="3632697972156143979" datatype="html">
+        <source> Systemer, der mister deres overordnede system </source>
+        <target state="new"> Systemer, der mister deres overordnede system </target>
+      </trans-unit>
+      <trans-unit id="8606373614603674173" datatype="html">
+        <source>Flyt anvendelse for <x id="INTERPOLATION" equiv-text="{{ organization.name }}"/></source>
+        <target state="new">Flyt anvendelse for <x id="INTERPOLATION" equiv-text="{{ organization.name }}"/></target>
       </trans-unit>
     </body>
   </file>

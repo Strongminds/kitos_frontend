@@ -5357,9 +5357,6 @@
       <trans-unit id="1991864228783701466" datatype="html">
         <source>KontraktID</source>
       </trans-unit>
-      <trans-unit id="5311870289458484364" datatype="html">
-        <source>Gyldig fra/til</source>
-      </trans-unit>
       <trans-unit id="8653808192316183108" datatype="html">
         <source>Nedarv overordnet kontrakts gyldighed</source>
       </trans-unit>
@@ -6674,17 +6671,11 @@
       <trans-unit id="1243774266085108254" datatype="html">
         <source>Anvendelser, der bliver slettet</source>
       </trans-unit>
-      <trans-unit id="2155800361479783195" datatype="html">
-        <source>IT systemet kunne ikke slettes. Prøv igen.</source>
+      <trans-unit id="7237851405523458598" datatype="html">
+        <source>Flyt anvendelse</source>
       </trans-unit>
-      <trans-unit id="2369336487830368484" datatype="html">
-        <source> Flyt anvendelse </source>
-      </trans-unit>
-      <trans-unit id="3604236952334052826" datatype="html">
-        <source>Snitflader, der ikke længere udstilles af systemet</source>
-      </trans-unit>
-      <trans-unit id="4258455408556281169" datatype="html">
-        <source>Konsekvenserne kunne ikke hentes. Prøv igen.</source>
+      <trans-unit id="5073517225682454353" datatype="html">
+        <source> Snitflader, der ikke længere udstilles af systemet </source>
       </trans-unit>
       <trans-unit id="5067676573711058437" datatype="html">
         <source> Når en anvendelse slettes, fjernes også dens tilknytninger til blandt andet kontrakter, databehandlerregistreringer og systemrelationer. </source>
@@ -6695,8 +6686,11 @@
       <trans-unit id="6831830287758464920" datatype="html">
         <source>Slet IT system</source>
       </trans-unit>
-      <trans-unit id="7411876451379637602" datatype="html">
-        <source>Systemer, der mister deres overordnede system</source>
+      <trans-unit id="3632697972156143979" datatype="html">
+        <source> Systemer, der mister deres overordnede system </source>
+      </trans-unit>
+      <trans-unit id="8606373614603674173" datatype="html">
+        <source>Flyt anvendelse for <x id="INTERPOLATION" equiv-text="{{ organization.name }}"/></source>
       </trans-unit>
     </body>
   </file>
