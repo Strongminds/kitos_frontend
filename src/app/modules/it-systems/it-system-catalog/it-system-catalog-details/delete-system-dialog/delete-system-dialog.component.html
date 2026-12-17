@@ -1,66 +1,108 @@
-<app-scrollbar-dialog title="Slet IT system" [closable]="!deleting()" i18n-title>
+<app-scrollbar-dialog title="Slet IT system" [closable]="!deleting()" backgroundColor="grey" i18n-title>
   <app-standard-vertical-content-grid>
     @if (loading() || deleting()) {
       <app-loading></app-loading>
     }
-    @if (error(); as errorMessage) {
-      <p role="alert">{{ errorMessage }}</p>
-      @if (!conflicts()) {
-        <app-button buttonStyle="secondary" (buttonClick)="loadConflicts()" i18n>Prøv igen</app-button>
-      }
-    }
-
     @if (!deleting()) {
       @if (conflicts(); as consequences) {
-        <app-paragraph i18n>Vil du slette {{ systemName }}?</app-paragraph>
+        <app-paragraph [bold]="true" paragraphSize="small" i18n>Vil du slette {{ systemName }}?</app-paragraph>
 
-        @if (consequences.usingOrganizations.length) {
-          <app-paragraph [bold]="true" i18n>Anvendelser, der bliver slettet</app-paragraph>
+        @let canMoveUsages = consequences.usingOrganizations.length > 0;
+        @if (canMoveUsages) {
           <app-paragraph i18n>
             Når en anvendelse slettes, fjernes også dens tilknytninger til blandt andet kontrakter,
             databehandlerregistreringer og systemrelationer.
           </app-paragraph>
-          <ul>
-            @for (organization of consequences.usingOrganizations; track organization.uuid) {
-              <li>
-                {{ organization.name }}
-                <app-button buttonStyle="secondary" (buttonClick)="moveUsage(organization)" i18n>
-                  Flyt anvendelse
-                </app-button>
-              </li>
-            }
-          </ul>
-        }
-
-        @if (consequences.childSystems.length) {
-          <app-paragraph [bold]="true" i18n>Systemer, der mister deres overordnede system</app-paragraph>
-          <ul>
-            @for (system of consequences.childSystems; track system.uuid) {
-              <li>{{ system.name }}</li>
-            }
-          </ul>
-        }
-
-        @if (consequences.exhibitedInterfaces.length) {
-          <app-paragraph [bold]="true" i18n>Snitflader, der ikke længere udstilles af systemet</app-paragraph>
-          <ul>
-            @for (exhibitedInterface of consequences.exhibitedInterfaces; track exhibitedInterface.uuid) {
-              <li>{{ exhibitedInterface.name }}</li>
-            }
-          </ul>
         }
 
         @if (hasConflicts()) {
-          <app-checkbox
-            [(value)]="acceptedConsequences"
-            labelPosition="after"
-            text="Jeg forstår og accepterer ovenstående konsekvenser"
-            i18n-text
-          ></app-checkbox>
+          <app-card>
+            <app-native-table>
+              @if (canMoveUsages) {
+                <tbody>
+                  <tr>
+                    <th scope="rowgroup">
+                      <app-paragraph [bold]="true" paragraphSize="small" i18n>Anvendelser, der bliver slettet</app-paragraph>
+                    </th>
+                  </tr>
+                  @for (organization of consequences.usingOrganizations; track organization.uuid) {
+                    <tr>
+                      <td>
+                        <app-content-space-between>
+                          <app-paragraph [displayFlex]="false" [wrapOnOverflow]="true">
+                            {{ organization.name }}
+                          </app-paragraph>
+                          <app-icon-button
+                            tooltipText="Flyt anvendelse"
+                            i18n-tooltipText
+                            ariaHasPopup="dialog"
+                            ariaLabel="Flyt anvendelse for {{ organization.name }}"
+                            i18n-ariaLabel
+                            (buttonClick)="moveUsage(organization)"
+                          >
+                            <app-arrow-right-icon></app-arrow-right-icon>
+                          </app-icon-button>
+                        </app-content-space-between>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              }
+              @if (consequences.childSystems.length) {
+                <tbody>
+                  <tr>
+                    <th scope="rowgroup">
+                      <app-paragraph [bold]="true" paragraphSize="small" i18n>
+                        Systemer, der mister deres overordnede system
+                      </app-paragraph>
+                    </th>
+                  </tr>
+                  @for (system of consequences.childSystems; track system.uuid) {
+                    <tr>
+                      <td>
+                        <app-paragraph [displayFlex]="false" [wrapOnOverflow]="true">{{ system.name }}</app-paragraph>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              }
+              @if (consequences.exhibitedInterfaces.length) {
+                <tbody>
+                  <tr>
+                    <th scope="rowgroup">
+                      <app-paragraph [bold]="true" paragraphSize="small" i18n>
+                        Snitflader, der ikke længere udstilles af systemet
+                      </app-paragraph>
+                    </th>
+                  </tr>
+                  @for (exhibitedInterface of consequences.exhibitedInterfaces; track exhibitedInterface.uuid) {
+                    <tr>
+                      <td>
+                        <app-paragraph [displayFlex]="false" [wrapOnOverflow]="true">
+                          {{ exhibitedInterface.name }}
+                        </app-paragraph>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              }
+            </app-native-table>
+          </app-card>
         }
       }
     }
   </app-standard-vertical-content-grid>
+
+  @if (hasConflicts() && !deleting()) {
+    <app-dialog-actions>
+      <app-checkbox
+        [(value)]="acceptedConsequences"
+        labelPosition="after"
+        text="Jeg forstår og accepterer ovenstående konsekvenser"
+        i18n-text
+      ></app-checkbox>
+    </app-dialog-actions>
+  }
 
   <app-dialog-actions>
     <app-button buttonStyle="secondary" [disabled]="deleting()" (buttonClick)="cancel()" i18n>Fortryd</app-button>
