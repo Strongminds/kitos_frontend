@@ -32,7 +32,8 @@ import { APIExternalReferenceDataWriteRequestDTO } from '../model/aPIExternalRef
 import { APIIncomingSystemRelationResponseDTO } from '../model/aPIIncomingSystemRelationResponseDTO';
 // @ts-ignore
 import { APIItSystemUsageArchiveResponseDTO } from '../model/aPIItSystemUsageArchiveResponseDTO';
-import { APIItSystemUsageCollectionPermissionsResponseDTO } from '../model/itSystemUsageCollectionPermissionsResponseDTO';
+// @ts-ignore
+import { APIItSystemUsageCollectionPermissionsResponseDTO } from '../model/aPIItSystemUsageCollectionPermissionsResponseDTO';
 // @ts-ignore
 import { APIItSystemUsageResponseDTO } from '../model/aPIItSystemUsageResponseDTO';
 // @ts-ignore

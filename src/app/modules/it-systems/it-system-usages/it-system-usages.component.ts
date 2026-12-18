@@ -820,14 +820,12 @@ export class ITSystemUsagesComponent extends BaseOverviewComponent implements On
       persistId: 'isSociallyCritical',
     },
     {
-      field: GridFields.CriticalityFieldsLastChanged,
-      title: $localize`Systemkritikalitet sidst opdateret`,
+      field: GridFields.CriticalityLastUpdatedBy,
+      title: $localize`Systemkritikalitet sidst opdateret af`,
       section: USAGE_SECTION_NAME,
       hidden: true,
-      style: 'date',
-      filter: 'date',
       width: 350,
-      persistId: 'criticalityFieldsLastChanged',
+      persistId: 'criticalityLastUpdatedBy',
     },
     {
       field: GridFields.IsDataProcessingAgreementRequired,

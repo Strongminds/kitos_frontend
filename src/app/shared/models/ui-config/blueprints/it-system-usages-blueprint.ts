@@ -75,8 +75,8 @@ export const ItSystemUsageUiBluePrint = {
         isBusinessCritical: {
           text: $localize`Forretningskritisk IT-system`,
         },
-        criticalityFieldsLastChanged: {
-          text: $localize`Systemkritikalitet sidst opdateret`,
+        criticalityLastUpdatedBy: {
+          text: $localize`Systemkritikalitet sidst opdateret af`,
           disableByDefault: true,
           cannotBeRecommended: true,
         },

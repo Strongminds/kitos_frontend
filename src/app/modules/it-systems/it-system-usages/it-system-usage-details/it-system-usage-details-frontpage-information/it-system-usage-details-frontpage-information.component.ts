@@ -4,7 +4,6 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { Store } from '@ngrx/store';
 import { BehaviorSubject, combineLatest, filter, map, take } from 'rxjs';
 import {
-  APIGeneralDataResponseDTO,
   APIGeneralDataUpdateRequestDTO,
   APIIdentityNamePairResponseDTO,
   APILicensingAndCodeModelChoice,
@@ -71,7 +70,7 @@ import {
 import {
   selectITSystemUsageEnableAndRecommendedAmountOfUsers,
   selectITSystemUsageEnableAndRecommendedContainsAITechnology,
-  selectITSystemUsageEnableAndRecommendedCriticalityFieldsLastChanged,
+  selectITSystemUsageEnableCriticalityLastUpdatedBy,
   selectITSystemUsageEnableAndRecommendedCriticalityLevelDocumentation,
   selectITSystemUsageEnableAndRecommendedCriticalityNote,
   selectITSystemUsageEnableAndRecommendedDescription,
@@ -152,7 +151,7 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
     {
       isSociallyCritical: new FormControl<YesNoDontKnowOption | undefined>(undefined),
       isBusinessCritical: new FormControl<YesNoDontKnowOption | undefined>(undefined),
-      criticalityFieldsLastChanged: new FormControl<Date | undefined>(undefined),
+      criticalityLastUpdatedBy: new FormControl({ value: '', disabled: true }),
       systemUsageCriticalityLevel: new FormControl<APIIdentityNamePairResponseDTO | undefined>(undefined),
       criticalityNote: new FormControl('', Validators.maxLength(CRITICALITY_NOTE_MAX_LENGTH)),
     },
@@ -264,9 +263,7 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
   public readonly licensingAndCodeModelsRecommended$ = this.store
     .select(selectITSystemUsageEnableAndRecommendedLicensingAndCodeModels)
     .pipe(mapUIConfigStatusToRecommended());
-  public readonly criticalityFieldsLastChangedEnabled$ = this.store
-    .select(selectITSystemUsageEnableAndRecommendedCriticalityFieldsLastChanged)
-    .pipe(mapUIConfigStatusToEnabled());
+  public readonly criticalityLastUpdatedByEnabled$ = this.store.select(selectITSystemUsageEnableCriticalityLastUpdatedBy);
   public readonly criticalityLevelDocumentationEnabled$ = this.store
     .select(selectITSystemUsageEnableAndRecommendedCriticalityLevelDocumentation)
     .pipe(mapUIConfigStatusToEnabled());
@@ -306,7 +303,7 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
   public readonly showSystemCriticalityCard$ = combineOR([
     this.isSociallyCriticalEnabled$,
     this.isBusinessCriticalEnabled$,
-    this.criticalityFieldsLastChangedEnabled$,
+    this.criticalityLastUpdatedByEnabled$,
     this.systemUsageCriticalityEnabled$,
     this.criticalityLevelDocumentationEnabled$,
     this.criticalityNoteEnabled$,
@@ -390,7 +387,6 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
 
   ngOnInit() {
     this.addDateValidators();
-    this.itSystemCriticalityForm.controls.criticalityFieldsLastChanged.disable();
 
     this.store.dispatch(RegularOptionTypeActions.getOptions('it-system-usage_system-usage-criticality-level'));
     this.store.dispatch(RegularOptionTypeActions.getOptions('it-system-usage_technical-system-type'));
@@ -503,9 +499,8 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
             isBusinessCritical: mapToYesNoDontKnowEnum(general.isBusinessCritical),
             systemUsageCriticalityLevel: general.systemUsageCriticalityLevel,
             criticalityNote: general.criticalityNote ?? '',
+            criticalityLastUpdatedBy: general.criticalityLastUpdatedBy?.name ?? '',
           });
-
-          this.setFormCriticalityFieldsLastChanged(general);
 
           this.webAccessibilityForm.patchValue({
             webAccessibilityCompliance: mapToYesNoPartiallyEnum(general.webAccessibilityCompliance ?? undefined),
@@ -611,13 +606,6 @@ export class ITSystemUsageDetailsFrontpageInformationComponent extends BaseCompo
     );
   }
 
-  private setFormCriticalityFieldsLastChanged(general: APIGeneralDataResponseDTO) {
-    if (general.criticalityFieldsLastChanged) {
-      this.itSystemCriticalityForm.controls.criticalityFieldsLastChanged.setValue(
-        new Date(general.criticalityFieldsLastChanged),
-      );
-    }
-  }
 
   public patchGeneral(general: APIGeneralDataUpdateRequestDTO, valueChange?: ValidatedValueChange<unknown>) {
     if (valueChange && !valueChange.valid) {
