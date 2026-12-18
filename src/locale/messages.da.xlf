@@ -8769,6 +8769,10 @@
         <source>Kunne ikke slette IT-systemet.</source>
         <target state="new">Kunne ikke slette IT-systemet.</target>
       </trans-unit>
+      <trans-unit id="5634287565295105273" datatype="html">
+        <source>Kan ikke slette IT Systemet på grund af konflikter.</source>
+        <target state="new">Kan ikke slette IT Systemet på grund af konflikter.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

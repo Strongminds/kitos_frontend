@@ -6698,6 +6698,9 @@
       <trans-unit id="8143700671972034097" datatype="html">
         <source>Kunne ikke slette IT-systemet.</source>
       </trans-unit>
+      <trans-unit id="5634287565295105273" datatype="html">
+        <source>Kan ikke slette IT Systemet på grund af konflikter.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
