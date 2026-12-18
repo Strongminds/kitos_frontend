@@ -5365,10 +5365,6 @@
         <source>Leverandørs underskrift</source>
         <target state="new">Leverandørs underskrift</target>
       </trans-unit>
-      <trans-unit id="5311870289458484364" datatype="html">
-        <source>Gyldig fra/til</source>
-        <target state="new">Gyldig fra/til</target>
-      </trans-unit>
       <trans-unit id="749658656182538362" datatype="html">
         <source>Lokal tilpasning af moduler blev opdateret.</source>
         <target state="new">Lokal tilpasning af moduler blev opdateret.</target>
@@ -7753,9 +7749,9 @@
         <source>Systemkritikalitet</source>
         <target state="new">Systemkritikalitet</target>
       </trans-unit>
-      <trans-unit id="2143535785980974186" datatype="html">
-        <source>Systemkritikalitet sidst opdateret</source>
-        <target state="new">Systemkritikalitet sidst opdateret</target>
+      <trans-unit id="4394738820432763319" datatype="html">
+        <source>Systemkritikalitet sidst opdateret af</source>
+        <target state="new">Systemkritikalitet sidst opdateret af</target>
       </trans-unit>
       <trans-unit id="2109877943674511866" datatype="html">
         <source> Organisationen er markeret som ISMS ansvarlig for følgende kommuner: </source>
