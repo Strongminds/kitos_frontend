@@ -51,19 +51,18 @@
       }
     }
     @if ((hasDeletePermission$ | async) === true) {
-      @if (systemDeletionConflicts$ | async; as systemDeletionConflicts) {
-        @let canDeleteWithConflicts = (canDeleteWithConflicts$ | async) === true;
-        <app-button
-          color="warn"
-          (buttonClick)="showRemoveDialog(canDeleteWithConflicts)"
-          [disabled]="!canDeleteWithConflicts && systemDeletionConflicts.length > 0"
-          i18n
-          data-cy="delete-it-system-button"
-          [tooltip]="canDeleteWithConflicts ? null : (conflictsText$ | async)"
-          >Slet IT System</app-button
-          >
-        }
-      }
+      @let hasConflicts = ((systemDeletionConflicts$ | async)?.length ?? 0) > 0;
+      @let canDeleteWithConflicts = (canDeleteWithConflicts$ | async) === true;
+      <app-button
+        color="warn"
+        (buttonClick)="showRemoveDialog(canDeleteWithConflicts)"
+        [disabled]="hasConflicts && !canDeleteWithConflicts"
+        i18n
+        data-cy="delete-it-system-button"
+        [tooltip]="canDeleteWithConflicts ? null : (conflictsText$ | async)"
+        >Slet IT System</app-button
+      >
+    }
     </app-details-header>
     <div class="content">
       <app-navigation-drawer [items]="navigationItems"> </app-navigation-drawer>

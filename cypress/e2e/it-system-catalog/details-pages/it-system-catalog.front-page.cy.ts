@@ -95,9 +95,9 @@ describe('it-system-catalog', () => {
     cy.getByDataCy('enable-it-system-button').should('exist');
   });
 
-  it('hides deletion when the system permissions deny it', () => {
+  it('hides deletion when conflicts exist and only deletion with conflicts is permitted', () => {
     cy.intercept('GET', '/api/v2/it-systems/*/permissions', {
-      body: { read: true, delete: false, deletionConflicts: [] },
+      body: { read: true, delete: false, canDeleteWithConflicts: true, deletionConflicts: ['HasChildSystems'] },
     });
     goToDetails();
     cy.getByDataCy('delete-it-system-button').should('not.exist');
