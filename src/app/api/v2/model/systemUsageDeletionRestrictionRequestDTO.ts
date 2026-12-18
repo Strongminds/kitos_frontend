@@ -12,6 +12,6 @@
 
 
 export interface APISystemUsageDeletionRestrictionRequestDTO { 
-    restrictSystemUsageDeletion: boolean;
+    restrictSystemUsageDeletion?: boolean;
 }
 

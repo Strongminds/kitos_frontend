@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, Inject, Input, OnInit } from '@angular/core';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialogRef } from '@angular/material/dialog';
 import { Actions, ofType } from '@ngrx/effects';
 import { combineLatest, map, Observable } from 'rxjs';
 import { BaseComponent } from 'src/app/shared/base/base.component';
@@ -56,9 +56,8 @@ export class GridUsagesConsequencesDialogComponent extends BaseComponent impleme
   public isCopyingToClipboard = false;
 
   constructor(
-    private readonly dialogRef: MatDialogRef<GridUsagesConsequencesDialogComponent>,
+    protected readonly dialogRef: MatDialogRef<GridUsagesConsequencesDialogComponent>,
     @Inject(GridUsagesDialogComponentStore) private readonly componentStore: GridUsagesDialogComponentStore,
-    private readonly dialog: MatDialog,
     private readonly notificationService: NotificationService,
     private readonly cdr: ChangeDetectorRef,
     private readonly clipboardService: ClipboardService,
@@ -76,12 +75,13 @@ export class GridUsagesConsequencesDialogComponent extends BaseComponent impleme
 
     this.subscriptions.add(
       this.actions$.pipe(ofType(ITSystemActions.executeUsageMigrationSuccess)).subscribe(() => {
-        this.dialog.closeAll();
+        this.dialogRef.close(true);
       }),
     );
 
     this.subscriptions.add(
       this.actions$.pipe(ofType(ITSystemActions.executeUsageMigrationError)).subscribe(() => {
+        this.dialogRef.disableClose = false;
         this.componentStore.finishLoading();
       }),
     );
@@ -92,6 +92,7 @@ export class GridUsagesConsequencesDialogComponent extends BaseComponent impleme
   }
 
   public onConfirm() {
+    this.dialogRef.disableClose = true;
     this.componentStore.executeMigration(this.targetItSystemUuid);
   }
 

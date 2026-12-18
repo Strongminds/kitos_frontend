@@ -54,6 +54,10 @@ export const selectITSystemHasDeletePermission = createSelector(
   selectITSystemState,
   (state) => state.permissions?.delete,
 );
+export const selectITSystemCanDeleteWithConflicts = createSelector(
+  selectITSystemState,
+  (state) => state.permissions?.canDeleteWithConflicts === true,
+);
 export const selectITSystemCanModifyVisibilityPermission = createSelector(
   selectITSystemState,
   (state) => state.permissions?.modifyVisibility,

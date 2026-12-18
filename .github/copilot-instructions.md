@@ -69,6 +69,8 @@ HTTP communication uses an XSRF interceptor (`HttpXSRF.interceptor.ts`). Authent
 
 ### Shared Components & Services
 
+Use the [KITOS component styling skill](skills/kitos-components/SKILL.md) when building or revising dialogs, tables, or controls.
+
 `src/app/shared/` contains 100+ reusable components, services, directives, and pipes. The central grid wrapper is `shared/components/grid/grid.component.ts` (Kendo Grid-backed). All overview/listing pages use this wrapper.
 
 ## Key Conventions

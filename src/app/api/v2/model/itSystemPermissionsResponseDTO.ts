@@ -26,6 +26,7 @@ export interface APIItSystemPermissionsResponseDTO {
      */
     delete?: boolean;
     deletionConflicts: Array<APISystemDeletionConflict> | null;
+    canDeleteWithConflicts?: boolean;
     modifyVisibility?: boolean;
 }
 

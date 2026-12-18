@@ -29,7 +29,8 @@
 
   tbody {
     tr {
-      td {
+      td,
+      th[scope="rowgroup"] {
         padding: theme.$padding-medium theme.$padding-medium;
         border-top: 1px solid theme.$color-neutral-20;
         text-align: left;
@@ -44,6 +45,10 @@
         }
       }
     }
+  }
+
+  > tbody:first-child > tr:first-child > th[scope="rowgroup"] {
+    border-top: 0;
   }
 
   &.table-with-dividers {

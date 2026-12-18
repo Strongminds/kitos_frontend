@@ -95,6 +95,150 @@ describe('it-system-catalog', () => {
     cy.getByDataCy('enable-it-system-button').should('exist');
   });
 
+  it('hides deletion when conflicts exist and only deletion with conflicts is permitted', () => {
+    cy.intercept('GET', '/api/v2/it-systems/*/permissions', {
+      body: { read: true, delete: false, canDeleteWithConflicts: true, deletionConflicts: ['HasChildSystems'] },
+    });
+    goToDetails();
+    cy.getByDataCy('delete-it-system-button').should('not.exist');
+  });
+
+  it('disables deletion with conflicts when only ordinary deletion is permitted', () => {
+    cy.intercept('GET', '/api/v2/it-systems/*/permissions', {
+      body: { read: true, delete: true, canDeleteWithConflicts: false, deletionConflicts: ['HasChildSystems'] },
+    });
+    goToDetails();
+    cy.getByDataCy('delete-it-system-button').find('button').should('be.disabled');
+  });
+
+  it('uses ordinary confirmation when the permissions response omits canDeleteWithConflicts', () => {
+    cy.intercept('GET', '/api/v2/it-systems/*/permissions', {
+      body: { read: true, delete: true, deletionConflicts: [] },
+    });
+    openDeleteSystemDialog();
+    cy.contains('Er du sikker på, at du vil slette systemet?').should('be.visible');
+    cy.get('app-delete-system-dialog').should('not.exist');
+  });
+
+  it('lists deletion conflicts, requires acknowledgement and refreshes after moving a usage', () => {
+    const organization = { uuid: '3dc52c64-3706-40f4-bf58-45035bb376da', name: 'Using organization' };
+    const child = { uuid: 'a89c83f5-85ca-41b1-9c95-d5c83ce640b1', name: 'Child system' };
+    const exhibitedInterface = { uuid: '2889e2cd-4a63-4a4b-ba06-4f5c0dee8bf8', name: 'Exhibited interface' };
+    const conflicts = {
+      usingOrganizations: [organization],
+      childSystems: [child],
+      exhibitedInterfaces: [exhibitedInterface],
+    };
+    cy.intercept('GET', '/api/v2/it-systems/*/permissions', {
+      body: { read: true, delete: true, canDeleteWithConflicts: true, deletionConflicts: ['HasChildSystems'] },
+    });
+    let usageMoved = false;
+    cy.intercept('GET', '/api/v2/internal/it-systems/*/conflicts', (request) => {
+      request.reply({
+        ...conflicts,
+        usingOrganizations: usageMoved ? [] : conflicts.usingOrganizations,
+      });
+    }).as('conflicts');
+    cy.intercept('/api/v2/internal/it-system-usages/migration/permissions', {
+      fixture: 'it-system-catalog/migration-permissions.json',
+    });
+    cy.intercept('/api/v2/internal/it-system-usages/migration/unused-it-systems?*', {
+      fixture: 'it-system-catalog/it-systems-v2.json',
+    });
+    cy.intercept('/api/v2/internal/it-system-usages/search*', {
+      fixture: 'it-system-usage/it-system-usages-v2.json',
+    });
+    cy.intercept('GET', '/api/v2/internal/it-system-usages/*/migration?*', {
+      fixture: 'it-system-catalog/migration.json',
+    });
+    cy.intercept('POST', '/api/v2/internal/it-system-usages/*/migration?*', (request) => {
+      usageMoved = true;
+      request.reply({ statusCode: 204 });
+    }).as('executeMigration');
+
+    openDeleteSystemDialog();
+    cy.wait('@conflicts').its('response.statusCode').should('eq', 200);
+    cy.get('app-delete-system-dialog table').should('be.visible');
+    const moveUsageButton = `button[aria-label="Flyt anvendelse for ${organization.name}"]`;
+    cy.get('app-delete-system-dialog').within(() => {
+      cy.get('table').within(() => {
+        cy.get('th[scope="rowgroup"]').should('have.length', 3);
+        cy.contains('td', organization.name).find(moveUsageButton).find('app-arrow-right-icon svg').should('be.visible');
+        cy.contains('td', child.name);
+        cy.contains('td', exhibitedInterface.name);
+      });
+      cy.contains('button', /^Slet$/).should('be.disabled');
+      cy.get('input[type="checkbox"]').check();
+      cy.contains('button', /^Slet$/).should('be.enabled');
+      cy.get(moveUsageButton).click();
+    });
+
+    const connectedDropdown = 'connected-dropdown-selector';
+    cy.getByDataCy(connectedDropdown).type('System 2');
+    cy.dropdownByCy(connectedDropdown, 'System 2', true);
+    cy.getByDataCy('confirm-button').click();
+    cy.getByDataCy('execute-migration-button').click();
+    cy.wait('@executeMigration');
+    cy.wait('@conflicts');
+
+    cy.get('app-delete-system-dialog').within(() => {
+      cy.contains('td', organization.name).should('not.exist');
+      cy.get(moveUsageButton).should('not.exist');
+      cy.contains('td', child.name);
+      cy.contains('td', exhibitedInterface.name);
+      cy.get('input[type="checkbox"]').should('not.be.checked');
+      cy.contains('button', /^Slet$/).should('be.disabled');
+    });
+  });
+
+  it('enables deletion without acknowledgement after a conflict-free response', () => {
+    cy.intercept('GET', '/api/v2/internal/it-systems/*/conflicts', {
+      body: { usingOrganizations: [], childSystems: [], exhibitedInterfaces: [] },
+    }).as('conflicts');
+    cy.intercept('DELETE', '/api/v2/internal/it-systems/*?enforceDeletion=false', {
+      statusCode: 204,
+    }).as('deleteSystem');
+
+    openDeleteSystemDialog();
+    cy.wait('@conflicts');
+    cy.get('app-delete-system-dialog').within(() => {
+      cy.get('input[type="checkbox"]').should('not.exist');
+      cy.get('table').should('not.exist');
+      cy.contains('button', /^Slet$/).should('be.enabled').click();
+    });
+    cy.wait('@deleteSystem');
+  });
+
+  it('reloads a failed preview on reopen and requires acknowledgement when deletion finds a new dependency', () => {
+    const previewUrl = '/api/v2/internal/it-systems/*/conflicts';
+    const emptyPreview = { usingOrganizations: [], childSystems: [], exhibitedInterfaces: [] };
+    cy.intercept('GET', previewUrl, { body: emptyPreview });
+    cy.intercept({ method: 'GET', url: previewUrl, times: 1 }, { statusCode: 503 });
+    cy.intercept('DELETE', '/api/v2/internal/it-systems/*?enforceDeletion=false', { statusCode: 409 });
+    cy.intercept('DELETE', '/api/v2/internal/it-systems/*?enforceDeletion=true', { statusCode: 204 }).as('deleteSystem');
+
+    openDeleteSystemDialog();
+    cy.get('app-delete-system-dialog').within(() => {
+      cy.contains('[role="alert"]', 'Kunne ikke hente konsekvenserne ved sletning.');
+      cy.contains('button', /^Slet$/).should('be.disabled');
+      cy.contains('button', 'Fortryd').click();
+    });
+    cy.get('app-delete-system-dialog').should('not.exist');
+    cy.getByDataCy('delete-it-system-button').find('button').click();
+    cy.get('app-delete-system-dialog').within(() => {
+      cy.contains('button', /^Slet$/).should('be.enabled');
+      cy.intercept('GET', previewUrl, {
+        body: { ...emptyPreview, childSystems: [{ uuid: 'a89c83f5-85ca-41b1-9c95-d5c83ce640b1', name: 'New child' }] },
+      });
+      cy.contains('button', /^Slet$/).click();
+      cy.contains('td', 'New child');
+      cy.contains('button', /^Slet$/).should('be.disabled');
+      cy.get('input[type="checkbox"]').check();
+      cy.contains('button', /^Slet$/).click();
+    });
+    cy.wait('@deleteSystem');
+  });
+
   it('Can see, but not edit, DBS name and DBS data processor name', () => {
     goToDetails();
     cy.getByDataCy('legal-name').find('input').should('be.disabled');
@@ -117,4 +261,9 @@ function submitInput() {
 function goToDetails() {
   cy.contains('System 1').click();
   cy.contains('System 1');
+}
+
+function openDeleteSystemDialog() {
+  goToDetails();
+  cy.getByDataCy('delete-it-system-button').find('button').click();
 }
