@@ -1,0 +1,37 @@
+name: Playwright tests
+
+env:
+  NODE_VERSION: "22.13.0"
+
+on:
+  pull_request:
+    types:
+      - ready_for_review # Trigger when a draft PR is converted to non-draft
+      - synchronize # Trigger on subsequent pushes to the PR
+  push:
+    branches:
+      - main # Runs on merges to the main branch
+  workflow_dispatch:
+
+jobs:
+  playwright:
+    if: github.event.pull_request == null || github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "yarn"
+
+      - run: yarn install --frozen-lockfile
+      - run: yarn playwright install --with-deps chromium --only-shell
+      - run: yarn e2e:ci
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/

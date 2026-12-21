@@ -16,7 +16,7 @@ In KITOS system usages, useful entry points are:
 - `src/app/shared/helpers/observable-helpers.ts` (`mapUIConfigStatusToRecommended`, `combineRecommendedBadgeState`)
 - `src/app/shared/helpers/registration-recommended-badges.helper.ts` (`recommendedField`, value predicates)
 - `src/app/modules/it-systems/it-system-usages/it-system-usage-details/it-system-usage-recommended-tabs.helper.ts`
-- `src/app/component-tests/modules/it-system-usage-recommended-tabs.cy.ts`
+- `e2e/administration.spec.ts`
 
 These paths are relative to the KITOS frontend repository. Inspect adjacent sections and shared control inputs to confirm current conventions before editing.
 

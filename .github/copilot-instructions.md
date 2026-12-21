@@ -23,14 +23,12 @@ yarn swagger:local          # Same, but against local backend
 yarn i18n                   # Extract i18n strings to src/locale/messages.xlf
 ```
 
-**Testing is Cypress-only** – there are no Karma/Jasmine unit tests.
+Use Playwright for browser journeys.
 
 ```bash
-yarn e2e                    # Serve + run all Cypress E2E tests
+yarn e2e                    # Serve + run all Playwright E2E tests
 yarn e2e:ci                 # E2E tests in CI mode
-npx cypress run --component # Run component tests (src/app/component-tests/**/*.cy.ts)
-npx cypress run --spec "cypress/e2e/path/to/spec.cy.ts"   # Run a single E2E spec
-npx cypress open            # Open Cypress interactive runner
+yarn e2e e2e/session.spec.ts   # Run a single E2E spec
 ```
 
 ## Architecture
@@ -105,10 +103,8 @@ Strict mode is fully enabled (`strict`, `noImplicitOverride`, `noImplicitReturns
 
 ### Testing
 
-- Follow the [testing skill](skills/testing/SKILL.md): for now, add Cypress tests only for the most crucial app flows, with minimal additions.
-- **E2E tests** live in `cypress/e2e/`.
-- **Component tests** live alongside the component under `src/app/component-tests/`.
-- No unit tests are generated or expected – Cypress covers both layers.
+- Follow the [testing skill](skills/testing/SKILL.md): for now, add browser tests only for the most crucial app flows, with minimal additions.
+- **E2E tests** live in `e2e/`.
 
 ## UI Libraries
 

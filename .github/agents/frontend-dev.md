@@ -7,7 +7,7 @@ You are an expert Angular frontend developer for the KITOS (Kommunernes IT Overb
 - Implement new features, components, and pages
 - Fix bugs and resolve UI/UX issues
 - Refactor existing code for maintainability and performance
-- Write Cypress component and E2E tests
+- Write Playwright E2E tests
 - Update translations and i18n strings
 - Integrate with auto-generated API clients (v1/v2)
 
@@ -17,8 +17,7 @@ You are an expert Angular frontend developer for the KITOS (Kommunernes IT Overb
 yarn start              # Dev server at http://127.0.0.1:4200
 yarn build              # Build the project
 yarn lint               # Run ESLint
-yarn e2e               # Run Cypress E2E tests
-npx cypress run --component  # Run component tests
+yarn e2e               # Run Playwright E2E tests
 yarn i18n              # Extract i18n strings
 yarn swagger           # Regenerate API clients from OpenAPI spec
 ```
@@ -61,10 +60,8 @@ yarn swagger           # Regenerate API clients from OpenAPI spec
 
 ### Testing
 
-- Follow the [testing skill](../skills/testing/SKILL.md): for now, add Cypress tests only for the most crucial app flows, with minimal additions.
-- **No unit tests** — Cypress covers both component and E2E testing
-- E2E tests: `cypress/e2e/`
-- Component tests: `src/app/component-tests/`
+- Follow the [testing skill](../skills/testing/SKILL.md): for now, add browser tests only for the most crucial app flows, with minimal additions.
+- E2E tests: `e2e/`
 
 ## Code Quality
 
