@@ -9,9 +9,9 @@
           [disabled]="(hasUsageCreatePermission$ | async) !== true || (isSystemAvailable$ | async) !== true"
           i18n
           data-cy="add-usage-it-system-button"
-          >
-        Tag system i anvendelse
-      </app-button>
+        >
+          Tag system i anvendelse
+        </app-button>
       }
       @if ((isSystemInUseInOrganization$ | async) === true) {
         <app-button
@@ -22,9 +22,9 @@
           i18n
           data-cy="remove-usage-it-system-button"
           matTooltip="Test tooltip tooltiptooltiptooltip"
-          >
-        Fjern anvendelse
-      </app-button>
+        >
+          Fjern anvendelse
+        </app-button>
       }
       @if ((isSystemAvailable$ | async) === false) {
         <app-button
@@ -33,9 +33,9 @@
           buttonStyle="secondary"
           i18n
           data-cy="enable-it-system-button"
-          >
-        Gør IT System 'Tilgængeligt'
-      </app-button>
+        >
+          Gør IT System 'Tilgængeligt'
+        </app-button>
       }
       @if ((isSystemAvailable$ | async) === true) {
         <app-button
@@ -45,30 +45,30 @@
           (buttonClick)="showDisableEnableDialog(true)"
           i18n
           data-cy="disable-it-system-button"
-          >
-        Gør IT System 'Ikke tilgængeligt'
-      </app-button>
+        >
+          Gør IT System 'Ikke tilgængeligt'
+        </app-button>
       }
     }
     @if ((hasDeletePermission$ | async) === true) {
-      @if (systemDeletionConflicts$ | async; as systemDeletionConflicts) {
-        <app-button
-          color="warn"
-          (buttonClick)="showRemoveDialog()"
-          [disabled]="systemDeletionConflicts.length > 0"
-          i18n
-          data-cy="delete-it-system-button"
-          [tooltip]="conflictsText$ | async"
-          >Slet IT System</app-button
-          >
-        }
-      }
-    </app-details-header>
-    <div class="content">
-      <app-navigation-drawer [items]="navigationItems"> </app-navigation-drawer>
-      <router-outlet></router-outlet>
-    </div>
-  }
-  @if (isLoading$ | async) {
-    <app-loading></app-loading>
-  }
+      @let hasConflicts = ((systemDeletionConflicts$ | async)?.length ?? 0) > 0;
+      @let canDeleteWithConflicts = (canDeleteWithConflicts$ | async) === true;
+      <app-button
+        color="warn"
+        (buttonClick)="showRemoveDialog(canDeleteWithConflicts, hasConflicts)"
+        [disabled]="hasConflicts && !canDeleteWithConflicts"
+        i18n
+        data-cy="delete-it-system-button"
+        [tooltip]="canDeleteWithConflicts ? null : (conflictsText$ | async)"
+        >Slet IT System</app-button
+      >
+    }
+  </app-details-header>
+  <div class="content">
+    <app-navigation-drawer [items]="navigationItems"> </app-navigation-drawer>
+    <router-outlet></router-outlet>
+  </div>
+}
+@if (isLoading$ | async) {
+  <app-loading></app-loading>
+}

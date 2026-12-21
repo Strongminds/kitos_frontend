@@ -2,7 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Store } from '@ngrx/store';
-import { combineLatest, map } from 'rxjs';
+import { distinctUntilChanged, map, of, switchMap } from 'rxjs';
 import { APIArchiveReferenceResponseDTO, APIShallowOrganizationResponseDTO } from 'src/app/api/v2';
 import { BaseComponent } from 'src/app/shared/base/base.component';
 import { CardHeaderComponent } from 'src/app/shared/components/card-header/card-header.component';
@@ -18,7 +18,7 @@ import { SimpleLink } from 'src/app/shared/models/SimpleLink.model';
 import { filterNullish } from 'src/app/shared/pipes/filter-nullish';
 import { selectItSystemUsageArchive } from 'src/app/store/it-system-usage-archive/selectors';
 import { ITSystemActions } from 'src/app/store/it-system/actions';
-import { selectItSystemName } from 'src/app/store/it-system/selectors';
+import { selectItSystem } from 'src/app/store/it-system/selectors';
 import { selectITSystemUsageEnableAndRecommendedUsageArchive } from 'src/app/store/organization/ui-module-customization/selectors';
 import { mapUIConfigStatusToEnabled } from 'src/app/shared/helpers/observable-helpers';
 
@@ -42,7 +42,6 @@ import { mapUIConfigStatusToEnabled } from 'src/app/shared/helpers/observable-he
 })
 export class ItSystemUsageArchiveDetailsFrontpageComponent extends BaseComponent implements OnInit {
   public readonly itSystemUsageArchive$ = this.store.select(selectItSystemUsageArchive).pipe(filterNullish());
-  public readonly currentItSystemName$ = this.store.select(selectItSystemName).pipe(filterNullish());
   public archiveReferenceItems: SimpleLink[] = [];
   public readonly usageArchiveEnabled$ = this.store.select(selectITSystemUsageEnableAndRecommendedUsageArchive).pipe(mapUIConfigStatusToEnabled());
 
@@ -73,32 +72,35 @@ export class ItSystemUsageArchiveDetailsFrontpageComponent extends BaseComponent
 
   ngOnInit(): void {
     this.subscriptions.add(
-      this.itSystemUsageArchive$
-        .pipe(
-          map((usageArchive) => {
-            this.store.dispatch(ITSystemActions.getITSystem(usageArchive.itSystemUuid));
-          }),
-        )
-        .subscribe(),
+      this.itSystemUsageArchive$.subscribe((usageArchive) => {
+        this.archiveForm.patchValue({
+          takenIntoUsageDate: usageArchive.takenIntoUsageDate ? new Date(usageArchive.takenIntoUsageDate) : undefined,
+          archivingDate: usageArchive.archivingDate ? new Date(usageArchive.archivingDate) : undefined,
+          referenceName: usageArchive.referenceName,
+          note: usageArchive.note,
+          legacyName: usageArchive.legacyName,
+          localName: usageArchive.localName,
+          localId: usageArchive.localId,
+          archivedByFullName: usageArchive.archivedByFullName,
+        });
+        this.setupArchiveReferenceItems(usageArchive.archiveReferences ?? []);
+      }),
     );
 
     this.subscriptions.add(
-      combineLatest([this.itSystemUsageArchive$, this.currentItSystemName$]).subscribe(
-        ([usageArchive, currentItSystemName]) => {
-          this.archiveForm.patchValue({
-            takenIntoUsageDate: usageArchive.takenIntoUsageDate ? new Date(usageArchive.takenIntoUsageDate) : undefined,
-            archivingDate: usageArchive.archivingDate ? new Date(usageArchive.archivingDate) : undefined,
-            referenceName: usageArchive.referenceName,
-            note: usageArchive.note,
-            legacyName: usageArchive.legacyName,
-            localName: usageArchive.localName,
-            localId: usageArchive.localId,
-            currentSystemName: currentItSystemName,
-            archivedByFullName: usageArchive.archivedByFullName,
-          });
-          this.setupArchiveReferenceItems(usageArchive.archiveReferences ?? []);
-        },
-      ),
+      this.itSystemUsageArchive$
+        .pipe(
+          map((archive) => archive.itSystemUuid),
+          distinctUntilChanged(),
+          switchMap((uuid) => {
+            if (!uuid) return of(undefined);
+            this.store.dispatch(ITSystemActions.getITSystem(uuid));
+            return this.store.select(selectItSystem).pipe(
+              map((system) => system?.uuid === uuid ? system.name : undefined),
+            );
+          }),
+        )
+        .subscribe((name) => this.archiveForm.controls.currentSystemName.setValue(name)),
     );
   }
 

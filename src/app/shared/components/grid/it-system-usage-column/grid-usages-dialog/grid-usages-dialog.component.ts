@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
 import { selectUserIsGlobalAdmin } from 'src/app/store/user-store/selectors';
 import { BaseComponent } from '../../../../base/base.component';
@@ -41,6 +41,7 @@ export class GridUsagesDialogComponent extends BaseComponent implements OnInit {
 
   constructor(
     private readonly dialog: MatDialog,
+    private readonly dialogRef: MatDialogRef<GridUsagesDialogComponent>,
     private readonly store: Store,
     private readonly componentStore: GridUsagesDialogComponentStore
   ) {
@@ -63,5 +64,8 @@ export class GridUsagesDialogComponent extends BaseComponent implements OnInit {
     const componentInstance = dialogRef.componentInstance;
     componentInstance.usingOrganization = $event;
     componentInstance.rowEntityIdentifier = this.rowEntityIdentifier;
+    dialogRef.afterClosed().subscribe((migrated) => {
+      if (migrated) this.dialogRef.close();
+    });
   }
 }

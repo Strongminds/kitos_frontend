@@ -4,7 +4,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { concatLatestFrom } from '@ngrx/operators';
 import { Store } from '@ngrx/store';
 import { compact } from 'lodash';
-import { catchError, map, mergeMap, of, switchMap } from 'rxjs';
+import { catchError, map, mergeMap, of, switchMap, tap } from 'rxjs';
 import { APIItSystemResponseDTO, ItSystemUsageMigrationV2Service, ItSystemV2Service } from 'src/app/api/v2';
 import { CATALOG_COLUMNS_ID } from 'src/app/shared/constants/persistent-state-constants';
 import {
@@ -123,6 +123,15 @@ export class ITSystemEffects {
       map(({ gridState }) => ITSystemActions.getITSystems(gridState, true)),
     );
   });
+
+  invalidateCatalogAfterRemovalOrMigration$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(ITSystemActions.deleteITSystemSuccess, ITSystemActions.executeUsageMigrationSuccess),
+        tap(() => this.gridDataCacheService.reset()),
+      ),
+    { dispatch: false },
+  );
 
   deleteItSystem$ = createEffect(() => {
     return this.actions$.pipe(
