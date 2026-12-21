@@ -36,7 +36,7 @@ spec:
             configMapKeyRef:
               key: KitosApiBaseUrlInternal
               name: user-variables
-        image: ghcr.io/strongminds/kitos_frontend-kitos-frontend@sha256:f7d405429ffcd960716db35969234a2bbf5a6aae93e2b5ca60dbc3c03563bfeb
+        image: ghcr.io/strongminds/kitos_frontend-kitos-frontend@sha256:80ac86594144639a2893f2dbf28a1edca8a07065100419f272bef1123a83ff9c
         name: kitos-frontend
         ports:
         - containerPort: 80
