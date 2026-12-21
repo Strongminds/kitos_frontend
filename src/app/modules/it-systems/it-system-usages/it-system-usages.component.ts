@@ -825,7 +825,8 @@ export class ITSystemUsagesComponent extends BaseOverviewComponent implements On
       section: USAGE_SECTION_NAME,
       hidden: true,
       width: 350,
-      persistId: 'criticalityLastUpdatedBy',
+      // Reuse the column ID stored in existing grid layouts.
+      persistId: 'criticalityFieldsLastChanged',
     },
     {
       field: GridFields.IsDataProcessingAgreementRequired,
