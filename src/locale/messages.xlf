@@ -6668,6 +6668,39 @@
       <trans-unit id="7975288086110000439" datatype="html">
         <source>Kunne ikke gemme indstillingen for sletning af systemanvendelser</source>
       </trans-unit>
+      <trans-unit id="1243774266085108254" datatype="html">
+        <source>Anvendelser, der bliver slettet</source>
+      </trans-unit>
+      <trans-unit id="7237851405523458598" datatype="html">
+        <source>Flyt anvendelse</source>
+      </trans-unit>
+      <trans-unit id="5073517225682454353" datatype="html">
+        <source> Snitflader, der ikke længere udstilles af systemet </source>
+      </trans-unit>
+      <trans-unit id="5067676573711058437" datatype="html">
+        <source> Når en anvendelse slettes, fjernes også dens tilknytninger til blandt andet kontrakter, databehandlerregistreringer og systemrelationer. </source>
+      </trans-unit>
+      <trans-unit id="6682101042660587212" datatype="html">
+        <source>Vil du slette <x id="INTERPOLATION" equiv-text="{{ systemName }}"/>?</source>
+      </trans-unit>
+      <trans-unit id="6831830287758464920" datatype="html">
+        <source>Slet IT system</source>
+      </trans-unit>
+      <trans-unit id="3632697972156143979" datatype="html">
+        <source> Systemer, der mister deres overordnede system </source>
+      </trans-unit>
+      <trans-unit id="8606373614603674173" datatype="html">
+        <source>Flyt anvendelse for <x id="INTERPOLATION" equiv-text="{{ organization.name }}"/></source>
+      </trans-unit>
+      <trans-unit id="5391839213647998539" datatype="html">
+        <source>Kunne ikke hente konsekvenserne ved sletning.</source>
+      </trans-unit>
+      <trans-unit id="8143700671972034097" datatype="html">
+        <source>Kunne ikke slette IT-systemet.</source>
+      </trans-unit>
+      <trans-unit id="5634287565295105273" datatype="html">
+        <source>Kan ikke slette IT Systemet på grund af konflikter.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

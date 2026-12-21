@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { IdentityNamePair } from '../../../../models/identity-name-pair.model';
 import { GridUsagesConsequencesDialogComponent } from '../grid-usages-consequences-dialog/grid-usages-consequences-dialog.component';
 import { GridUsagesDialogComponentStore } from '../grid-usages-dialog/grid-usages-dialog.component-store';
@@ -22,6 +22,7 @@ export class GridUsagesDropdownDialogComponent {
   constructor(
     private readonly componentStore: GridUsagesDialogComponentStore,
     private readonly dialog: MatDialog,
+    private readonly dialogRef: MatDialogRef<GridUsagesDropdownDialogComponent>,
   ) {}
 
   public onFilterChange(nameContent: string) {
@@ -39,5 +40,8 @@ export class GridUsagesDropdownDialogComponent {
     componentInstance.usingOrganizationUuid = this.usingOrganization.uuid;
     componentInstance.targetItSystemUuid = targetItSystem.uuid;
     componentInstance.sourceItSystemUuid = this.rowEntityIdentifier;
+    dialogRef.afterClosed().subscribe((migrated) => {
+      if (migrated) this.dialogRef.close(true);
+    });
   }
 }

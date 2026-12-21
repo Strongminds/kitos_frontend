@@ -31,9 +31,9 @@ export interface APIItSystemUsageArchiveResponseDTO {
      */
     note: string | null;
     /**
-     * Unique identifier of the IT system from the snapshot
+     * Unique identifier of the IT system, or null if the system has been deleted
      */
-    itSystemUuid: string;
+    itSystemUuid?: string | null;
     /**
      * System name from the snapshot at archive time
      */
