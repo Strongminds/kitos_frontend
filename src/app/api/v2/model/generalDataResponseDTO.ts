@@ -60,6 +60,7 @@ export interface APIGeneralDataResponseDTO {
      * The latest time where fields related to system criticality were changed.
      */
     criticalityFieldsLastChanged?: string | null;
+    criticalityLastUpdatedBy?: APIIdentityNamePairResponseDTO;
     systemUsageCriticalityLevel?: APIIdentityNamePairResponseDTO;
     criticalityLevelDocumentation?: APISimpleLinkDTO;
     /**
