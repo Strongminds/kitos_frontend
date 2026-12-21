@@ -10,7 +10,7 @@ Run the browser tests requested by the developer and report the command, pass/fa
 
 ## Choose the test run
 
-For end-to-end journeys use Playwright via `yarn e2e:ci` or `yarn e2e e2e/session.spec.ts`. Both commands start Angular automatically.
+For end-to-end journeys use Playwright via `yarn e2e:ci` or `yarn e2e e2e/authentication.spec.ts`. Both commands start Angular automatically.
 
 ## Diagnose failures
 

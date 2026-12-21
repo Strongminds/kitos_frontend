@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
-import { expect, fixture, test } from './fixtures';
-import { usageRoutes } from './usage-routes';
+import { expect, fixture, test } from './support/fixtures';
+import { usageRoutes } from './support/usage-routes';
 
 const overview = '/it-systems/it-system-usages';
 
@@ -169,4 +169,29 @@ test('send an immediate notification and find it in the usage history', async ({
     subject: 'testSubject', body: expect.stringContaining('testBody'), receivers: { emailRecipients: [{ email: 'test@test.dk' }] },
   });
   await expect(page.locator('tr').filter({ hasText: 'testSubject' })).toBeVisible();
+});
+
+test('create a contract linked to the selected system usage', async ({ page, open }) => {
+  const contracts = { json: [] };
+  const created = fixture('it-contracts/it-contracts-with-newly-associated-contract');
+  await open('/it-systems/it-system-usages', {
+    ...usageRoutes,
+    'GET /api/v2/it-contracts': contracts,
+    'POST /api/v2/it-contracts': () => {
+      contracts.json = created;
+      return { json: created[0] };
+    },
+  });
+  await page.getByText('System 3', { exact: true }).click();
+  await page.locator('app-navigation-drawer').getByText('Kontrakter').click();
+  await page.getByTestId('open-create-and-associate-contract-dialog-button').click();
+  await page.getByTestId('contract-name-input').locator('input').fill('New contract');
+  const save = page.waitForRequest(request => request.method() === 'POST' && request.url().endsWith('/it-contracts'));
+  await page.getByTestId('create-and-associate-contract-button').click();
+  const request = await save;
+  expect(request.postDataJSON()).toMatchObject({
+    name: 'New contract',
+    systemUsageUuids: [fixture('it-system-usage/it-system-usage').uuid],
+  });
+  await expect(page.getByText('New contract', { exact: true })).toBeVisible();
 });

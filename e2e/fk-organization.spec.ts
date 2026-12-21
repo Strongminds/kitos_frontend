@@ -1,4 +1,4 @@
-import { expect, fixture, test } from './fixtures';
+import { expect, fixture, test } from './support/fixtures';
 
 const sync = '/api/v2/internal/organizations/*/sts-organization-synchronization';
 const users = '/api/v2/internal/organization/*/users';

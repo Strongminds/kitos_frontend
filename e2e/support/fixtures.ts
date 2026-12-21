@@ -5,7 +5,7 @@ import { join } from 'node:path';
 export { expect };
 
 export function fixture(name: string) {
-  return JSON.parse(readFileSync(join(__dirname, 'fixtures', name + '.json'), 'utf8'));
+  return JSON.parse(readFileSync(join(__dirname, '..', 'fixtures', name + '.json'), 'utf8'));
 }
 
 type Reply = { status?: number; json?: unknown };

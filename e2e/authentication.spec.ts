@@ -1,5 +1,5 @@
-import { usageRoutes } from './usage-routes';
-import { expect, fixture, test } from './fixtures';
+import { expect, fixture, test } from './support/fixtures';
+import { usageRoutes } from './support/usage-routes';
 
 const anonymous = { status: 401, json: fixture('shared/authorize-401') };
 

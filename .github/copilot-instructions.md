@@ -28,7 +28,7 @@ Use Playwright for browser journeys.
 ```bash
 yarn e2e                    # Serve + run all Playwright E2E tests
 yarn e2e:ci                 # E2E tests in CI mode
-yarn e2e e2e/session.spec.ts   # Run a single E2E spec
+yarn e2e e2e/authentication.spec.ts   # Run a single E2E spec
 ```
 
 ## Architecture

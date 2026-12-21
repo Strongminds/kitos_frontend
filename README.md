@@ -93,17 +93,22 @@ Current implementation is only localized to danish (da) which is just the fallba
 
 ## Tests
 
-Run `yarn playwright install chromium --only-shell` after installing dependencies. Use `yarn e2e` to run the full suite or `yarn e2e e2e/session.spec.ts` to run one file. Playwright starts the Angular CI server on localhost port 4210. Failed runs retain traces in `test-results/`.
+Run `yarn playwright install chromium --only-shell` after installing dependencies. Use `yarn e2e` to run the full suite or `yarn e2e e2e/authentication.spec.ts` to run one file. Playwright starts the Angular CI server on localhost port 4210. Failed runs retain traces in `test-results/`.
 
 | Playwright spec | Main journeys |
 | --- | --- |
-| `e2e/session.spec.ts` | Sign in, switch organizations from a details page, sign out, complete password recovery and reject expired links |
-| `e2e/records.spec.ts` | Catalog usage and migration, deletion conflicts, interface ownership, linked contracts, invoice and supplier persistence |
-| `e2e/system-usage.spec.ts` | Read restrictions, concurrent autosaves, GDPR classifications, system relations and notifications |
-| `e2e/administration.spec.ts` | User creation, role restrictions, unit transfers, organization deletion, module visibility and recovery from failed settings changes |
+| `e2e/authentication.spec.ts` | Sign in, switch organizations from a details page, sign out, complete password recovery and reject expired links |
+| `e2e/it-system-usage.spec.ts` | Read restrictions, concurrent autosaves, GDPR classifications, relations, notifications and linked contract creation |
+| `e2e/it-system-catalog.spec.ts` | Usage removal, migration and deletion conflicts |
+| `e2e/it-interfaces.spec.ts` | Change the system exposing an interface |
+| `e2e/it-contracts.spec.ts` | Contract services, invoice dates and supplier persistence |
+| `e2e/data-processing.spec.ts` | Select a registration's main contract |
+| `e2e/organization.spec.ts` | User creation, role restrictions and registration transfers |
+| `e2e/local-admin.spec.ts` | Rename the organization, hide modules and retry failed recommendation changes |
+| `e2e/global-admin.spec.ts` | Grant global administrator access and confirm organization deletion |
 | `e2e/fk-organization.spec.ts` | Synchronization depth, role transfers and partially successful access removal |
 
-Use `open` from `e2e/fixtures.ts` to register API responses before navigation. Mock responses live in `e2e/fixtures/`. Unexpected API and OData requests fail the test. Route matching uses the HTTP method and path. Assert important query parameters and payloads explicitly. For reload checks, update the mock data on save and verify the resulting UI after navigation. Exercise shared inputs once in a representative journey.
+Use `open` from `e2e/support/fixtures.ts` to register API responses before navigation. Mock responses live in `e2e/fixtures/`. Unexpected API and OData requests fail the test. Route matching uses the HTTP method and path. Assert important query parameters and payloads explicitly. For reload checks, update the mock data on save and verify the resulting UI after navigation. Exercise shared inputs once in a representative journey.
 
 ## Editor
 
