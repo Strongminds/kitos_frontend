@@ -75,8 +75,9 @@ export const ItSystemUsageUiBluePrint = {
         isBusinessCritical: {
           text: $localize`Forretningskritisk IT-system`,
         },
+        // Reuse the key stored in existing organization customizations.
         criticalityFieldsLastChanged: {
-          text: $localize`Systemkritikalitet sidst opdateret`,
+          text: $localize`Systemkritikalitet sidst opdateret af`,
           disableByDefault: true,
           cannotBeRecommended: true,
         },
