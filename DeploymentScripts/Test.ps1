@@ -5,8 +5,8 @@ $ErrorActionPreference = 'Stop'
 Write-Host "Installing packages"
 yarn
 
-yarn cypress install
-if ( -not $? ) { throw "Failed installing cypress" }
+yarn playwright install chromium --only-shell
+if ( -not $? ) { throw "Failed installing Playwright Chromium" }
 
 yarn lint
 if ( -not $? ) { throw "Failed linting" }

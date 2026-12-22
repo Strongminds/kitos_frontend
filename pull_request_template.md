@@ -14,7 +14,7 @@ _Describe what was changed in this branch, and WHY it was changed._
       _Make sure you are testing your changes and how they co-exist with the latest version of master_
 - [ ] **Test the pull request**
       _Test all of the changes made_
-- [ ] **Verify that Cypress tests are all green**
+- [ ] **Verify that Playwright tests are all green**
       _This is part of the PR checks, so look at the PR page itself_
 - [ ] **Self-review**
       _Before requesting a review do a yet another self-review_

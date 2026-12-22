@@ -83,6 +83,6 @@ A documentation name and URL normally form one `title-link` column. Add a separa
 
 ## Validate the actual behavior
 
-Use existing focused tests and checks appropriate to the change. For nontrivial mapping or query changes, verify representative populated and missing values, generated filter requests, filter clearing, and saved-filter restoration. Test enum wire values, UUID literals, collection expressions, and date boundaries where affected. Confirm sorting, link destinations, and meaningful exported values.
+Follow the [testing skill](../testing/SKILL.md). Never repeat shared grid behavior for each column. Use the checks below for focused verification and automate only distinct business risks. For nontrivial mapping or query changes, verify representative populated and missing values, generated filter requests, filter clearing, and saved-filter restoration. Test enum wire values, UUID literals, collection expressions, and date boundaries where affected. Confirm sorting, link destinations, and meaningful exported values.
 
 Verify that disabling customization excludes affected columns from the grid, chooser, and export even when saved preferences selected them. Re-enabling should follow the established preferences. Run appropriate TypeScript/lint checks, and report any browser, backend, or export behavior that could not be exercised. Do not add tests that merely restate static column configuration.

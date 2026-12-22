@@ -19,7 +19,7 @@ Make sure you have installed [Node.js](https://nodejs.org/en/) (preferable using
 
 `yarn build` to build the project. The built web app will be placed in the `dist/` directory. `yarn build` defaults to build for development. `yarn build --configuration dev` builds for the dev environment. `yarn build --configuration production` builds for the production environment.
 
-`yarn e2e` to serve the Angular app and afterwards start Cypress E2E testing.
+`yarn e2e` to run Playwright against the Angular CI build.
 
 `yarn lint` to run the project linter - eslint.
 
@@ -42,7 +42,7 @@ The list below mentions some of the larger dependencies of the project.
 - [RxJS](https://rxjs-dev.firebaseapp.com/) for reactive programming.
 - [Angular Material](https://material.angular.io/) for Material UI components.
 - [openapi-generator](https://openapi-generator.tech/) to generate API abstraction.
-- [Cypress](https://www.cypress.io/) for e2e tests.
+- Playwright for browser journeys.
 - [Typescript](https://www.typescriptlang.org) for type-safe javascript programming.
 - [yarn](https://yarnpkg.com/lang/en/) for dependency management and execution.
 - [Kendo Grid](https://www.telerik.com/kendo-angular-ui/components/grid) for the overview pages.
@@ -93,30 +93,22 @@ Current implementation is only localized to danish (da) which is just the fallba
 
 ## Tests
 
-[Cypress](https://www.cypress.io/) runs end-to-end and Angular component tests. E2E specs primarily use intercepted API responses and fixtures; `cy.requireIntercept()` makes unexpected API and OData requests fail in guarded specs. The app front page also checks navigation to an external marketing page. E2E and component tests run in separate CI jobs.
+Run `yarn playwright install chromium --only-shell` after installing dependencies. Use `yarn e2e` to run the full suite or `yarn e2e e2e/authentication.spec.ts` to run one file. Playwright starts the Angular CI server on localhost port 4210. Failed runs retain traces in `test-results/`.
 
-### E2E inventory and future Playwright migration
-
-The 55 E2E spec files cover these areas; 54 currently contain active tests. The IT-contract overview spec is retained but its former flaky tests are commented out, so it does not currently verify overview behavior.
-
-| Specs | Coverage |
+| Playwright spec | Main journeys |
 | --- | --- |
-| `cypress/e2e/app/` (7) | Login, navigation, front page, notifications, public messages, reset password, and grid-column preferences |
-| `cypress/e2e/it-system-usage/` (16) | Overview and detail journeys for general information, GDPR, archiving, contracts, data-processing registrations, external references, hierarchy, interfaces, KLE, notifications, organization, roles, and system relations |
-| `cypress/e2e/it-contracts/` (7) | Detail journeys for deadlines, data-processing registrations, economy, hierarchy, systems, and front page; the overview spec currently has no active tests |
-| `cypress/e2e/data-processings/` (5) | Overview and detail journeys for contracts, systems, oversight, and front page |
-| `cypress/e2e/it-system-catalog/` (4) | Catalog overview, front page, interfaces, and KLE |
-| `cypress/e2e/it-interfaces/` (2) | Interface overview and detail page |
-| `cypress/e2e/organization/` (3) | Organization users, structure, and master data |
-| `cypress/e2e/local-admin/` (4) | Local-admin information, IT-system options, data-processing configuration, and FK organization import |
-| `cypress/e2e/global-admin/` (6) | Global/local administrators, organizations, IT systems, help texts, and other admin flows |
-| `cypress/e2e/shared/` (1) | Recommendation-badge observable behavior; this directly tests helper logic rather than a browser journey |
+| `e2e/authentication.spec.ts` | Sign in, switch organizations from a details page, sign out, complete password recovery and reject expired links |
+| `e2e/it-system-usage.spec.ts` | Read restrictions, concurrent autosaves, GDPR classifications, relations, notifications and linked contract creation |
+| `e2e/it-system-catalog.spec.ts` | Usage removal, migration and deletion conflicts |
+| `e2e/it-interfaces.spec.ts` | Change the system exposing an interface |
+| `e2e/it-contracts.spec.ts` | Contract services, invoice dates and supplier persistence |
+| `e2e/data-processing.spec.ts` | Select a registration's main contract |
+| `e2e/organization.spec.ts` | User creation, role restrictions and registration transfers |
+| `e2e/local-admin.spec.ts` | Rename the organization, hide modules and retry failed recommendation changes |
+| `e2e/global-admin.spec.ts` | Grant global administrator access and confirm organization deletion |
+| `e2e/fk-organization.spec.ts` | Synchronization depth, role transfers and partially successful access removal |
 
-For an incremental Playwright migration, start with browser journeys grouped by these feature areas and keep their fixture data and mutation/request assertions. Keep the recommendation-badge helper test separate from browser journeys, or move it to a non-browser runner if one is adopted. Before migration, review the three specs not currently using `cy.requireIntercept()` (`app/grid-columns.cy.ts`, `organization/organization-master-data.cy.ts`, and `shared/recommended-badge-state.cy.ts`) to confirm their network boundary. Cypress remains the E2E and component-test runner until a separate migration adds Playwright.
-
-Recent suite maintenance combined the IT-system-usage details refresh check with its existing details journey, preserving the reload assertions while avoiding repeat setup. Permission-denied, forbidden, and missing-resource paths remain separate journeys; the 403 and 404 responses are asserted explicitly, and the permission-denied path verifies its message and redirect.
-
-Code is instrumented using [Istanbul](https://github.com/istanbuljs/istanbuljs) during CI tests and coverage is continuously reported to the build server.
+Use `open` from `e2e/support/fixtures.ts` to register API responses before navigation. Mock responses live in `e2e/fixtures/`. Unexpected API and OData requests fail the test. Route matching uses the HTTP method and path. Assert important query parameters and payloads explicitly. For reload checks, update the mock data on save and verify the resulting UI after navigation. Exercise shared inputs once in a representative journey.
 
 ## Editor
 

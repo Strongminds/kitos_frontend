@@ -21,8 +21,17 @@ env:
   RELEASE_DIRECTORY: ".easyhosting/releases/kitos-ci/kitos-frontend"
 
 jobs:
-  build:
+  test:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    permissions:
+      contents: read
+    uses: ./.github/workflows/playwright.yaml
+    with:
+      revision: ${{ github.event_name == 'pull_request' && github.event.pull_request.merge_commit_sha || 'main' }}
+
+  build:
+    needs: test
+    if: needs.test.outputs.tested-sha != ''
     name: Build
     runs-on: ubuntu-latest
     permissions:
@@ -39,7 +48,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: "${{ github.event_name == 'pull_request' && github.event.pull_request.merge_commit_sha || 'main' }}"
+          ref: ${{ needs.test.outputs.tested-sha }}
 
       - name: Resolve source revision
         id: source

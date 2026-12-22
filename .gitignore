@@ -39,13 +39,12 @@ testem.log
 /typings
 /deployment_packages
 
-# Cypress
-/cypress/screenshots
-/cypress/videos
-/cypress/downloads
-
 # System files
 .DS_Store
 Thumbs.db
 
 telerik-license.txt
+
+# Playwright
+/test-results/
+/playwright-report/

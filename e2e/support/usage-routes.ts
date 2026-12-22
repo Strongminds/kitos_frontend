@@ -1,0 +1,15 @@
+export const usageRoutes = {
+  'GET /odata/ItSystemUsageOverviewReadModels': 'it-system-usage/it-system-usages',
+  'GET /api/v1/itsystem-usage/options/overview/organizationUuid': 'it-system-usage/options',
+  'GET /api/v2/business-types': 'shared/business-types',
+  'GET /api/v2/it-system-usages/permissions': 'shared/create-permissions',
+  'GET /api/v2/it-system-usages/*': 'it-system-usage/it-system-usage',
+  'GET /api/v2/it-system-usages/*/permissions': 'shared/permissions',
+  'GET /api/v2/it-systems/*': 'it-system',
+  'GET /api/v2/it-system-usage-data-classification-types': 'it-system-usage/classification-types',
+  'GET /api/v2/it-system-usage-criticality-level-types': 'it-system-usage/criticality-level-types',
+  'GET /api/v2/it-system-usage-technical-system-types': 'it-system-usage/technical-system-types',
+  'GET /api/v2/it-contract-contract-types': 'shared/contract-types',
+  'GET /api/v2/it-contracts/permissions': 'shared/create-permissions',
+  'GET /api/v2/it-contracts': { json: [] },
+};

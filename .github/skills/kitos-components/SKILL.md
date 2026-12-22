@@ -17,4 +17,4 @@ Compare against the [registered usages dialog](../../../src/app/shared/component
 
 ## Verify the rendered result
 
-Compare the dialog visually with its reference using representative rows. Check heading size, dividers, action alignment, wrapping of long names, and footer visibility when the content scrolls. Run the Angular template check and the focused Cypress spec for affected behavior. If an icon wrapper uses `display: contents`, assert visibility on the rendered SVG and interact with the button by its accessible name.
+Compare the dialog visually with its reference using representative rows. Check heading size, dividers, action alignment, wrapping of long names, and footer visibility when the content scrolls. Run the Angular template check and the relevant existing Playwright journey. Follow the [testing skill](../testing/SKILL.md) and never duplicate a shared control test for each screen that uses it. If an icon wrapper uses `display: contents`, assert visibility on the rendered SVG and interact with the button by its accessible name.

@@ -8,7 +8,11 @@ allowed-tools: shell
 
 Run all automated checks from the KITOS PR checklist and report results clearly.
 
-When deciding whether to add Cypress coverage, follow the [testing skill](../testing/SKILL.md). PR readiness does not require new tests for every changed feature; reserve additions for the most crucial app flows.
+When deciding whether to add browser coverage, follow the [testing skill](../testing/SKILL.md). PR readiness does not require new tests for every changed feature; reserve additions for the most crucial app flows.
+
+## Required checks after workflow changes
+
+When renaming or retiring a CI job, compare the actual PR check names with the required checks on the target branch. A check marked “Expected — Waiting for status to be reported” can be a stale branch protection or ruleset requirement even when Playwright passes. Removing workflow YAML does not remove that requirement. Identify obsolete names and the successful replacement check. Report any settings you cannot inspect and only change merge requirements with explicit authorization.
 
 ## Steps to Execute
 
@@ -86,7 +90,7 @@ After running all steps, produce a summary in this format:
 ### Manual checks (cannot be automated)
 - [ ] UI validated against Figma designs
 - [ ] Tested the PR locally (yarn start or yarn start:local)
-- [ ] Cypress tests pass (yarn e2e:ci) — run if you changed routing, grids, or overview pages
+- [ ] Playwright tests pass (yarn e2e:ci) — run if you changed routing, grids, or overview pages
 - [ ] Rebased/merged latest master
 - [ ] Self-review completed
 - [ ] PR description added

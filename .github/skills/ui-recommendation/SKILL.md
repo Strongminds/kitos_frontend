@@ -16,7 +16,7 @@ In KITOS system usages, useful entry points are:
 - `src/app/shared/helpers/observable-helpers.ts` (`mapUIConfigStatusToRecommended`, `combineRecommendedBadgeState`)
 - `src/app/shared/helpers/registration-recommended-badges.helper.ts` (`recommendedField`, value predicates)
 - `src/app/modules/it-systems/it-system-usages/it-system-usage-details/it-system-usage-recommended-tabs.helper.ts`
-- `src/app/component-tests/modules/it-system-usage-recommended-tabs.cy.ts`
+- `e2e/local-admin.spec.ts`
 
 These paths are relative to the KITOS frontend repository. Inspect adjacent sections and shared control inputs to confirm current conventions before editing.
 
@@ -44,4 +44,4 @@ Verify that disabling the setting removes the affected columns from the overview
 
 For a changed aggregate, exercise no controlling choice, an inapplicable choice, every applicable choice with missing details, complete details, and clearing each dependent value. Check disabled and non-recommended configuration. Verify the observable updates after store changes; compilation alone cannot catch a missing navigation rule.
 
-Use the existing recommendation component tests where available. Run the focused spec and appropriate compiler checks, and report any validation that could not run. Inspect field, accordion, and navigation calculations together before declaring propagation complete.
+Use these combinations for focused manual verification. Follow the [testing skill](../testing/SKILL.md) for automation. Extend the existing journey in `e2e/local-admin.spec.ts` when needed to verify how a saved setting affects the registration page. Never repeat badge or checkbox tests per field. Run the relevant journey and compiler checks and report anything unverified. Inspect field, accordion, and navigation calculations together before declaring propagation complete.
