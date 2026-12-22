@@ -4,8 +4,19 @@ env:
   NODE_VERSION: "22.13.0"
 
 on:
+  workflow_call:
+    inputs:
+      revision:
+        required: true
+        type: string
+    outputs:
+      tested-sha:
+        description: Commit checked out for the Playwright run
+        value: ${{ jobs.playwright.outputs.tested-sha }}
   pull_request:
     types:
+      - opened
+      - reopened
       - ready_for_review # Trigger when a draft PR is converted to non-draft
       - synchronize # Trigger on subsequent pushes to the PR
   push:
@@ -15,11 +26,19 @@ on:
 
 jobs:
   playwright:
-    if: github.event.pull_request == null || github.event.pull_request.draft == false
+    if: github.event.pull_request.draft != true
+    permissions:
+      contents: read
+    outputs:
+      tested-sha: ${{ steps.checkout.outputs.commit }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
