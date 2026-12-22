@@ -296,10 +296,8 @@ export const selectITSystemUsageEnableIsBusinessCritical =
   createItSystemUsageFrontPageFieldSelector('isBusinessCritical');
 export const selectITSystemUsageEnableAndRecommendedIsBusinessCritical =
   createItSystemUsageFrontPageFieldEnableAndRecommendedSelector('isBusinessCritical');
-export const selectITSystemUsageEnableCriticalityFieldsLastChanged =
+export const selectITSystemUsageEnableCriticalityLastUpdatedBy =
   createItSystemUsageFrontPageFieldSelector('criticalityFieldsLastChanged');
-export const selectITSystemUsageEnableAndRecommendedCriticalityFieldsLastChanged =
-  createItSystemUsageFrontPageFieldEnableAndRecommendedSelector('criticalityFieldsLastChanged');
 export const selectITSystemUsageEnableCriticalityLevelDocumentation = createItSystemUsageFrontPageFieldSelector(
   'criticalityLevelDocumentation',
 );
